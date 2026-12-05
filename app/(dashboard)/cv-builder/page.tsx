@@ -1,0 +1,12 @@
+import type { Metadata } from "next"
+
+import { getTool } from "@/data/tools"
+import { ToolPlaceholder } from "@/components/tools/ToolPlaceholder"
+
+export const metadata: Metadata = {
+  title: getTool("cv-builder").name.en,
+}
+
+export default function CvBuilderPage() {
+  return <ToolPlaceholder toolId="cv-builder" />
+}

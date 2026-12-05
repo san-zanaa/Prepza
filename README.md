@@ -1,21 +1,146 @@
-# Next.js template
+# Prepza
 
-This is a Next.js template with shadcn/ui.
+**Your Preparation, Simplified.**
 
-## Adding components
+Prepza is a privacy-first educational and career productivity platform for
+students, graduates, and job seekers in Bangladesh. It brings exam prep,
+documents, calculators, career guidance, and everyday productivity tools into
+one clean dashboard — processed locally in the browser wherever possible.
 
-To add components to your app, run the following command:
+> **Project status:** Phase 1 (foundation) is complete — authentication,
+> dashboard shell, bilingual interface, theming, and all tool routes with
+> honest "coming soon" pages. The individual tools are implemented in later
+> phases; no tool functionality is simulated.
+
+## Main features
+
+- **Authentication** — Better Auth (email + password) with MongoDB Atlas,
+  server-side route protection, sign-up/sign-in/sign-out.
+- **Dashboard** — personalized greeting, global tool search, category
+  browsing, quick access shortcuts, real "recently used" history (stored
+  locally), and practical tips. No fake analytics or vanity stats.
+- **Bilingual interface** — English and বাংলা with a centralized translation
+  system (compile-time parity between languages).
+- **Accessibility** — Light, Dark, and High-contrast themes; Normal/Large
+  text sizes; keyboard-accessible controls; visible focus states; skip link.
+  Preferences persist in `localStorage` and apply before hydration (no flash).
+- **11 tool routes** — each with an honest placeholder page describing the
+  planned features:
+  - `/photo-maker` — BD Job Photo & Signature Maker
+  - `/pdf-studio` — Smart PDF Studio
+  - `/cv-builder` — ATS CV Builder
+  - `/cover-page` — Assignment & Lab Report Cover Page Maker
+  - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
+  - `/calculators` — Age, Score & Fee Calculators
+  - `/career-guide` — Career Roadmap & Skill Guide
+  - `/scam-checker` — Job & Internship Scam Checker
+  - `/email-templates` — Professional Email Generator
+  - `/voice-notes` — Voice Notes & Transcription
+  - `/productivity-extras` — Typing test, word counter, CV QR generator
+
+## Technology stack
+
+| Layer      | Choice                                     |
+| ---------- | ------------------------------------------ |
+| Framework  | Next.js 16 (App Router, Turbopack)         |
+| Language   | TypeScript (strict)                        |
+| UI         | React 19, Tailwind CSS v4                  |
+| Icons      | Lucide React                               |
+| Auth       | Better Auth + `@better-auth/mongo-adapter` |
+| Database   | MongoDB (Atlas)                           |
+| Themes     | next-themes                                |
+| Deployment | Vercel (or any Node host)                  |
+
+## Installation
 
 ```bash
-npx shadcn@latest add button
+git clone <repo-url>
+cd prepza
+npm install
 ```
 
-This will place the ui components in the `components` directory.
+Create a `.env` file in the project root:
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+BETTER_AUTH_SECRET=<random-secret>        # npx @better-auth/cli secret
+BETTER_AUTH_URL=http://localhost:3000
+MONGODB_URL=mongodb+srv://<user>:<pass>@<cluster>/<db>
 ```
+
+> Never commit `.env`. All three variables are required — Better Auth reads
+> the first two automatically, and `lib/auth.ts` fails fast with a clear
+> message if `MONGODB_URL` is missing.
+
+## Development commands
+
+```bash
+npm run dev        # start dev server (http://localhost:3000)
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # ESLint (includes react-hooks rules)
+npm run typecheck  # tsc --noEmit
+npm run format     # Prettier (sorts Tailwind classes too)
+```
+
+## Project structure
+
+```
+app/
+├── (auth)/            # sign-in, sign-up (redirects authed users home)
+├── (dashboard)/       # protected routes: dashboard + 11 tool pages
+├── api/auth/[...all]/ # Better Auth route handler
+├── layout.tsx         # fonts, metadata, theme + preferences providers
+└── globals.css        # design tokens (light/dark/high-contrast)
+components/
+├── auth/              # sign-in/up forms, branding
+├── dashboard/         # hero, tool cards/search, recent, tips
+├── layout/            # DashboardShell, Sidebar, Navbar
+├── tools/             # ToolPlaceholder (honest coming-soon page)
+└── ui/                # button, input, card, badge, popover-menu
+contexts/              # PreferencesContext (language, text size)
+data/                  # tools, navigation, translations (single sources)
+lib/                   # auth, session, storage, error mapping, utils
+types/                 # shared TypeScript contracts
+```
+
+## Architecture notes
+
+- **Route protection** is server-side: `app/(dashboard)/layout.tsx` calls
+  `requireSession()` (Better Auth `auth.api.getSession`), which redirects
+  unauthenticated requests to `/sign-in`. There are no client-only guards.
+- **Passwords and sessions** are handled entirely by Better Auth — they are
+  never stored or handled by application code.
+- **Preferences and recent tools** live in `localStorage` and are read via
+  `useSyncExternalStore`, so they behave like the external stores they are
+  (cross-tab sync, no hydration flashes).
+- **Translation parity** is enforced by types: `bn` must implement every key
+  of `en` or the build fails.
+
+## Privacy
+
+- Account credentials are stored in MongoDB (hashed by Better Auth);
+  nothing else leaves the device.
+- Phase 1 sends no analytics, has no third-party trackers, and uses no paid
+  APIs. Future document tools are designed to process files fully in the
+  browser (Canvas API, client-side PDF libraries).
+- "Recently used" tools and all preferences are stored only in the
+  browser's `localStorage`.
+
+## Deployment
+
+1. Push to GitHub and import the repo in Vercel.
+2. Set `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (your production URL), and
+   `MONGODB_URL` in the project environment variables.
+3. Allow Vercel's egress IPs (or `0.0.0.0/0` for Atlas IP access list) and
+   deploy.
+
+## Known limitations
+
+- Tool pages are honest placeholders until their implementation phases ship;
+  nothing is faked or stubbed with sample output.
+- Speech recognition (planned for Voice Notes) depends on browser support
+  (Chrome/Edge); unsupported browsers will show a clear message.
+- Background removal (planned for Photo Maker) downloads an on-device model
+  on first use.
+- The interface language preference is client-side only (SEO/locale routing
+  is intentionally out of scope for this product).

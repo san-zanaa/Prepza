@@ -12,6 +12,7 @@ function ThemeProvider({
       attribute="class"
       defaultTheme="system"
       enableSystem
+      themes={["light", "dark", "high-contrast"]}
       disableTransitionOnChange
       {...props}
     >
@@ -52,6 +53,10 @@ function ThemeHotkey() {
       }
 
       if (isTypingTarget(event.target)) {
+        return
+      }
+
+      if (resolvedTheme !== "light" && resolvedTheme !== "dark") {
         return
       }
 
