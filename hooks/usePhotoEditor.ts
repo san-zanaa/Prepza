@@ -61,7 +61,7 @@ export function usePhotoEditor() {
   const [source, setSource] = useState<HTMLCanvasElement | null>(null)
   const [crop, setCrop] = useState<CropRect | null>(null)
   const [aspect, setAspectState] = useState<number | null>(null)
-  const [background, setBackground] = useState<BackgroundFill>("white")
+  const [background, setBackgroundState] = useState<BackgroundFill>("white")
   const [file, setFile] = useState<{ name: string; bytes: number } | null>(null)
   const [removal, setRemoval] = useState<RemovalState>({
     active: false,
@@ -77,6 +77,16 @@ export function usePhotoEditor() {
   const aspectRef = useRef<number | null>(null)
   const busyRef = useRef(false)
   const progressRef = useRef(-1)
+
+  const clearExportResult = useCallback(() => {
+    setExportState((state) => state.result ? { ...state, result: null } : state)
+  }, [])
+
+  const setBackground = useCallback((fill: BackgroundFill) => {
+    if (busyRef.current) return
+    setBackgroundState(fill)
+    clearExportResult()
+  }, [clearExportResult])
 
   const commitSource = useCallback((next: HTMLCanvasElement) => {
     sourceRef.current = next
@@ -209,12 +219,14 @@ export function usePhotoEditor() {
 
   const resetCrop = useCallback(() => {
     const current = sourceRef.current
-    if (!current) return
+    if (!current || busyRef.current) return
     const frame: FrameSize = { width: current.width, height: current.height }
     setCrop(fitFrame(frame, null, aspectRef.current))
-  }, [])
+    clearExportResult()
+  }, [clearExportResult])
 
   const updateCrop = useCallback((next: CropRect) => {
+    if (busyRef.current) return
     setCrop(next)
     setExportState((state) => ({ ...state, result: null }))
   }, [])
@@ -260,7 +272,7 @@ export function usePhotoEditor() {
           bytes: encoded.blob.size,
           targetBytes: size.maxBytes,
           meetsTarget:
-            size.maxBytes === null ? null : encoded.blob.size <= size.maxBytes,
+            size.maxBytes === null ? null : encoded.blob.size < size.maxBytes,
         }
         setExportState({ active: false, result })
         return result
@@ -290,6 +302,7 @@ export function usePhotoEditor() {
     removeBackground,
     resetImage,
     clearImage,
+    clearExportResult,
     resetCrop,
     updateCrop,
     applyAspect,

@@ -81,12 +81,12 @@ export function BackgroundPicker({
       {backgroundOptions
         .filter((option) => option.id === value && option.hint)
         .map((option) => (
-          <p key={option.id} className="text-xs text-muted">
+          <p key={option.id} className="text-xs text-muted-foreground">
             {option.hint?.[language]}
           </p>
         ))}
 
-      <p className="text-xs text-muted">{t("photoMaker.backgroundNote")}</p>
+      <p className="text-xs text-muted-foreground">{t("photoMaker.backgroundNote")}</p>
     </div>
   )
 }

@@ -130,10 +130,10 @@ export function PhotoStage({
 
   const nudge = useCallback(
     (handle: CropHandle, dx: number, dy: number) => {
-      if (!frame) return
-      onCropChange(applyCropDrag(crop, handle, dx, dy, frame, aspect))
+      if (busy || !frame) return
+      onCropChange(applyCropDrag(crop, handle, dx, dy, source, aspect))
     },
-    [crop, frame, aspect, onCropChange]
+    [busy, crop, frame, source, aspect, onCropChange]
   )
 
   const startDrag = useCallback(
@@ -149,7 +149,6 @@ export function PhotoStage({
         const originX = event.clientX
         const originY = event.clientY
         const startCrop = crop
-        const startFrame = frame
 
         const handleMove = (moveEvent: PointerEvent) => {
           onCropChange(
@@ -158,7 +157,7 @@ export function PhotoStage({
               handle,
               (moveEvent.clientX - originX) * scaleX,
               (moveEvent.clientY - originY) * scaleY,
-              startFrame,
+              source,
               aspect
             )
           )
@@ -197,7 +196,7 @@ export function PhotoStage({
     [nudge, stepScale]
   )
 
-  const percent = frame ? cropToPercent(crop, frame) : null
+  const percent = frame ? cropToPercent(crop, source) : null
   const positionStyle = percent
     ? {
         left: `${percent.left}%`,
@@ -243,7 +242,6 @@ export function PhotoStage({
             />
 
             <div
-              aria-hidden
               className="pointer-events-none absolute"
               style={positionStyle}
             >
@@ -270,7 +268,7 @@ export function PhotoStage({
         )}
 
         {!frame && (
-          <p className="text-sm text-muted">{t("common.loading")}</p>
+          <p className="text-sm text-muted-foreground">{t("common.loading")}</p>
         )}
       </div>
     </div>

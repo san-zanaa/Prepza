@@ -71,7 +71,7 @@ export function ToolSearch({ className }: ToolSearchProps) {
   return (
     <div ref={containerRef} className={cn("relative", className)}>
       <Search
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
         aria-hidden
       />
       <Input
@@ -97,7 +97,7 @@ export function ToolSearch({ className }: ToolSearchProps) {
           className="absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-xl border border-border bg-surface p-1.5 shadow-[var(--shadow-card)]"
         >
           {results.length === 0 ? (
-            <li className="px-3 py-2.5 text-sm text-muted">
+            <li className="px-3 py-2.5 text-sm text-muted-foreground">
               {t("common.noResults")}
             </li>
           ) : (
@@ -120,12 +120,12 @@ export function ToolSearch({ className }: ToolSearchProps) {
                       <span className="block truncate text-sm font-medium">
                         {tool.name[language]}
                       </span>
-                      <span className="block truncate text-xs text-muted">
+                      <span className="block truncate text-xs text-muted-foreground">
                         {tool.description[language]}
                       </span>
                     </span>
                     <ArrowRight
-                      className="size-4 shrink-0 text-muted"
+                      className="size-4 shrink-0 text-muted-foreground"
                       aria-hidden
                     />
                   </button>

@@ -1,7 +1,4 @@
-/**
- * Photo & Signature Maker domain logic: upload validation, size presets,
- * background options, compositing, and honest file-size reporting.
- */
+
 
 import type { CSSProperties } from "react"
 
@@ -18,7 +15,6 @@ import type { LocalizedText } from "@/types"
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 export const SKY_BLUE = "#87CEEB"
 
-/** Smallest / largest edge accepted for a custom export size. */
 export const CUSTOM_MIN = 16
 export const CUSTOM_MAX = 4000
 
@@ -43,7 +39,6 @@ export interface BackgroundOption {
 export interface ExportSize {
   width: number
   height: number
-  /** Soft ceiling in bytes, or `null` when the preset has no target. */
   maxBytes: number | null
 }
 
@@ -92,14 +87,12 @@ const SUPPORTED_TYPES = new Set([
 ])
 const SUPPORTED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"]
 
-/** Returns a translation key describing why the file was rejected, or `null`. */
 export function validateImageFile(file: File): TranslationKey | null {
   if (file.size <= 0) return "photoMaker.error.empty"
 
   const extensionSupported = SUPPORTED_EXTENSIONS.some((extension) =>
     file.name.toLowerCase().endsWith(extension)
   )
-  // Some browsers leave `file.type` empty; fall back to the extension then.
   const typeSupported = file.type
     ? SUPPORTED_TYPES.has(file.type)
     : extensionSupported
@@ -109,7 +102,6 @@ export function validateImageFile(file: File): TranslationKey | null {
   return null
 }
 
-/** Resolves the active preset into real pixel dimensions, or `null` if invalid. */
 export function resolveExportSize(
   presetId: PhotoPresetId,
   custom: { width: string; height: string }
@@ -140,12 +132,7 @@ export interface ComposeOptions {
   format: ExportFormat
 }
 
-/**
- * Draws the cropped region into a fresh canvas at the requested size.
- *
- * JPEG has no alpha channel, so a base colour is always painted first —
- * otherwise a removed background would export as solid black.
- */
+
 export function composeCrop(options: ComposeOptions): HTMLCanvasElement {
   const { source, crop, background, size, format } = options
   const canvas = createCanvas(size.width, size.height)
@@ -177,7 +164,6 @@ export function composeCrop(options: ComposeOptions): HTMLCanvasElement {
   return canvas
 }
 
-/** JPEG quality steps, highest first, used to chase a size target. */
 const JPEG_QUALITY_STEPS = [
   0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2,
 ]
@@ -187,11 +173,7 @@ export interface EncodedImage {
   quality: number | null
 }
 
-/**
- * Encodes the canvas, stepping JPEG quality down until the size target is
- * met. If no step reaches it, the smallest result is returned so the caller
- * can report the shortfall honestly instead of claiming success.
- */
+
 export async function encodeForExport(
   canvas: HTMLCanvasElement,
   format: ExportFormat,
@@ -210,7 +192,7 @@ export async function encodeForExport(
   for (const quality of JPEG_QUALITY_STEPS) {
     const blob = await canvasToBlob(canvas, "image/jpeg", quality)
     smallest = { blob, quality }
-    if (blob.size <= targetBytes) return smallest
+    if (blob.size < targetBytes) return smallest
   }
   if (!smallest) throw new Error("No JPEG quality could be encoded.")
   return smallest
@@ -245,11 +227,9 @@ export function downloadBlob(blob: Blob, filename: string): void {
   document.body.appendChild(anchor)
   anchor.click()
   anchor.remove()
-  // Give the browser a moment to start the download before releasing it.
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-/** Background used behind the preview when the fill is see-through. */
 export const checkerboardStyle: CSSProperties = {
   backgroundImage:
     "linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%)",

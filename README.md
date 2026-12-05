@@ -26,7 +26,8 @@ one clean dashboard — processed locally in the browser wherever possible.
   Preferences persist in `localStorage` and apply before hydration (no flash).
 - **Photo & Signature Maker** — upload, custom crop, rotate, background removal,
   and preset-based export (job photo, signature, passport) with measured file
-  sizes.
+  sizes. Select Signature to upload an image or draw with a mouse, stylus, or
+  finger, then download a 300 × 80 px signature under 60 KB.
 
 - **11 tool routes** — each with an honest placeholder page describing the
   planned features:

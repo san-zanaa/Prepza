@@ -97,7 +97,7 @@ export function MenuItem({
       className={cn(
         "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors",
         "hover:bg-muted focus-visible:bg-muted focus-visible:outline-none",
-        selected ? "font-semibold text-primary" : "text-foreground",
+        selected ? "font-semibold text-brand" : "text-foreground",
         className
       )}
     >

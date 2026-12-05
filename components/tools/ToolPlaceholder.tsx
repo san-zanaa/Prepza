@@ -21,7 +21,7 @@ export function ToolPlaceholder({ toolId }: ToolPlaceholderProps) {
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <Link
         href="/"
-        className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+        className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-primary"
       >
         <ArrowLeft className="size-4" aria-hidden />
         {t("common.backToDashboard")}
@@ -43,7 +43,7 @@ export function ToolPlaceholder({ toolId }: ToolPlaceholderProps) {
         <h1 className="mt-4 text-2xl font-semibold tracking-tight">
           {tool.name[language]}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
           {tool.description[language]}
         </p>
       </header>
@@ -59,7 +59,7 @@ export function ToolPlaceholder({ toolId }: ToolPlaceholderProps) {
           {t("tool.underDevelopment")}
         </h2>
 
-        <p className="mt-5 text-sm font-medium tracking-wide text-muted uppercase">
+        <p className="mt-5 text-sm font-medium tracking-wide text-muted-foreground uppercase">
           {t("tool.plannedFeatures")}
         </p>
         <ul className="mt-3 flex flex-col gap-2.5">
@@ -70,7 +70,7 @@ export function ToolPlaceholder({ toolId }: ToolPlaceholderProps) {
             >
               <span
                 aria-hidden
-                className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"
+                className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-positive"
               >
                 <Check className="size-3" />
               </span>

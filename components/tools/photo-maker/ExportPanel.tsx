@@ -13,7 +13,6 @@ import {
   checkerboardStyle,
   composeCrop,
   formatBytes,
-  photoPresets,
   type BackgroundFill,
   type ExportFormat,
   type ExportSize,
@@ -33,7 +32,6 @@ type ExportPanelProps = {
   crop: CropRect
   exportState: ExportState
   busy: boolean
-  onPresetChange: (id: PhotoPresetId) => void
   onCustomWidthChange: (value: string) => void
   onCustomHeightChange: (value: string) => void
   onFormatChange: (format: ExportFormat) => void
@@ -84,7 +82,7 @@ function ResultPreview({
 function ResultRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-border py-2 last:border-b-0">
-      <dt className="text-sm text-muted">{label}</dt>
+      <dt className="text-sm text-muted-foreground">{label}</dt>
       <dd className="text-right text-sm font-medium">{children}</dd>
     </div>
   )
@@ -101,7 +99,6 @@ export function ExportPanel({
   crop,
   exportState,
   busy,
-  onPresetChange,
   onCustomWidthChange,
   onCustomHeightChange,
   onFormatChange,
@@ -114,40 +111,6 @@ export function ExportPanel({
 
   return (
     <div className="flex flex-col gap-5">
-      <fieldset className="flex flex-col gap-2.5" disabled={busy}>
-        <legend className="mb-2 text-sm font-medium">
-          {t("photoMaker.presetTitle")}
-        </legend>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {photoPresets.map((preset) => {
-            const selected = preset.id === presetId
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => onPresetChange(preset.id)}
-                className={cn(
-                  "flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 text-left transition-colors",
-                  "focus-visible:outline-2 focus-visible:outline-primary",
-                  selected
-                    ? "border-primary bg-accent"
-                    : "border-border bg-background hover:border-primary/40"
-                )}
-              >
-                <span className="text-sm font-medium">
-                  {preset.label[language]}
-                </span>
-                <span className="text-xs text-muted">
-                  {preset.hint[language]}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
       {presetId === "custom" && (
         <div className="grid grid-cols-2 gap-3">
           <label className="flex flex-col gap-1.5 text-sm font-medium">
@@ -213,16 +176,16 @@ export function ExportPanel({
           })}
         </div>
         {jpegLocked && (
-          <p className="text-xs text-muted">{t("photoMaker.formatLocked")}</p>
+          <p className="text-xs text-muted-foreground">{t("photoMaker.formatLocked")}</p>
         )}
         {!jpegLocked && format === "image/png" && size?.maxBytes !== null && (
-          <p className="text-xs text-muted">{t("photoMaker.pngNote")}</p>
+          <p className="text-xs text-muted-foreground">{t("photoMaker.pngNote")}</p>
         )}
       </fieldset>
 
       <div className="flex flex-wrap items-start gap-4">
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-medium text-muted">
+          <span className="text-xs font-medium text-muted-foreground">
             {t("photoMaker.previewLabel")}
           </span>
           <ResultPreview
@@ -233,7 +196,7 @@ export function ExportPanel({
             format={format}
           />
         </div>
-        <div className="flex min-w-[14rem] flex-1 flex-col gap-2">
+        <div className="flex min-w-0 flex-1 basis-40 flex-col gap-2">
           <Button
             type="button"
             onClick={onDownload}
@@ -245,7 +208,7 @@ export function ExportPanel({
               ? t("photoMaker.downloading")
               : t("photoMaker.download")}
           </Button>
-          <p className="text-xs text-muted">{t("photoMaker.sizeNote")}</p>
+          <p className="text-xs text-muted-foreground">{t("photoMaker.sizeNote")}</p>
         </div>
       </div>
 
@@ -275,7 +238,7 @@ export function ExportPanel({
               className={cn(
                 "mt-3 inline-flex rounded-full px-3 py-1 text-xs font-medium",
                 result.meetsTarget
-                  ? "bg-success/15 text-success"
+                  ? "bg-success/15 text-positive"
                   : "bg-destructive/10 text-destructive"
               )}
             >
@@ -285,13 +248,15 @@ export function ExportPanel({
             </p>
           )}
           {result.targetBytes !== null && !result.meetsTarget && (
-            <p className="mt-2 text-xs text-muted">
-              {format === "image/png"
+            <p className="mt-2 text-xs text-muted-foreground">
+              {presetId === "signature"
+                ? t("photoMaker.signature.oversize")
+                : format === "image/png"
                 ? t("photoMaker.pngNote")
                 : t("photoMaker.jpegNote")}
             </p>
           )}
-          <p className="mt-3 break-all text-xs text-muted">
+          <p className="mt-3 break-all text-xs text-muted-foreground">
             {buildExportFilename(
               presetId,
               { width: result.width, height: result.height },
@@ -300,7 +265,7 @@ export function ExportPanel({
           </p>
         </div>
       ) : (
-        <p className="text-sm text-muted">{t("photoMaker.notExported")}</p>
+        <p className="text-sm text-muted-foreground">{t("photoMaker.notExported")}</p>
       )}
     </div>
   )

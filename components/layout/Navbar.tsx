@@ -119,7 +119,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
         type="button"
         onClick={onOpenMenu}
         aria-label={t("nav.openMenu")}
-        className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-muted hover:text-foreground lg:hidden"
+        className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
       >
         <Menu className="size-5" aria-hidden />
       </button>
@@ -146,7 +146,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
             </Button>
           )}
         >
-          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted uppercase">
+          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {t("settings.language")}
           </p>
           {languageOptions.map((option) => (
@@ -156,7 +156,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
               onSelect={() => setLanguage(option.value)}
             >
               {language === option.value ? (
-                <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                <Check className="size-4 shrink-0 text-brand" aria-hidden />
               ) : (
                 <span className="size-4 shrink-0" aria-hidden />
               )}
@@ -179,7 +179,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
             </Button>
           )}
         >
-          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted uppercase">
+          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {t("settings.theme")}
           </p>
           {themeOptions.map((option) => (
@@ -189,7 +189,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
               onSelect={() => setTheme(option.value)}
             >
               {currentTheme === option.value && mounted ? (
-                <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                <Check className="size-4 shrink-0 text-brand" aria-hidden />
               ) : (
                 <span className="size-4 shrink-0" aria-hidden />
               )}
@@ -211,7 +211,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
             </Button>
           )}
         >
-          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted uppercase">
+          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {t("settings.fontSize")}
           </p>
           {fontSizeOptions.map((option) => (
@@ -221,7 +221,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
               onSelect={() => setFontSize(option.value)}
             >
               {fontSize === option.value ? (
-                <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                <Check className="size-4 shrink-0 text-brand" aria-hidden />
               ) : (
                 <span className="size-4 shrink-0" aria-hidden />
               )}
@@ -249,7 +249,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
                 {user.name}
               </span>
               <ChevronDown
-                className="hidden size-4 shrink-0 text-muted sm:block"
+                className="hidden size-4 shrink-0 text-muted-foreground sm:block"
                 aria-hidden
               />
             </button>
@@ -257,7 +257,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
         >
           <div className="px-3 py-2">
             <p className="truncate text-sm font-medium">{user.name}</p>
-            <p className="truncate text-xs text-muted">{user.email}</p>
+            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
           </div>
           <div className="mx-2 my-1 border-t border-border" />
           <MenuItem

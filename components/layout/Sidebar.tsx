@@ -84,7 +84,7 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label={t("common.close")}
-            className="ml-auto flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-muted hover:text-foreground lg:hidden"
+            className="ml-auto flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
           >
             <X className="size-5" aria-hidden />
           </button>
@@ -95,7 +95,7 @@ export function Sidebar({
             aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}
             title={collapsed ? t("nav.expand") : t("nav.collapse")}
             className={cn(
-              "hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-muted hover:text-foreground lg:flex",
+              "hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:flex",
               collapsed ? "ml-0" : "ml-auto"
             )}
           >
@@ -113,7 +113,7 @@ export function Sidebar({
               <li key={group.id}>
                 <p
                   className={cn(
-                    "px-2.5 pb-1.5 text-[0.7rem] font-semibold tracking-wider text-muted uppercase",
+                    "px-2.5 pb-1.5 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase",
                     collapsed && "lg:hidden"
                   )}
                 >
@@ -140,13 +140,13 @@ export function Sidebar({
                             collapsed && "lg:justify-center lg:px-0",
                             active
                               ? "bg-accent font-semibold text-accent-foreground"
-                              : "text-muted hover:bg-muted hover:text-foreground"
+                              : "text-muted-foreground hover:bg-muted hover:text-foreground"
                           )}
                         >
                           <Icon
                             className={cn(
                               "size-4.5 shrink-0",
-                              active && "text-primary"
+                              active && "text-brand"
                             )}
                             aria-hidden
                           />
@@ -168,7 +168,7 @@ export function Sidebar({
         <div className="shrink-0 border-t border-border px-4 py-3.5">
           <p
             className={cn(
-              "text-xs leading-relaxed text-muted",
+              "text-xs leading-relaxed text-muted-foreground",
               collapsed && "lg:hidden"
             )}
           >
@@ -176,7 +176,7 @@ export function Sidebar({
           </p>
           <p
             className={cn(
-              "text-[0.7rem] tracking-wide text-muted/70",
+              "text-[0.7rem] tracking-wide text-muted-foreground",
               collapsed && "lg:hidden"
             )}
           >

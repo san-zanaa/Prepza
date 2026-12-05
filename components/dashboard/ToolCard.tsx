@@ -18,7 +18,7 @@ export function ToolCard({ tool }: ToolCardProps) {
   return (
     <Link
       href={tool.href}
-      className="group flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary"
+      className="group flex flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary"
     >
       <div className="flex items-start justify-between gap-3">
         <span
@@ -38,15 +38,15 @@ export function ToolCard({ tool }: ToolCardProps) {
       </div>
 
       <div className="min-w-0">
-        <h3 className="text-[0.95rem] leading-snug font-semibold">
+        <h3 className="text-base leading-snug font-semibold tracking-tight">
           {tool.name[language]}
         </h3>
-        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">
+        <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {tool.description[language]}
         </p>
       </div>
 
-      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-brand">
         {t("tool.openTool")}
         <ArrowRight
           className="size-4 transition-transform group-hover:translate-x-0.5"

@@ -41,46 +41,35 @@ export function HeroBanner({ userName }: HeroBannerProps) {
   ]
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] sm:p-7">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-primary/10 blur-2xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-28 -left-16 size-56 rounded-full bg-success/10 blur-2xl"
-      />
-
-      <div className="relative">
+    <section className="rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)]">
+      <div className="px-5 py-6 sm:px-8 sm:py-8">
         <p
-          className="text-sm font-medium text-primary"
+          className="text-sm font-medium text-brand"
           suppressHydrationWarning
         >
           {t(greetingKey)}, {userName}
         </p>
-        <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+        <h1 className="mt-2 text-2xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl">
           {t("dashboard.tagline")}
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           {t("dashboard.intro")}
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-xl border border-border bg-background px-3.5 py-3"
-            >
-              <p className="text-lg font-semibold tracking-tight">
-                {stat.value}
-              </p>
-              <p className="mt-0.5 text-xs text-muted">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-
         <ToolSearch className="mt-5 w-full sm:max-w-md" />
       </div>
+
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-b-2xl border-t border-border bg-border sm:grid-cols-4">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="min-w-0 bg-background px-5 py-4 sm:px-8"
+          >
+            <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+            <dd className="mt-1 text-lg font-semibold tracking-tight">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

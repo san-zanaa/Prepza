@@ -89,7 +89,7 @@ export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
       />
 
       <div className="flex items-center justify-between gap-3">
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"
             checked={rememberMe}
@@ -128,12 +128,12 @@ export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
         )}
       </Button>
 
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-sm text-muted-foreground">
         {t("auth.noAccount")}{" "}
         <button
           type="button"
           onClick={onSwitchToSignUp}
-          className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+          className="font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-primary"
         >
           {t("auth.signUp")}
         </button>

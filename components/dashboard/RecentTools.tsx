@@ -26,7 +26,7 @@ export function RecentTools() {
   return (
     <section aria-labelledby="recent-heading" className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <History className="size-4.5 text-muted" aria-hidden />
+        <History className="size-4.5 text-muted-foreground" aria-hidden />
         <h2 id="recent-heading" className="text-lg font-semibold">
           {t("dashboard.recentTitle")}
         </h2>

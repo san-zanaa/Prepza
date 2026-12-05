@@ -148,7 +148,7 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
         hideToggleLabel={t("auth.hidePassword")}
       />
 
-      <p className="text-xs leading-relaxed text-muted">
+      <p className="text-xs leading-relaxed text-muted-foreground">
         {t("auth.passwordHint")}
       </p>
 
@@ -164,7 +164,7 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
       {success ? (
         <p
           role="status"
-          className="flex items-center gap-2 rounded-lg bg-success/10 px-3 py-2.5 text-sm text-success"
+          className="flex items-center gap-2 rounded-lg bg-success/10 px-3 py-2.5 text-sm text-positive"
         >
           <CheckCircle2 className="size-4 shrink-0" aria-hidden />
           {success}
@@ -190,12 +190,12 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
         )}
       </Button>
 
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-sm text-muted-foreground">
         {t("auth.haveAccount")}{" "}
         <button
           type="button"
           onClick={onSwitchToSignIn}
-          className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+          className="font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-primary"
         >
           {t("auth.signIn")}
         </button>

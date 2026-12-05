@@ -1,10 +1,4 @@
-/**
- * Crop geometry helpers.
- *
- * Every crop value is expressed in *source-image pixels* (the upright,
- * un-scaled working canvas) so the numbers stay stable no matter how large
- * the on-screen preview happens to be.
- */
+
 
 export interface CropRect {
   x: number
@@ -18,7 +12,6 @@ export interface FrameSize {
   height: number
 }
 
-/** Handles are corners only — dragging an edge fights the preset ratio. */
 export type CropHandle = "nw" | "ne" | "se" | "sw" | "move"
 
 export const MIN_CROP_SIZE = 32
@@ -38,7 +31,6 @@ export function clampCrop(rect: CropRect, frame: FrameSize): CropRect {
   }
 }
 
-/** Converts a source-pixel crop into percentages of the preview frame. */
 export function cropToPercent(
   rect: CropRect,
   frame: FrameSize
@@ -51,13 +43,7 @@ export function cropToPercent(
   }
 }
 
-/**
- * Resizes or moves a crop rectangle.
- *
- * The corner opposite the dragged handle stays fixed, the rectangle never
- * leaves the frame, and when `aspect` is provided the ratio is preserved so
- * the exported image is never distorted.
- */
+
 export function applyCropDrag(
   start: CropRect,
   handle: CropHandle,
@@ -67,7 +53,11 @@ export function applyCropDrag(
   aspect: number | null
 ): CropRect {
   if (handle === "move") {
-    return clampCrop({ ...start, x: start.x + dx, y: start.y + dy }, frame)
+    return {
+      ...start,
+      x: Math.min(Math.max(start.x + dx, 0), Math.max(0, frame.width - start.width)),
+      y: Math.min(Math.max(start.y + dy, 0), Math.max(0, frame.height - start.height)),
+    }
   }
 
   const west = handle === "nw" || handle === "sw"
@@ -94,8 +84,6 @@ export function applyCropDrag(
     }
   }
 
-  // Grow along whichever axis the pointer travelled further on, then derive
-  // the other axis so the rectangle keeps the requested ratio.
   if (Math.abs(width - start.width) >= Math.abs(height - start.height)) {
     height = width / aspect
   } else {
@@ -104,7 +92,6 @@ export function applyCropDrag(
   width = Math.max(width, MIN_CROP_SIZE, MIN_CROP_SIZE * aspect)
   height = width / aspect
 
-  // Shrink (never grow) if the new rectangle would leave the frame.
   const maxWidth = west ? startRight : frame.width - start.x
   const maxHeight = north ? startBottom : frame.height - start.y
   const scale = Math.min(1, maxWidth / width, maxHeight / height)
@@ -121,7 +108,6 @@ export function applyCropDrag(
   }
 }
 
-/** Re-fits a rectangle to a new ratio, keeping its centre where possible. */
 export function fitCropToAspect(
   rect: CropRect,
   frame: FrameSize,
@@ -150,7 +136,6 @@ export function fitCropToAspect(
   }
 }
 
-/** Maps a crop rectangle through a 90° rotation of its frame. */
 export function rotateCrop(
   rect: CropRect,
   turns: 1 | -1,
@@ -172,10 +157,6 @@ export function rotateCrop(
   }
 }
 
-/**
- * Builds the crop for a freshly sized frame: clamped to the frame and, when a
- * preset ratio is active, reshaped so the export is never distorted.
- */
 export function fitFrame(
   frame: FrameSize,
   current: CropRect | null,

@@ -22,6 +22,8 @@
     --color-chart-2: var(--chart-2);
     --color-chart-1: var(--chart-1);
     --color-success: var(--success);
+    --color-positive: var(--positive);
+    --color-brand: var(--brand);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -65,12 +67,14 @@
     --secondary: #eef0f7;
     --secondary-foreground: #171b2d;
     --muted: #f1f3f9;
-    --muted-foreground: #737b91;
+    --muted-foreground: #59627a;
+    --brand: #5547d5;
     --accent: #ecebfb;
     --accent-foreground: #5547d5;
-    --destructive: #e5484d;
+    --destructive: #b4232e;
     --destructive-foreground: #ffffff;
     --success: #10b981;
+    --positive: #087350;
     --border: #e7e9f0;
     --input: #dde1ec;
     --ring: #6658e8;
@@ -79,7 +83,7 @@
     --chart-3: #f59e0b;
     --chart-4: #3b82f6;
     --chart-5: #ec4899;
-    --radius: 0.625rem;
+    --radius: 0.75rem;
     --sidebar: #ffffff;
     --sidebar-foreground: #171b2d;
     --sidebar-primary: #6658e8;
@@ -89,7 +93,7 @@
     --sidebar-border: #e7e9f0;
     --sidebar-ring: #6658e8;
     --shadow-card:
-        0 1px 2px rgb(23 27 45 / 0.04), 0 8px 24px rgb(23 27 45 / 0.06);
+        0 1px 2px rgb(23 27 45 / 0.05), 0 4px 16px rgb(23 27 45 / 0.04);
 }
 
 .dark {
@@ -105,12 +109,14 @@
     --secondary: #232736;
     --secondary-foreground: #f4f5fa;
     --muted: #1f2333;
-    --muted-foreground: #9299ae;
+    --muted-foreground: #a9b1c7;
+    --brand: #b3aaff;
     --accent: #262b3d;
     --accent-foreground: #f4f5fa;
-    --destructive: #ff6369;
+    --destructive: #ff969a;
     --destructive-foreground: #ffffff;
     --success: #34d399;
+    --positive: #6ee7b7;
     --border: #2b3041;
     --input: #363c51;
     --ring: #8b81f5;
@@ -146,11 +152,13 @@
     --secondary-foreground: #000000;
     --muted: #f3f4f6;
     --muted-foreground: #111827;
+    --brand: #3730a3;
     --accent: #e0e7ff;
     --accent-foreground: #000000;
     --destructive: #b91c1c;
     --destructive-foreground: #ffffff;
     --success: #065f46;
+    --positive: #065f46;
     --border: #000000;
     --input: #000000;
     --ring: #4338ca;

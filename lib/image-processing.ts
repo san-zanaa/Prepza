@@ -1,9 +1,4 @@
-/**
- * Canvas primitives shared by the document tools.
- *
- * Nothing here touches the network: images are decoded from local blobs and
- * drawn with the browser's own Canvas API.
- */
+
 
 export interface Size {
   width: number
@@ -34,7 +29,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   })
 }
 
-/** Decodes a local blob into a canvas at the image's natural size. */
 export async function blobToCanvas(blob: Blob): Promise<HTMLCanvasElement> {
   const objectUrl = URL.createObjectURL(blob)
   try {
@@ -53,7 +47,6 @@ export function cloneCanvas(source: HTMLCanvasElement): HTMLCanvasElement {
   return canvas
 }
 
-/** Rotates a canvas by a quarter turn, swapping width and height. */
 export function rotateCanvas(
   source: HTMLCanvasElement,
   turns: 1 | -1
@@ -81,7 +74,6 @@ export function canvasToBlob(
   })
 }
 
-/** Scales `source` to fit inside `available` without cropping anything. */
 export function fitWithin(source: Size, available: Size): Size {
   if (source.width <= 0 || source.height <= 0 || available.width <= 0 || available.height <= 0) {
     return { width: 1, height: 1 }

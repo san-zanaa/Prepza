@@ -38,8 +38,8 @@ export function AuthCard({ initialMode }: AuthCardProps) {
           <SignUpForm onSwitchToSignIn={() => setMode("sign-in")} />
         )}
       </div>
-      <div className="border-t border-border px-5 py-3.5 text-center text-xs text-muted">
-        <Link href="/" className="hover:text-primary hover:underline">
+      <div className="border-t border-border px-5 py-3.5 text-center text-xs text-muted-foreground">
+        <Link href="/" className="hover:text-brand hover:underline">
           {t("auth.backToHome")}
         </Link>
       </div>

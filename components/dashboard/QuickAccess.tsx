@@ -17,7 +17,7 @@ export function QuickAccess() {
         <h2 id="quick-heading" className="text-lg font-semibold">
           {t("dashboard.quickTitle")}
         </h2>
-        <p className="text-sm text-muted">{t("dashboard.quickSubtitle")}</p>
+        <p className="text-sm text-muted-foreground">{t("dashboard.quickSubtitle")}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {quickTools.map((tool) => {
@@ -38,7 +38,7 @@ export function QuickAccess() {
                 {tool.name[language]}
               </span>
               <ArrowRight
-                className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand"
                 aria-hidden
               />
             </Link>

@@ -68,13 +68,13 @@ export function PhotoDropzone({ disabled = false, onSelect }: PhotoDropzoneProps
 
       <label
         htmlFor="photo-maker-upload"
-        className="cursor-pointer rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+        className="cursor-pointer rounded-lg text-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
       >
         {t("photoMaker.chooseFile")}
       </label>
 
-      <p className="text-sm text-muted">{t("photoMaker.dropHint")}</p>
-      <p className="text-xs text-muted">{t("photoMaker.allowedTypes")}</p>
+      <p className="text-sm text-muted-foreground">{t("photoMaker.dropHint")}</p>
+      <p className="text-xs text-muted-foreground">{t("photoMaker.allowedTypes")}</p>
     </div>
   )
 }

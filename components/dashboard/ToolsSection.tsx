@@ -63,10 +63,10 @@ export function ToolsSection() {
                 <span className="font-semibold">
                   {category.label[language]}
                 </span>
-                <span className="text-sm leading-relaxed text-muted">
+                <span className="text-sm leading-relaxed text-muted-foreground">
                   {category.description[language]}
                 </span>
-                <span className="text-xs font-medium text-muted">
+                <span className="text-xs font-medium text-muted-foreground">
                   {formatToolCount(count)}
                 </span>
               </button>
@@ -84,7 +84,7 @@ export function ToolsSection() {
             <h2 id="all-tools-heading" className="text-lg font-semibold">
               {t("dashboard.allToolsTitle")}
             </h2>
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted-foreground">
               {t("dashboard.allToolsSubtitle")}
             </p>
           </div>
@@ -143,7 +143,7 @@ function FilterChip({ children, active, onClick }: FilterChipProps) {
         "focus-visible:outline-2 focus-visible:outline-primary",
         active
           ? "border-primary bg-primary text-primary-foreground"
-          : "border-border bg-surface text-muted hover:border-primary/40 hover:text-foreground"
+          : "border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
       )}
     >
       {children}
