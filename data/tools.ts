@@ -66,6 +66,7 @@ export const tools: Tool[] = [
     },
     category: "documents",
     icon: Camera,
+    status: "available",
     plan: [
       {
         en: "Upload JPG or PNG photos and signatures with a live preview.",
@@ -382,6 +383,11 @@ export function getTool(id: string): Tool {
     throw new Error(`Unknown tool id: ${id}`)
   }
   return tool
+}
+
+/** A tool only counts as ready once it has shipped; the rest stay honest. */
+export function isToolAvailable(tool: Tool): boolean {
+  return tool.status === "available"
 }
 
 export function getToolsByCategory(category: ToolCategoryId): Tool[] {

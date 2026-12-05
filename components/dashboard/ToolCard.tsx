@@ -1,8 +1,9 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Check, Construction } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { useTranslations } from "@/contexts/PreferencesContext"
+import { isToolAvailable } from "@/data/tools"
 import type { Tool } from "@/types"
 
 type ToolCardProps = {
@@ -12,6 +13,7 @@ type ToolCardProps = {
 export function ToolCard({ tool }: ToolCardProps) {
   const { t, language } = useTranslations()
   const Icon = tool.icon
+  const available = isToolAvailable(tool)
 
   return (
     <Link
@@ -25,7 +27,14 @@ export function ToolCard({ tool }: ToolCardProps) {
         >
           <Icon className="size-5" />
         </span>
-        <Badge>{t("common.comingSoon")}</Badge>
+        <Badge className="gap-1.5">
+          {available ? (
+            <Check className="size-3" aria-hidden />
+          ) : (
+            <Construction className="size-3" aria-hidden />
+          )}
+          {available ? t("common.ready") : t("common.comingSoon")}
+        </Badge>
       </div>
 
       <div className="min-w-0">

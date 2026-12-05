@@ -14,6 +14,9 @@ export interface LocalizedText {
   bn: string
 }
 
+/** Whether a tool is usable today or still an honest placeholder page. */
+export type ToolStatus = "available" | "planned"
+
 export interface ToolCategory {
   id: ToolCategoryId
   label: LocalizedText
@@ -29,6 +32,8 @@ export interface Tool {
   category: ToolCategoryId
   icon: LucideIcon
   plan: LocalizedText[]
+  /** Defaults to `"planned"` when omitted. */
+  status?: ToolStatus
 }
 
 export interface NavItem {

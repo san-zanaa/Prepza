@@ -24,9 +24,12 @@ one clean dashboard — processed locally in the browser wherever possible.
 - **Accessibility** — Light, Dark, and High-contrast themes; Normal/Large
   text sizes; keyboard-accessible controls; visible focus states; skip link.
   Preferences persist in `localStorage` and apply before hydration (no flash).
+- **Photo & Signature Maker** — upload, custom crop, rotate, background removal,
+  and preset-based export (job photo, signature, passport) with measured file
+  sizes.
+
 - **11 tool routes** — each with an honest placeholder page describing the
   planned features:
-  - `/photo-maker` — BD Job Photo & Signature Maker
   - `/pdf-studio` — Smart PDF Studio
   - `/cv-builder` — ATS CV Builder
   - `/cover-page` — Assignment & Lab Report Cover Page Maker
@@ -47,6 +50,7 @@ one clean dashboard — processed locally in the browser wherever possible.
 | UI         | React 19, Tailwind CSS v4                  |
 | Icons      | Lucide React                               |
 | Auth       | Better Auth + `@better-auth/mongo-adapter` |
+| Background removal | `@imgly/background-removal` (client-side, on-device model) |
 | Database   | MongoDB (Atlas)                           |
 | Themes     | next-themes                                |
 | Deployment | Vercel (or any Node host)                  |
@@ -140,7 +144,8 @@ types/                 # shared TypeScript contracts
   nothing is faked or stubbed with sample output.
 - Speech recognition (planned for Voice Notes) depends on browser support
   (Chrome/Edge); unsupported browsers will show a clear message.
-- Background removal (planned for Photo Maker) downloads an on-device model
-  on first use.
+- Background removal downloads the on-device model from the internet on first
+  use and processes the photo in the browser; an unsupported browser is not
+  able to run it.
 - The interface language preference is client-side only (SEO/locale routing
   is intentionally out of scope for this product).

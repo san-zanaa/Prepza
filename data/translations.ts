@@ -10,6 +10,7 @@ export const en = {
   "common.loading": "Loading...",
   "common.backToDashboard": "Back to dashboard",
   "common.comingSoon": "Coming soon",
+  "common.ready": "Ready to use",
 
   "nav.mainNavigation": "Main navigation",
   "nav.dashboard": "Dashboard",
@@ -133,6 +134,79 @@ export const en = {
 
   "dashboard.stats.localValue": "On-device",
 
+  "photoMaker.privacyNote":
+    "Processed entirely in your browser — your photo is never uploaded.",
+  "photoMaker.uploadTitle": "Upload",
+  "photoMaker.chooseFile": "Choose an image",
+  "photoMaker.dropHint": "or drag and drop here",
+  "photoMaker.replaceFile": "Replace image",
+  "photoMaker.clear": "Remove image",
+  "photoMaker.allowedTypes": "JPG, PNG, or WebP · up to 10 MB",
+  "photoMaker.sourceInfo": "Source image",
+  "photoMaker.dimensions": "Dimensions",
+  "photoMaker.fileSize": "File size",
+  "photoMaker.fileName": "File",
+  "photoMaker.loading": "Preparing your image…",
+
+  "photoMaker.editTitle": "Adjust",
+  "photoMaker.rotateLeft": "Rotate left",
+  "photoMaker.rotateRight": "Rotate right",
+  "photoMaker.removeBackground": "Remove background",
+  "photoMaker.removingBackground": "Removing background…",
+  "photoMaker.removingModel":
+    "Downloading the background-removal model on first use — this can take a while.",
+  "photoMaker.backgroundRemoved": "Background removed.",
+  "photoMaker.resetImage": "Reset to original",
+
+  "photoMaker.backgroundTitle": "Background",
+  "photoMaker.backgroundNote":
+    "Background removal and editing run on your device — nothing is uploaded.",
+
+  "photoMaker.cropTitle": "Crop",
+  "photoMaker.cropHint":
+    "Drag the corners to frame the image. With a corner focused, the arrow keys resize it.",
+  "photoMaker.cropRegion": "Crop region — arrow keys move it",
+  "photoMaker.resetCrop": "Fit to frame",
+
+  "photoMaker.exportTitle": "Export",
+  "photoMaker.presetTitle": "Size preset",
+  "photoMaker.customWidth": "Width (px)",
+  "photoMaker.customHeight": "Height (px)",
+  "photoMaker.formatTitle": "File format",
+  "photoMaker.formatLocked": "PNG is required for a transparent background.",
+  "photoMaker.previewLabel": "Result preview",
+  "photoMaker.download": "Download image",
+  "photoMaker.downloading": "Preparing your download…",
+  "photoMaker.sizeNote":
+    "File size is measured from the exported file, never estimated.",
+  "photoMaker.outputSize": "Output size",
+  "photoMaker.actualSize": "Actual file size",
+  "photoMaker.targetSize": "Target size",
+  "photoMaker.noTarget": "No target for this preset",
+  "photoMaker.meetsTarget": "Meets the target",
+  "photoMaker.aboveTarget": "Above the target",
+  "photoMaker.jpegQuality": "JPEG quality",
+  "photoMaker.notExported": "Not exported yet",
+  "photoMaker.pngNote":
+    "PNG compression cannot be tuned to a size target. Use JPEG with a white or sky-blue background for a smaller file.",
+  "photoMaker.jpegNote":
+    "If the file stays above the target, try a simpler photo or a smaller custom size.",
+
+  "photoMaker.error.unsupportedType":
+    "That file type is not supported. Please choose a JPG, PNG, or WebP image.",
+  "photoMaker.error.tooLarge":
+    "That file is too large. The maximum size is 10 MB.",
+  "photoMaker.error.empty":
+    "That file is empty. Please choose another image.",
+  "photoMaker.error.decode":
+    "That file could not be read as an image. Please try a different file.",
+  "photoMaker.error.bgRemoval":
+    "Background removal failed. The model downloads from the internet on first use, so check your connection and try again.",
+  "photoMaker.error.export":
+    "The image could not be exported. Please try again.",
+  "photoMaker.error.customSize":
+    "Enter a width and height between 16 and 4000 pixels.",
+
   "signOut.failed": "Could not sign out. Please try again.",
 } as const
 
@@ -147,6 +221,7 @@ export const bn: Record<TranslationKey, string> = {
   "common.loading": "লোড হচ্ছে...",
   "common.backToDashboard": "ড্যাশবোর্ডে ফিরে যান",
   "common.comingSoon": "শীঘ্রই আসছে",
+  "common.ready": "ব্যবহারযোগ্য",
 
   "nav.mainNavigation": "প্রধান নেভিগেশন",
   "nav.dashboard": "ড্যাশবোর্ড",
@@ -264,6 +339,79 @@ export const bn: Record<TranslationKey, string> = {
   appVersion: "v1.0.0",
 
   "dashboard.stats.localValue": "ডিভাইসেই",
+
+  "photoMaker.privacyNote":
+    "সম্পূর্ণ আপনার ব্রাউজারেই প্রসেস হয় — আপনার ছবি কোথাও আপলোড হয় না।",
+  "photoMaker.uploadTitle": "আপলোড",
+  "photoMaker.chooseFile": "ছবি বেছে নিন",
+  "photoMaker.dropHint": "অথবা এখানে টেনে ছাড়ুন",
+  "photoMaker.replaceFile": "ছবি বদলান",
+  "photoMaker.clear": "ছবি সরান",
+  "photoMaker.allowedTypes": "JPG, PNG, বা WebP · সর্বোচ্চ ১০ MB",
+  "photoMaker.sourceInfo": "মূল ছবি",
+  "photoMaker.dimensions": "মাপ",
+  "photoMaker.fileSize": "ফাইলের সাইজ",
+  "photoMaker.fileName": "ফাইল",
+  "photoMaker.loading": "আপনার ছবি প্রস্তুত হচ্ছে…",
+
+  "photoMaker.editTitle": "সমন্বয়",
+  "photoMaker.rotateLeft": "বামে ঘোরান",
+  "photoMaker.rotateRight": "ডানে ঘোরান",
+  "photoMaker.removeBackground": "ব্যাকগ্রাউন্ড সরান",
+  "photoMaker.removingBackground": "ব্যাকগ্রাউন্ড সরানো হচ্ছে…",
+  "photoMaker.removingModel":
+    "প্রথমবার ব্যাকগ্রাউন্ড মডেলটি ইন্টারনেট থেকে নামানো হচ্ছে — এতে সময় লাগতে পারে।",
+  "photoMaker.backgroundRemoved": "ব্যাকগ্রাউন্ড সরানো হয়েছে।",
+  "photoMaker.resetImage": "মূল ছবিতে ফিরুন",
+
+  "photoMaker.backgroundTitle": "পটভূমি",
+  "photoMaker.backgroundNote":
+    "ব্যাকগ্রাউন্ড সরানো ও সম্পাদনা আপনার ডিভাইসেই হয় — কিছুই আপলোড হয় না।",
+
+  "photoMaker.cropTitle": "ক্রপ",
+  "photoMaker.cropHint":
+    "ছবি ঠিক করতে কোণগুলো টেনে নিন। কোনো কোণ ফোকাস থাকলে অ্যারো কী দিয়ে মাপ বদলান।",
+  "photoMaker.cropRegion": "ক্রপ এলাকা — অ্যারো কী দিয়ে সরান",
+  "photoMaker.resetCrop": "ফ্রেম অনুযায়ী সাজান",
+
+  "photoMaker.exportTitle": "এক্সপোর্ট",
+  "photoMaker.presetTitle": "সাইজ প্রিসেট",
+  "photoMaker.customWidth": "প্রস্থ (পিক্সেল)",
+  "photoMaker.customHeight": "দৈর্ঘ্য (পিক্সেল)",
+  "photoMaker.formatTitle": "ফাইল ফরম্যাট",
+  "photoMaker.formatLocked": "স্বচ্ছ পটভূমির জন্য PNG আবশ্যক।",
+  "photoMaker.previewLabel": "ফলাফল প্রিভিউ",
+  "photoMaker.download": "ছবি ডাউনলোড",
+  "photoMaker.downloading": "ডাউনলোড প্রস্তুত হচ্ছে…",
+  "photoMaker.sizeNote":
+    "ফাইলের সাইজ এক্সপোর্ট করা ফাইল থেকে মাপা হয়, অনুমান করা হয় না।",
+  "photoMaker.outputSize": "আউটপুটের মাপ",
+  "photoMaker.actualSize": "প্রকৃত ফাইল সাইজ",
+  "photoMaker.targetSize": "লক্ষ্য সাইজ",
+  "photoMaker.noTarget": "এই প্রিসেটের কোনো লক্ষ্য নেই",
+  "photoMaker.meetsTarget": "লক্ষ্য পূরণ হয়েছে",
+  "photoMaker.aboveTarget": "লক্ষ্যের চেয়ে বেশি",
+  "photoMaker.jpegQuality": "JPEG কোয়ালিটি",
+  "photoMaker.notExported": "এখনো এক্সপোর্ট করা হয়নি",
+  "photoMaker.pngNote":
+    "PNG কমপ্রেশন সাইজ লক্ষ্য অনুযায়ী সাজানো যায় না। ছোট ফাইলের জন্য সাদা বা আকাশি নীল পটভূমি দিয়ে JPEG ব্যবহার করুন।",
+  "photoMaker.jpegNote":
+    "ফাইল এখনো লক্ষ্যের চেয়ে বেশি থাকলে সহজ ছবি বা ছোট কাস্টম মাপ চেষ্টা করুন।",
+
+  "photoMaker.error.unsupportedType":
+    "এই ধরনের ফাইল সমর্থিত নয়। অনুগ্রহ করে একটি JPG, PNG বা WebP ছবি বেছে নিন।",
+  "photoMaker.error.tooLarge":
+    "ফাইলটি খুব বড়। সর্বোচ্চ সাইজ ১০ MB।",
+  "photoMaker.error.empty":
+    "ফাইলটি খালি। অনুগ্রহ করে অন্য একটি ছবি বেছে নিন।",
+  "photoMaker.error.decode":
+    "ফাইলটি ছবি হিসেবে পড়া যায়নি। অনুগ্রহ করে অন্য একটি ফাইল চেষ্টা করুন।",
+  "photoMaker.error.bgRemoval":
+    "ব্যাকগ্রাউন্ড সরানো যায়নি। প্রথমবার মডেলটি ইন্টারনেট থেকে নামে, তাই সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+  "photoMaker.error.export":
+    "ছবি এক্সপোর্ট করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "photoMaker.error.customSize":
+    "১৬ থেকে ৪০০০ পিক্সেলের মধ্যে প্রস্থ ও দৈর্ঘ্য লিখুন।",
 
   "signOut.failed": "সাইন আউট করা যায়নি। আবার চেষ্টা করুন।",
 }
