@@ -125,6 +125,7 @@ export const tools: Tool[] = [
     },
     category: "documents",
     icon: Briefcase,
+    status: "available",
     plan: [
       {
         en: "Split-screen editor with a live A4 preview.",
@@ -139,8 +140,8 @@ export const tools: Tool[] = [
         bn: "লোড ও সম্পাদনা করা যায় এমন ফ্রেশার সিভির নমুনা।",
       },
       {
-        en: "One-click PDF export.",
-        bn: "এক ক্লিকে PDF এক্সপোর্ট।",
+        en: "Selectable A4 PDF export and private account saves.",
+        bn: "নির্বাচনযোগ্য লেখাসহ A4 PDF এবং ব্যক্তিগত অ্যাকাউন্টে সিভি সংরক্ষণ।",
       },
     ],
   },

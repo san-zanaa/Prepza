@@ -1,0 +1,204 @@
+@page prepza-cv {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.cv-paper {
+  box-sizing: border-box;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  padding: 15mm 16mm 19mm;
+  background: white;
+  color: #171717;
+  font-family: Arial, var(--font-bengali), sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.38;
+  text-align: left;
+  color-scheme: light;
+}
+
+.cv-paper-classic {
+  font-family: "Times New Roman", var(--font-bengali), serif;
+  font-size: 11pt;
+}
+
+.cv-paper-executive {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10pt;
+  line-height: 1.46;
+}
+
+.cv-paper-content {
+  display: flow-root;
+  height: 263mm;
+}
+
+.cv-block {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-name {
+  font-size: 25pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cv-paper-classic :is(.cv-name, .cv-lead, .cv-contact) {
+  text-align: center;
+}
+
+.cv-paper-executive .cv-name {
+  font:
+    700 31pt/1.15 "Times New Roman",
+    var(--font-bengali),
+    serif;
+  border-bottom: 1.5pt solid #252525;
+  padding-bottom: 2.5mm;
+}
+
+.cv-paper-header img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  margin-bottom: 2mm;
+  object-fit: contain;
+}
+
+.cv-paper-classic .cv-paper-header img {
+  margin-inline: auto;
+}
+
+.cv-paper-executive .cv-paper-header img {
+  margin-left: auto;
+}
+
+.cv-lead {
+  margin-top: 1mm;
+  font-size: 12pt;
+}
+
+.cv-contact,
+.cv-detail {
+  margin-top: 0.55mm;
+  font-size: 0.94em;
+}
+
+.cv-paper a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.cv-sample {
+  margin-bottom: 1.7mm;
+  color: #444;
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.cv-section {
+  margin-top: 3.7mm;
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cv-paper-classic .cv-section {
+  border-top: 0.65pt solid #333;
+  padding-top: 0.9mm;
+}
+
+.cv-paper-modern .cv-section {
+  border-bottom: 0.5pt solid #acacac;
+  padding-bottom: 0.7mm;
+}
+
+.cv-paper-executive .cv-section {
+  margin-top: 4.8mm;
+  border-left: 2pt solid #252525;
+  padding-left: 2mm;
+  letter-spacing: 0.025em;
+}
+
+.cv-paper[lang="bn"] .cv-section {
+  letter-spacing: normal;
+}
+
+.cv-entry {
+  margin-top: 1.7mm;
+  font-weight: 700;
+}
+
+.cv-paragraph,
+.cv-bullet {
+  margin-top: 1.1mm;
+}
+
+.cv-bullet {
+  position: relative;
+  padding-left: 3.3mm;
+}
+
+.cv-bullet::before {
+  position: absolute;
+  left: 0;
+  content: "•";
+}
+
+.cv-paper-number {
+  position: absolute;
+  bottom: 8mm;
+  inset-inline: 16mm;
+  font-size: 9pt;
+  text-align: right;
+}
+
+.cv-measurement {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cv-preview-papers .cv-paper {
+  box-shadow: 0 1px 8px rgb(0 0 0 / 12%);
+}
+
+.cv-preview-papers .cv-paper[hidden] {
+  display: none;
+}
+
+#prepza-cv-print {
+  display: none;
+}
+
+@media print {
+  html:has(#prepza-cv-print:not(:empty)),
+  body:has(> #prepza-cv-print:not(:empty)) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  body:has(> #prepza-cv-print:not(:empty)) > :not(#prepza-cv-print) {
+    display: none !important;
+  }
+
+  #prepza-cv-print:not(:empty) {
+    display: block;
+  }
+
+  #prepza-cv-print .cv-paper {
+    page: prepza-cv;
+    height: 296.9mm;
+    margin: 0;
+  }
+
+  #prepza-cv-print .cv-paper + .cv-paper {
+    break-before: page;
+  }
+}

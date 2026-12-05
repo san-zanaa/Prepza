@@ -39,9 +39,12 @@ one clean dashboard — processed locally in the browser wherever possible.
   details in English or Bangla, add an optional PNG or JPEG logo, and choose
   from 20 layouts in a visual gallery with a live A4 preview and PDF
   download. Assignment covers and lab reports each have ten dedicated designs.
+- **ATS CV Builder** (`/cv-builder`) — bilingual split-screen editor with
+  Bangladesh-specific education levels, three single-column templates, a
+  fictional fresher sample, multi-page A4 preview, and selectable PDF text.
+  Signed-in users can create, edit, duplicate, and delete private CVs.
 - **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
-  - `/cv-builder` — ATS CV Builder
   - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
   - `/calculators` — Age, Score & Fee Calculators
   - `/career-guide` — Career Roadmap & Skill Guide
@@ -58,7 +61,7 @@ one clean dashboard — processed locally in the browser wherever possible.
 | Language   | TypeScript (strict)                        |
 | UI         | React 19, Tailwind CSS v4                  |
 | Icons      | Lucide React                               |
-| PDF export | pdf-lib and Canvas                         |
+| PDF export | pdf-lib and Canvas for covers, browser print for CVs |
 | Auth       | Better Auth + `@better-auth/mongo-adapter` |
 | Background removal | `@imgly/background-removal` (client-side, on-device model) |
 | Database   | MongoDB (Atlas)                           |
@@ -151,7 +154,7 @@ components/
 ├── auth/              # sign-in/up forms, branding
 ├── dashboard/         # study tracker, tool cards/search, recent, favourites, tips
 ├── layout/            # DashboardShell, Sidebar, Navbar
-├── tools/             # Photo Maker, Cover Page Maker, and planned tool pages
+├── tools/             # Photo Maker, Cover Page Maker, CV Builder, and planned tools
 └── ui/                # button, input, card, badge, popover-menu
 contexts/              # PreferencesContext (language, text size)
 data/                  # tools, navigation, translations (single sources)
@@ -178,19 +181,21 @@ types/                 # shared TypeScript contracts
 
 ## Privacy
 
-<<<<<<< Updated upstream
-- Better Auth stores account credentials in MongoDB. Prepza-Server stores
-  completed study sessions and goals for the signed-in account. An active
-  timer is kept in the browser until the user finishes it.
-- Phase 1 sends no analytics, has no third-party trackers, and uses no paid
-  APIs. Future document tools are designed to process files fully in the
-  browser (Canvas API, client-side PDF libraries).
+- Better Auth stores account credentials in MongoDB and hashes them.
+  Prepza-Server stores completed study sessions and goals for the signed-in
+  account. An active timer is kept in the browser until the user finishes it.
 - The cover page form, logo, and PDF are processed in the browser. The tool
   keeps draft information in memory until you leave or reload the page.
 - Recent tools, favourites, and all preferences are stored only in the
   browser's `localStorage`.
+- CV edits recover from a draft scoped to the signed-in account on the
+  current browser. Saving sends the CV to the authenticated Prepza API.
+  Exporting a PDF uses the browser's print engine locally.
 >>>>>>> Stashed changes
   browser's `localStorage`.
+- CV edits recover from a draft scoped to the signed-in account on the
+  current browser. Saving sends the CV to the authenticated Prepza API.
+  Exporting a PDF uses the browser's print engine locally.
 
 ## Deployment
 
@@ -208,6 +213,9 @@ types/                 # shared TypeScript contracts
 
 - Cover-page PDFs contain a 300 dpi image of the page. Bangla text preserves
   its shaping, and PDF text selection and search are unavailable.
+- CV export opens the browser's print dialog. Select **Save as PDF** to
+  download the selectable, A4 document. Filename suggestions and ATS
+  parsing behavior depend on the browser and recruitment software.
 - Speech recognition (planned for Voice Notes) depends on browser support
   (Chrome/Edge); unsupported browsers will show a clear message.
 - Background removal downloads the on-device model from the internet on first
