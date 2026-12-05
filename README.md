@@ -13,11 +13,18 @@ one clean dashboard — processed locally in the browser wherever possible.
 
 ## Main features
 
-- **Authentication** — Better Auth (email + password) with MongoDB Atlas,
-  server-side route protection, sign-up/sign-in/sign-out.
+- **Authentication** — Better Auth with email and password, plus optional
+  Google, Apple, and GitHub sign-in through Prepza-Server.
 - **Dashboard** — personalized greeting, global tool search, category
-  browsing, quick access shortcuts, real "recently used" history (stored
-  locally), and practical tips. No fake analytics or vanity stats.
+  browsing, recent and favourite tools stored on the device, and tips.
+  Home and all tool pages are available to guests.
+- **Study Streak & Time Tracker** — a persistent Home timer, daily study goal,
+  20-week calendar, session history, and streak and XP tracking through
+  Prepza-Server.
+- **Pomodoro** — Home offers an editable focus timer to everyone. The
+  defaults are 25 minutes of focus, 5-minute short breaks, and a 15-minute
+  break after four completed focus rounds. When a phase ends, the next one
+  is ready to start. The countdown survives a page reload.
 - **Bilingual interface** — English and বাংলা with a centralized translation
   system (compile-time parity between languages).
 - **Accessibility** — Light, Dark, and High-contrast themes; Normal/Large
@@ -66,17 +73,28 @@ cd prepza
 npm install
 ```
 
-Create a `.env` file in the project root:
+Run the sibling `Prepza-Server` project in a second terminal. On PowerShell:
 
-```bash
-BETTER_AUTH_SECRET=<random-secret>        # npx @better-auth/cli secret
-BETTER_AUTH_URL=http://localhost:3000
-MONGODB_URL=mongodb+srv://<user>:<pass>@<cluster>/<db>
+```powershell
+cd ../Prepza-Server
+npm install
+Copy-Item .env.example .env   # first-time setup
 ```
 
-> Never commit `.env`. All three variables are required — Better Auth reads
-> the first two automatically, and `lib/auth.ts` fails fast with a clear
-> message if `MONGODB_URL` is missing.
+Set the server's MongoDB URI, database name, and Better Auth secret in its
+`.env`, then run `npm run dev` there. For existing accounts and sessions,
+use the original database and secret. The local defaults use port 5000 for
+the API and port 3000 for the frontend.
+
+In the frontend directory, run `npm run dev`. To use a different backend,
+set `PREPZA_API_URL` and `NEXT_PUBLIC_API_URL` in the frontend's `.env.local`
+to its HTTP(S) origin. Both default to `http://localhost:5000`.
+Visit `http://localhost:3000/api/health` to check connectivity and database
+health. Sign in and reload the dashboard to verify session continuity.
+
+The sign-in and sign-up pages support Google, Apple, and GitHub using credentials configured in
+`Prepza-Server/.env`. See the backend README for callback URLs and Apple's
+HTTPS requirements.
 
 ## Development commands
 
@@ -89,35 +107,70 @@ npm run typecheck  # tsc --noEmit
 npm run format     # Prettier (sorts Tailwind classes too)
 ```
 
+## Verify the Home study section locally
+
+Open Home in a private browser window. It should load directly with the
+Pomodoro timer and **Make it strict** card as the first section. Start,
+pause, skip a phase, or reset the cycle. The fourth completed focus round
+leads to a 15-minute break with the default settings. Open the settings
+gear, change a duration during a running phase, and confirm the active
+countdown keeps its original duration. Guest settings and timer state
+stay in browser storage. Filter the browser Network panel for
+`/api/v1/study` and verify there are zero requests while using the guest
+timer.
+
+1. Start Prepza-Server and Prepza, then sign in with a test account. Home
+   uses the server session to show the **Pomodoro** and **Full Time (Strict)**
+   tabs with a shared goal, stats, calendar, and history. A new account
+   starts with an empty history and zero XP.
+2. Save Pomodoro settings and sign in on another browser to verify they
+   sync. Complete a focus round and confirm it appears in history as
+   **Pomodoro**. Breaks and skipped focus rounds do not appear in history.
+3. Switch to Full Time and start the stopwatch with an optional subject.
+   The other timer cannot start while one timer is running. Reload Home,
+   open Full Time again, then pause, resume, and finish. The session should
+   appear as **Full**. Failed saves retain their original timestamps so
+   retrying cannot add the same time twice.
+4. Edit the daily goal in hours and save. Check the progress bar, then use
+   the calendar's arrow keys to inspect the date, study time, and goal status.
+   Study days follow Asia/Dhaka, including when the browser uses another
+   timezone. Streaks and XP come from Prepza-Server.
+5. In both modes, switch between English and Bengali and check Dark and
+   High Contrast. At 375 px, the study cards stack. In Strict Mode, the
+   calendar scrolls inside its own container with today visible first.
+
 ## Project structure
 
 ```
 app/
 ├── (auth)/            # sign-in, sign-up (redirects authed users home)
-├── (dashboard)/       # protected routes: dashboard + 11 tool pages
-├── api/auth/[...all]/ # Better Auth route handler
+├── (dashboard)/       # public Home and 11 tool pages
 ├── layout.tsx         # fonts, metadata, theme + preferences providers
 └── globals.css        # design tokens (light/dark/high-contrast)
 components/
 ├── auth/              # sign-in/up forms, branding
-├── dashboard/         # hero, tool cards/search, recent, tips
+├── dashboard/         # study tracker, tool cards/search, recent, favourites, tips
 ├── layout/            # DashboardShell, Sidebar, Navbar
 ├── tools/             # Photo Maker, Cover Page Maker, and planned tool pages
 └── ui/                # button, input, card, badge, popover-menu
 contexts/              # PreferencesContext (language, text size)
 data/                  # tools, navigation, translations (single sources)
+hooks/                 # timer and study data
 lib/                   # auth, session, storage, error mapping, utils
 types/                 # shared TypeScript contracts
 ```
 
 ## Architecture notes
 
-- **Route protection** is server-side: `app/(dashboard)/layout.tsx` calls
-  `requireSession()` (Better Auth `auth.api.getSession`), which redirects
-  unauthenticated requests to `/sign-in`. There are no client-only guards.
-- **Passwords and sessions** are handled entirely by Better Auth — they are
+- **Optional sign-in** lets guests open Home and tools directly. A session
+  enables account features such as Study Streak sync. Language, theme, and
+  text size are stored on the device and work for guests. Account-only pages
+  can use the server-side `requireSession()` guard.
+- **API routing** uses same-origin rewrites for `/api/auth/*`, `/api/v1/*`,
+  and `/api/health`. The browser sends session cookies to the frontend.
+- **Passwords and sessions** are handled entirely by Better Auth on Prepza-Server — they are
   never stored or handled by application code.
-- **Preferences and recent tools** live in `localStorage` and are read via
+- **Preferences, recent tools, and favourites** live in `localStorage` and are read via
   `useSyncExternalStore`, so they behave like the external stores they are
   (cross-tab sync, no hydration flashes).
 - **Translation parity** is enforced by types: `bn` must implement every key
@@ -125,20 +178,31 @@ types/                 # shared TypeScript contracts
 
 ## Privacy
 
-- Account credentials are stored in MongoDB (hashed by Better Auth);
-  nothing else leaves the device.
+<<<<<<< Updated upstream
+- Better Auth stores account credentials in MongoDB. Prepza-Server stores
+  completed study sessions and goals for the signed-in account. An active
+  timer is kept in the browser until the user finishes it.
+- Phase 1 sends no analytics, has no third-party trackers, and uses no paid
+  APIs. Future document tools are designed to process files fully in the
+  browser (Canvas API, client-side PDF libraries).
 - The cover page form, logo, and PDF are processed in the browser. The tool
   keeps draft information in memory until you leave or reload the page.
-- "Recently used" tools and all preferences are stored only in the
+- Recent tools, favourites, and all preferences are stored only in the
+  browser's `localStorage`.
+>>>>>>> Stashed changes
   browser's `localStorage`.
 
 ## Deployment
 
-1. Push to GitHub and import the repo in Vercel.
-2. Set `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (your production URL), and
-   `MONGODB_URL` in the project environment variables.
-3. Allow Vercel's egress IPs (or `0.0.0.0/0` for Atlas IP access list) and
-   deploy.
+1. Deploy Prepza-Server on a Node host with access to MongoDB. Set its
+   database credentials, Better Auth secret, `BETTER_AUTH_URL` (backend
+   HTTPS origin), and `FRONTEND_URL` (browser-facing HTTPS origin).
+2. Import the frontend repo into Vercel. Set `PREPZA_API_URL` and
+   `NEXT_PUBLIC_API_URL` to the backend HTTPS origin, then deploy. Rebuild
+   after changing either value.
+3. For direct browser calls to the study API, use HTTPS subdomains of the
+   same parent domain. Scope the session cookie to that parent domain and
+   allow credentialed requests from the exact frontend origin.
 
 ## Known limitations
 

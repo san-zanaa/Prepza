@@ -1,5 +1,4 @@
 import { redirect } from "next/navigation"
-import { GraduationCap } from "lucide-react"
 
 import { AuthBranding } from "@/components/auth/AuthBranding"
 import { getSession } from "@/lib/session"
@@ -14,18 +13,10 @@ export default async function AuthLayout({
   if (session) redirect("/")
 
   return (
-    <div className="flex min-h-svh flex-col lg:flex-row">
+    <div className="grid min-h-svh grid-rows-[auto_1fr] bg-background lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-1">
       <AuthBranding />
-      <main className="flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
-        <div className="w-full max-w-[420px]">
-          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <GraduationCap className="size-5" aria-hidden />
-            </span>
-            <span className="text-lg font-semibold tracking-tight">Prepza</span>
-          </div>
-          {children}
-        </div>
+      <main className="grid min-w-0 items-center justify-items-center px-4 py-8 sm:px-8 sm:py-12">
+        <div className="w-full max-w-[28rem]">{children}</div>
       </main>
     </div>
   )

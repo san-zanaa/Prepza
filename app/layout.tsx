@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Inter, Noto_Sans_Bengali } from "next/font/google"
+import Script from "next/script"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -58,10 +59,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", inter.variable, notoSansBengali.variable)}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: preferenceScript }} />
-      </head>
       <body>
+        <Script id="prepza-preferences" strategy="beforeInteractive">
+          {preferenceScript}
+        </Script>
         <ThemeProvider>
           <PreferencesProvider>{children}</PreferencesProvider>
         </ThemeProvider>

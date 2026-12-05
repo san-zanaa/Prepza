@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
 
+import { SocialAuthOptions } from "@/components/auth/SocialAuthOptions"
 import { PasswordField } from "@/components/auth/PasswordField"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -15,22 +15,24 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type SignUpFormProps = {
   onSwitchToSignIn: () => void
+  returnPath: string
 }
 
-export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
+export function SignUpForm({ onSwitchToSignIn, returnPath }: SignUpFormProps) {
   const { t } = useTranslations()
-  const router = useRouter()
 
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [pending, setPending] = useState(false)
+  const [socialPending, setSocialPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pending || socialPending) return
     setError(null)
     setSuccess(null)
 
@@ -79,8 +81,7 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
 
       if (data) {
         setSuccess(t("auth.signUpSuccess"))
-        router.push("/")
-        router.refresh()
+        window.location.replace(returnPath)
       }
     } catch {
       setError(t("auth.error.network"))
@@ -89,7 +90,18 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 [&_input]:h-11"
+      noValidate
+    >
+      <SocialAuthOptions
+        mode="sign-up"
+        returnPath={returnPath}
+        disabled={pending}
+        onPendingChange={setSocialPending}
+      />
+
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="sign-up-name"
@@ -173,9 +185,9 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
 
       <Button
         type="submit"
-        disabled={pending}
+        disabled={pending || socialPending}
         size="lg"
-        className="mt-1 w-full"
+        className="min-h-11 w-full"
       >
         {pending ? (
           <>
@@ -194,6 +206,7 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
         {t("auth.haveAccount")}{" "}
         <button
           type="button"
+          disabled={pending || socialPending}
           onClick={onSwitchToSignIn}
           className="font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-primary"
         >

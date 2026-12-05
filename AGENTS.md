@@ -51,7 +51,7 @@ Important Technology Rules
 9. Use lucide-react for icons.
 10. Avoid unnecessary external dependencies.
 11. Do not use paid services or API keys.
-12. Do not introduce a backend unless explicitly requested.
+12. Prepza-Server provides the backend for signed-in Study Streak. All other tools process their data 100% client-side and work without signing in.
 3. Design System
 Prepza must have a premium, modern SaaS interface.
 

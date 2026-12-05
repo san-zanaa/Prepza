@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowRight, Search } from "lucide-react"
 
@@ -18,6 +18,7 @@ const MAX_RESULTS = 6
 export function ToolSearch({ className }: ToolSearchProps) {
   const { t, language } = usePreferences()
   const router = useRouter()
+  const resultsId = useId()
 
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState(false)
@@ -78,7 +79,7 @@ export function ToolSearch({ className }: ToolSearchProps) {
         type="search"
         role="combobox"
         aria-expanded={open}
-        aria-controls="tool-search-results"
+        aria-controls={open ? resultsId : undefined}
         aria-label={t("common.searchLabel")}
         placeholder={t("common.search")}
         value={query}
@@ -93,7 +94,7 @@ export function ToolSearch({ className }: ToolSearchProps) {
 
       {open ? (
         <ul
-          id="tool-search-results"
+          id={resultsId}
           className="absolute top-full right-0 left-0 z-50 mt-2 overflow-hidden rounded-xl border border-border bg-surface p-1.5 shadow-[var(--shadow-card)]"
         >
           {results.length === 0 ? (

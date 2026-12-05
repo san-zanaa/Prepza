@@ -6,6 +6,7 @@ import type { FontSizePreference, Language } from "@/types"
 const LANGUAGE_KEY = "prepza.language"
 const FONT_SIZE_KEY = "prepza.fontSize"
 const RECENT_TOOLS_KEY = "prepza.recentTools"
+const FAVORITE_TOOLS_KEY = "prepza.favoriteTools"
 const SIDEBAR_KEY = "prepza.sidebarCollapsed"
 const MAX_RECENT_TOOLS = 8
 
@@ -24,6 +25,7 @@ function handleStorageEvent(event: StorageEvent): void {
     event.key === LANGUAGE_KEY ||
     event.key === FONT_SIZE_KEY ||
     event.key === RECENT_TOOLS_KEY ||
+      event.key === FAVORITE_TOOLS_KEY ||
     event.key === SIDEBAR_KEY
   ) {
     emitChange()
@@ -82,7 +84,7 @@ export function writeFontSize(next: FontSizePreference): void {
 
 const knownToolIds = new Set(tools.map((tool) => tool.id))
 
-function parseRecentTools(raw: string | null): string[] {
+function parseToolIds(raw: string | null): string[] {
   if (!raw) return []
   try {
     const parsed: unknown = JSON.parse(raw)
@@ -91,7 +93,6 @@ function parseRecentTools(raw: string | null): string[] {
       .filter(
         (id): id is string => typeof id === "string" && knownToolIds.has(id)
       )
-      .slice(0, MAX_RECENT_TOOLS)
   } catch {
     return []
   }
@@ -104,7 +105,7 @@ export function readRecentTools(): string[] {
   const raw = safeRead(RECENT_TOOLS_KEY)
   if (raw !== recentRawCache) {
     recentRawCache = raw
-    recentIdsCache = parseRecentTools(raw)
+    recentIdsCache = parseToolIds(raw).slice(0, MAX_RECENT_TOOLS)
   }
   return recentIdsCache
 }
@@ -115,6 +116,26 @@ export function recordToolVisit(toolId: string): void {
   const current = readRecentTools().filter((id) => id !== toolId)
   const next = [toolId, ...current].slice(0, MAX_RECENT_TOOLS)
   safeWrite(RECENT_TOOLS_KEY, JSON.stringify(next))
+  emitChange()
+}
+
+let favoriteRawCache: string | null | undefined
+let favoriteIdsCache: string[] = []
+
+export function readFavoriteTools(): string[] {
+  const raw = safeRead(FAVORITE_TOOLS_KEY)
+  if (raw !== favoriteRawCache) {
+    favoriteRawCache = raw
+    favoriteIdsCache = [...new Set(parseToolIds(raw))]
+  }
+  return favoriteIdsCache
+}
+
+export function toggleFavoriteTool(toolId: string): void {
+  if (!knownToolIds.has(toolId)) return
+  const current = readFavoriteTools()
+  const next = current.includes(toolId) ? current.filter(id => id !== toolId) : [...current, toolId]
+  safeWrite(FAVORITE_TOOLS_KEY, JSON.stringify(next))
   emitChange()
 }
 

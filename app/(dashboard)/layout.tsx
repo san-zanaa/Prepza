@@ -1,4 +1,4 @@
-import { requireSession } from "@/lib/session"
+import { getSession } from "@/lib/session"
 import { DashboardShell } from "@/components/layout/DashboardShell"
 
 export default async function DashboardLayout({
@@ -6,7 +6,15 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  const { user } = await requireSession()
+  const session = await getSession()
+  const user = session
+    ? {
+        id: session.user.id,
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image,
+      }
+    : null
 
   return <DashboardShell user={user}>{children}</DashboardShell>
 }

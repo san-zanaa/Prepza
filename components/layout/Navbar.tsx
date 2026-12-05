@@ -1,6 +1,7 @@
 "use client"
 
-import { usePathname, useRouter } from "next/navigation"
+import Link from "next/link"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useSyncExternalStore, useState } from "react"
 import {
@@ -17,7 +18,7 @@ import {
 } from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { MenuItem, PopoverMenu } from "@/components/ui/popover-menu"
 import { usePreferences } from "@/contexts/PreferencesContext"
 import { tools } from "@/data/tools"
@@ -27,7 +28,7 @@ import { cn } from "@/lib/utils"
 import type { Language, SessionUser, ThemePreference } from "@/types"
 
 type NavbarProps = {
-  user: SessionUser
+  user: SessionUser | null
   onOpenMenu: () => void
 }
 
@@ -65,6 +66,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
   const { t, language, setLanguage, fontSize, setFontSize } = usePreferences()
   const { resolvedTheme, setTheme } = useTheme()
   const pathname = usePathname()
+  const search = useSearchParams().toString()
   const router = useRouter()
 
   const [signOutPending, setSignOutPending] = useState(false)
@@ -91,7 +93,10 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
         : Contrast
 
   const title = getPageTitle(pathname, language)
-  const initial = user.name.trim().charAt(0).toUpperCase() || "U"
+  const initial = user?.name.trim().charAt(0).toUpperCase() || "U"
+  const currentPath = search ? `${pathname}?${search}` : pathname
+  const accountQuery =
+    currentPath === "/" ? "" : `?next=${encodeURIComponent(currentPath)}`
 
   async function handleSignOut() {
     if (signOutPending) return
@@ -102,19 +107,23 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
       const { error } = await authClient.signOut()
       if (error) {
         setSignOutError(true)
-        setSignOutPending(false)
         return
       }
-      router.push("/sign-in")
       router.refresh()
     } catch {
       setSignOutError(true)
+    } finally {
       setSignOutPending(false)
     }
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur sm:px-5">
+    <header
+      className={cn(
+        "sticky top-0 z-30 flex shrink-0 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur sm:px-5",
+        user ? "h-16" : "min-h-16 flex-wrap py-2 sm:flex-nowrap"
+      )}
+    >
       <button
         type="button"
         onClick={onOpenMenu}
@@ -129,7 +138,9 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
       </h1>
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <ToolSearch className="hidden w-56 sm:block lg:w-64" />
+        <ToolSearch
+          className={cn("hidden w-56 lg:w-64", user ? "sm:block" : "md:block")}
+        />
 
         {/* Language */}
         <PopoverMenu
@@ -230,56 +241,73 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
           ))}
         </PopoverMenu>
 
-        <PopoverMenu
-          className="min-w-[240px]"
-          trigger={(props) => (
-            <button
-              type="button"
-              aria-label={t("profile.account")}
-              {...props}
-              className="flex items-center gap-1.5 rounded-full py-1 pr-1 pl-1 transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary sm:pl-1.5"
-            >
-              <span
-                aria-hidden
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
+        {user && (
+          <PopoverMenu
+            className="min-w-[240px]"
+            trigger={(props) => (
+              <button
+                type="button"
+                aria-label={t("profile.account")}
+                {...props}
+                className="flex items-center gap-1.5 rounded-full py-1 pr-1 pl-1 transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary sm:pl-1.5"
               >
-                {initial}
-              </span>
-              <span className="hidden max-w-[130px] truncate text-sm font-medium md:block">
-                {user.name}
-              </span>
-              <ChevronDown
-                className="hidden size-4 shrink-0 text-muted-foreground sm:block"
-                aria-hidden
-              />
-            </button>
-          )}
-        >
-          <div className="px-3 py-2">
-            <p className="truncate text-sm font-medium">{user.name}</p>
-            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-          </div>
-          <div className="mx-2 my-1 border-t border-border" />
-          <MenuItem
-            onSelect={() => {
-              void handleSignOut()
-            }}
-            className={cn(signOutPending && "opacity-70")}
-          >
-            {signOutPending ? (
-              <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden />
-            ) : (
-              <LogOut className="size-4 shrink-0" aria-hidden />
+                <span
+                  aria-hidden
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
+                >
+                  {initial}
+                </span>
+                <span className="hidden max-w-[130px] truncate text-sm font-medium md:block">
+                  {user.name}
+                </span>
+                <ChevronDown
+                  className="hidden size-4 shrink-0 text-muted-foreground sm:block"
+                  aria-hidden
+                />
+              </button>
             )}
-            {signOutPending ? t("profile.signingOut") : t("profile.signOut")}
-          </MenuItem>
-          {signOutError ? (
-            <p role="alert" className="px-3 py-2 text-xs text-destructive">
-              {t("signOut.failed")}
-            </p>
-          ) : null}
-        </PopoverMenu>
+          >
+            <div className="px-3 py-2">
+              <p className="truncate text-sm font-medium">{user.name}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {user.email}
+              </p>
+            </div>
+            <div className="mx-2 my-1 border-t border-border" />
+            <MenuItem
+              onSelect={() => {
+                void handleSignOut()
+              }}
+              className={cn(signOutPending && "opacity-70")}
+            >
+              {signOutPending ? (
+                <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden />
+              ) : (
+                <LogOut className="size-4 shrink-0" aria-hidden />
+              )}
+              {signOutPending ? t("profile.signingOut") : t("profile.signOut")}
+            </MenuItem>
+            {signOutError ? (
+              <p role="alert" className="px-3 py-2 text-xs text-destructive">
+                {t("signOut.failed")}
+              </p>
+            ) : null}
+          </PopoverMenu>
+        )}
       </div>
+      {!user && (
+        <div className="flex w-full shrink-0 justify-end gap-2 sm:w-auto">
+          <Link
+            className={buttonVariants({ variant: "outline" })}
+            href={`/sign-in${accountQuery}`}
+          >
+            {t("auth.signIn")}
+          </Link>
+          <Link className={buttonVariants()} href={`/sign-up${accountQuery}`}>
+            {t("auth.signUp")}
+          </Link>
+        </div>
+      )}
     </header>
   )
 }

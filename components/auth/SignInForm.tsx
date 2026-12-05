@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { ArrowRight, Loader2 } from "lucide-react"
 
+import { SocialAuthOptions } from "@/components/auth/SocialAuthOptions"
 import { PasswordField } from "@/components/auth/PasswordField"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -13,20 +13,22 @@ import { authClient } from "@/lib/auth-client"
 
 type SignInFormProps = {
   onSwitchToSignUp: () => void
+  returnPath: string
 }
 
-export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
+export function SignInForm({ onSwitchToSignUp, returnPath }: SignInFormProps) {
   const { t } = useTranslations()
-  const router = useRouter()
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [rememberMe, setRememberMe] = useState(true)
   const [pending, setPending] = useState(false)
+  const [socialPending, setSocialPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (pending || socialPending) return
     setError(null)
 
     if (!email.trim() || !password) {
@@ -49,8 +51,7 @@ export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
         return
       }
 
-      router.push("/")
-      router.refresh()
+      window.location.replace(returnPath)
     } catch {
       setError(t("auth.error.network"))
       setPending(false)
@@ -58,7 +59,27 @@ export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 [&_input:not([type=checkbox])]:h-11"
+      noValidate
+    >
+      <SocialAuthOptions
+        mode="sign-in"
+        returnPath={returnPath}
+        disabled={pending}
+        onPendingChange={setSocialPending}
+      />
+
+      {error && (
+        <p
+          role="alert"
+          className="rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
+        >
+          {error}
+        </p>
+      )}
+
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="sign-in-email"
@@ -100,20 +121,11 @@ export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
         </label>
       </div>
 
-      {error ? (
-        <p
-          role="alert"
-          className="rounded-lg bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
-        >
-          {error}
-        </p>
-      ) : null}
-
       <Button
         type="submit"
-        disabled={pending}
+        disabled={pending || socialPending}
         size="lg"
-        className="mt-1 w-full"
+        className="min-h-11 w-full"
       >
         {pending ? (
           <>
@@ -132,6 +144,7 @@ export function SignInForm({ onSwitchToSignUp }: SignInFormProps) {
         {t("auth.noAccount")}{" "}
         <button
           type="button"
+          disabled={pending || socialPending}
           onClick={onSwitchToSignUp}
           className="font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-primary"
         >

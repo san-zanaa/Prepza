@@ -20,7 +20,7 @@ import {
 import type { SessionUser } from "@/types"
 
 type DashboardShellProps = {
-  user: SessionUser
+  user: SessionUser | null
   children: ReactNode
 }
 
