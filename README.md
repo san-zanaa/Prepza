@@ -8,9 +8,8 @@ documents, calculators, career guidance, and everyday productivity tools into
 one clean dashboard — processed locally in the browser wherever possible.
 
 > **Project status:** Phase 1 (foundation) is complete — authentication,
-> dashboard shell, bilingual interface, theming, and all tool routes with
-> honest "coming soon" pages. The individual tools are implemented in later
-> phases; no tool functionality is simulated.
+> dashboard shell, bilingual interface, and theming. Phase 2 includes the
+> Photo & Signature Maker and the Assignment & Lab Report Cover Page Maker.
 
 ## Main features
 
@@ -29,11 +28,12 @@ one clean dashboard — processed locally in the browser wherever possible.
   sizes. Select Signature to upload an image or draw with a mouse, stylus, or
   finger, then download a 300 × 80 px signature under 60 KB.
 
-- **11 tool routes** — each with an honest placeholder page describing the
-  planned features:
+- **Assignment & Lab Report Cover Page Maker** (`/cover-page`) — edit academic
+  details in English or Bangla, add an optional PNG or JPEG logo, and choose
+  from four layouts with a live A4 preview and PDF download.
+- **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
   - `/cv-builder` — ATS CV Builder
-  - `/cover-page` — Assignment & Lab Report Cover Page Maker
   - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
   - `/calculators` — Age, Score & Fee Calculators
   - `/career-guide` — Career Roadmap & Skill Guide
@@ -50,6 +50,7 @@ one clean dashboard — processed locally in the browser wherever possible.
 | Language   | TypeScript (strict)                        |
 | UI         | React 19, Tailwind CSS v4                  |
 | Icons      | Lucide React                               |
+| PDF export | pdf-lib and Canvas                         |
 | Auth       | Better Auth + `@better-auth/mongo-adapter` |
 | Background removal | `@imgly/background-removal` (client-side, on-device model) |
 | Database   | MongoDB (Atlas)                           |
@@ -100,7 +101,7 @@ components/
 ├── auth/              # sign-in/up forms, branding
 ├── dashboard/         # hero, tool cards/search, recent, tips
 ├── layout/            # DashboardShell, Sidebar, Navbar
-├── tools/             # ToolPlaceholder (honest coming-soon page)
+├── tools/             # Photo Maker, Cover Page Maker, and planned tool pages
 └── ui/                # button, input, card, badge, popover-menu
 contexts/              # PreferencesContext (language, text size)
 data/                  # tools, navigation, translations (single sources)
@@ -125,9 +126,8 @@ types/                 # shared TypeScript contracts
 
 - Account credentials are stored in MongoDB (hashed by Better Auth);
   nothing else leaves the device.
-- Phase 1 sends no analytics, has no third-party trackers, and uses no paid
-  APIs. Future document tools are designed to process files fully in the
-  browser (Canvas API, client-side PDF libraries).
+- The cover page form, logo, and PDF are processed in the browser. The tool
+  keeps draft information in memory until you leave or reload the page.
 - "Recently used" tools and all preferences are stored only in the
   browser's `localStorage`.
 
@@ -141,8 +141,8 @@ types/                 # shared TypeScript contracts
 
 ## Known limitations
 
-- Tool pages are honest placeholders until their implementation phases ship;
-  nothing is faked or stubbed with sample output.
+- Cover-page PDFs contain a 300 dpi image of the page. Bangla text preserves
+  its shaping, and PDF text selection and search are unavailable.
 - Speech recognition (planned for Voice Notes) depends on browser support
   (Chrome/Edge); unsupported browsers will show a clear message.
 - Background removal downloads the on-device model from the internet on first

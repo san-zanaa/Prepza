@@ -147,13 +147,17 @@ export const tools: Tool[] = [
   {
     id: "cover-page",
     href: "/cover-page",
-    name: { en: "Cover Page Maker", bn: "কভার পেজ মেকার" },
+    name: {
+      en: "Assignment & Lab Report Cover Page Maker",
+      bn: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট কভার পেজ মেকার",
+    },
     description: {
-      en: "Generate assignment and lab report cover pages.",
-      bn: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্টের কভার পেজ তৈরি করুন।",
+      en: "Create an academic cover page, preview it live, and download it as an A4 PDF.",
+      bn: "একাডেমিক কভার পেজ তৈরি করুন, সঙ্গে সঙ্গে প্রিভিউ দেখুন এবং A4 PDF ডাউনলোড করুন।",
     },
     category: "documents",
     icon: FileSignature,
+    status: "available",
     plan: [
       {
         en: "Templates for assignment and lab report cover pages.",
