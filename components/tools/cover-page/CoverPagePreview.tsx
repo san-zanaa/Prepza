@@ -49,10 +49,15 @@ export function CoverPagePreview({
   return (
     <section aria-labelledby="cover-preview-heading" className={className}>
       <div className="rounded-xl border border-border bg-muted p-3 sm:p-5">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-2">
-          <h2 id="cover-preview-heading" className="text-sm font-semibold">
-            {t("cover.preview")}
-          </h2>
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+          <div>
+            <h2 id="cover-preview-heading" className="text-sm font-semibold">
+              {t("cover.livePreview")}
+            </h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {t(`cover.template.${template}`)}
+            </p>
+          </div>
           <span className="text-xs text-muted-foreground">
             {t("cover.paperSize")}
           </span>
@@ -66,7 +71,7 @@ export function CoverPagePreview({
           ref={canvas}
           aria-hidden="true"
           style={{ aspectRatio: `${a4.widthMm} / ${a4.heightMm}` }}
-          className="mx-auto block w-full max-w-[32rem] bg-white shadow-sm"
+          className="mx-auto block w-full max-w-[32rem] bg-white shadow-sm ring-1 ring-black/10 xl:max-w-[min(32rem,calc(70.7svh_-_8.5rem))]"
         />
         <article className="sr-only">
           <p>{content.institution}</p>

@@ -30,7 +30,8 @@ one clean dashboard — processed locally in the browser wherever possible.
 
 - **Assignment & Lab Report Cover Page Maker** (`/cover-page`) — edit academic
   details in English or Bangla, add an optional PNG or JPEG logo, and choose
-  from four layouts with a live A4 preview and PDF download.
+  from eight layouts in a visual gallery with a live A4 preview and PDF
+  download. The gallery offers layouts suited to each cover type.
 - **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
   - `/cv-builder` — ATS CV Builder

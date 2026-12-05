@@ -4,8 +4,19 @@ import type { Language } from "@/types"
 export const coverTypes = ["assignment", "lab"] as const
 export type CoverType = (typeof coverTypes)[number]
 
-export const coverTemplates = ["classic", "modern", "formal", "lab"] as const
-export type CoverTemplate = (typeof coverTemplates)[number]
+export const coverTemplatesByType = {
+  assignment: [
+    "classic",
+    "modern",
+    "gold",
+    "geometric",
+    "burgundy",
+    "engineering",
+    "editorial",
+  ],
+  lab: ["lab", "engineering", "geometric", "classic", "modern"],
+} as const
+export type CoverTemplate = (typeof coverTemplatesByType)[CoverType][number]
 
 export const defaultTemplates: Record<CoverType, CoverTemplate> = {
   assignment: "classic",

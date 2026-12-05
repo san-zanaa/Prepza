@@ -12,19 +12,18 @@ import {
 
 import { CoverPageForm } from "@/components/tools/cover-page/CoverPageForm"
 import { CoverPagePreview } from "@/components/tools/cover-page/CoverPagePreview"
+import { CoverTemplateGallery } from "@/components/tools/cover-page/CoverTemplateGallery"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { getTool } from "@/data/tools"
 import type { TranslationKey } from "@/data/translations"
 import {
   coverSample,
-  coverTemplates,
   coverTypes,
   defaultTemplates,
   getCoverContent,
   validateCover,
   type CoverField,
-  type CoverTemplate,
   type CoverType,
   type CoverValues,
 } from "@/lib/cover-page"
@@ -272,35 +271,14 @@ export function CoverPageTool() {
               </div>
             </fieldset>
 
-            <fieldset className="min-w-0 rounded-xl border border-border bg-surface px-4 pb-4 sm:px-5">
-              <legend className="px-1.5 text-sm font-semibold">
-                {t("cover.template")}
-              </legend>
-              <div className="grid grid-cols-2 gap-2 pt-2">
-                {coverTemplates.map((option: CoverTemplate) => (
-                  <label key={option} className="relative min-w-0">
-                    <input
-                      className="peer sr-only"
-                      type="radio"
-                      name="cover-template"
-                      checked={template === option}
-                      onChange={() => {
-                        setTemplates({ ...templates, [type]: option })
-                        setNotice(null)
-                      }}
-                    />
-                    <span className={choiceClass}>
-                      <span className="block text-sm font-medium">
-                        {t(`cover.template.${option}`)}
-                      </span>
-                      <span className="mt-1 block text-xs leading-relaxed">
-                        {t(`cover.templateHint.${option}`)}
-                      </span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <CoverTemplateGallery
+              type={type}
+              selected={template}
+              onSelect={(option) => {
+                setTemplates((previous) => ({ ...previous, [type]: option }))
+                setNotice(null)
+              }}
+            />
 
             <div className="flex flex-wrap gap-2">
               <Button

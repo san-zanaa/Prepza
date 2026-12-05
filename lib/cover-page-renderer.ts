@@ -1,12 +1,18 @@
 import type { CoverContent, CoverTemplate } from "@/lib/cover-page"
+import {
+  coverLayouts,
+  margin,
+  pageHeight,
+  pageWidth,
+  type CoverDrawing,
+} from "@/lib/cover-page-layouts"
 import { createCanvas, fitWithin, get2dContext } from "@/lib/image-processing"
 
-export const a4 = { widthMm: 210, heightMm: 297 }
 const unitsPerMm = 4
-const pageWidth = a4.widthMm * unitsPerMm
-const pageHeight = a4.heightMm * unitsPerMm
-const margin = 72
-const contentWidth = pageWidth - 2 * margin
+export const a4 = {
+  widthMm: pageWidth / unitsPerMm,
+  heightMm: pageHeight / unitsPerMm,
+}
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" })
 
 function getFonts() {
@@ -57,10 +63,6 @@ function wrap(context: CanvasRenderingContext2D, text: string, width: number) {
   return lines
 }
 
-type Column = { x: number; width: number; align: "left" | "center" }
-const full: Column = { x: margin, width: contentWidth, align: "left" }
-const centered: Column = { ...full, align: "center" }
-
 export function renderCover(
   canvas: HTMLCanvasElement,
   content: CoverContent,
@@ -83,186 +85,149 @@ export function renderCover(
   context.textBaseline = "alphabetic"
   context.direction = "ltr"
   const { english, bengali } = getFonts()
-  const family =
-    template === "classic" || template === "formal"
-      ? `"Times New Roman", ${bengali}, serif`
-      : `${english}, ${bengali}, sans-serif`
+  const serif = `"Times New Roman", ${bengali}, serif`
+  const sans = `${english}, ${bengali}, sans-serif`
 
-  function draw(density: number) {
-    context.fillStyle = "#fff"
-    context.fillRect(0, 0, pageWidth, pageHeight)
+  function planPage(density: number) {
+    const operations: (() => void)[] = []
     let y = margin
 
-    function gap(height: number) {
-      y += height * density
-    }
-
-    function text(
-      value: string,
-      size: number,
-      column: Column,
-      bold = false,
-      paint = true
-    ) {
-      if (!value) return
-      const fontSize = size * density
-      context.font = `${bold ? 700 : 400} ${fontSize}px ${family}`
-      context.fillStyle = "#161616"
-      context.textAlign = column.align
-      const x =
-        column.align === "center" ? column.x + column.width / 2 : column.x
-      for (const line of wrap(context, value, column.width)) {
-        if (paint) context.fillText(line, x, y + fontSize * 1.06)
-        y += fontSize * 1.5
-      }
-    }
-
-    function rule(x = margin, width = contentWidth, weight = 1) {
-      context.fillStyle = "#444"
-      context.fillRect(x, y, width, weight)
-      y += weight
-    }
-
-    function institution(column: Column, size: number) {
-      if (logo) {
-        const bounds = 108 * density
+    const drawing: CoverDrawing = {
+      gap(height) {
+        y += height * density
+      },
+      atLeast(position) {
+        y = Math.max(y, position)
+      },
+      text(value, column, style) {
+        if (!value) return
+        const fontSize = style.size * density
+        const font = `${style.bold ? 700 : 400} ${fontSize}px ${style.serif ? serif : sans}`
+        context.font = font
+        const lines = wrap(context, value, column.width)
+        const baseline = y + fontSize * 1.06
+        const lineHeight = fontSize * 1.5
+        const offset =
+          column.align === "center"
+            ? column.width / 2
+            : column.align === "right"
+              ? column.width
+              : 0
+        operations.push(() => {
+          context.font = font
+          context.fillStyle = style.color ?? "#20242a"
+          context.textAlign = column.align
+          lines.forEach((line, index) =>
+            context.fillText(
+              line,
+              column.x + offset,
+              baseline + index * lineHeight,
+              column.width
+            )
+          )
+        })
+        y += lines.length * lineHeight
+      },
+      logo(column, size) {
+        if (!logo) return
+        const bounds = size * density
         const { width, height } = fitWithin(logo, {
-          width: bounds,
+          width: Math.min(bounds, column.width),
           height: bounds,
         })
-        const x =
+        const available = column.width - width
+        const offset =
           column.align === "center"
-            ? column.x + (column.width - width) / 2
-            : column.x
-        context.drawImage(logo, x, y, width, height)
-        y += height
-        gap(18)
-      }
-      text(content.institution, size, column, true)
-      text(content.department, 23, column)
+            ? available / 2
+            : column.align === "right"
+              ? available
+              : 0
+        const top = y
+        operations.push(() =>
+          context.drawImage(logo, column.x + offset, top, width, height)
+        )
+        y += height + 15 * density
+      },
+      rule(column, color, thickness = 1) {
+        drawing.rect(column.x, y, column.width, thickness, color)
+        y += thickness
+      },
+      rect(x, top, width, height, color) {
+        operations.push(() => {
+          context.fillStyle = color
+          context.fillRect(x, top, width, height)
+        })
+      },
+      outline(x, top, width, height, color) {
+        operations.push(() => {
+          context.strokeStyle = color
+          context.lineWidth = 1
+          context.strokeRect(x, top, width, height)
+        })
+      },
+      polygon(points, color) {
+        operations.push(() => {
+          context.fillStyle = color
+          context.beginPath()
+          const [[x, top], ...remaining] = points
+          context.moveTo(x, top)
+          for (const [pointX, pointY] of remaining)
+            context.lineTo(pointX, pointY)
+          context.closePath()
+          context.fill()
+        })
+      },
+      columns(column, ratio, gutter, left, right) {
+        const width = (column.width - gutter) * ratio
+        const top = y
+        left({ ...column, width })
+        const bottom = y
+        y = top
+        right({
+          ...column,
+          x: column.x + width + gutter,
+          width: column.width - width - gutter,
+        })
+        y = Math.max(y, bottom)
+      },
+      panel(column, { fill, border, padding = 16 }, draw) {
+        const top = y
+        const index = operations.length
+        const inset = padding * density
+        y += inset
+        draw({
+          ...column,
+          x: column.x + inset,
+          width: column.width - 2 * inset,
+        })
+        y += inset
+        const height = y - top
+        operations.splice(index, 0, () => {
+          if (fill) {
+            context.fillStyle = fill
+            context.fillRect(column.x, top, column.width, height)
+          }
+          if (border) {
+            context.strokeStyle = border
+            context.lineWidth = 1
+            context.strokeRect(column.x, top, column.width, height)
+          }
+        })
+      },
     }
 
-    function course(column: Column) {
-      for (const row of content.course) text(row, 20, column)
-    }
-
-    function contact(person: CoverContent["student"], column: Column) {
-      text(person.label, 19, column, true)
-      text(person.name, 24, column, true)
-      for (const detail of person.details) text(detail, 20, column)
-    }
-
-    function contacts() {
-      const gutter = 38
-      const width = (contentWidth - gutter) / 2
-      const top = y
-      contact(content.teacher, { ...full, width })
-      const bottom = y
-      y = top
-      contact(content.student, { ...full, x: margin + width + gutter, width })
-      y = Math.max(y, bottom)
-    }
-
-    function topicPanel() {
-      if (!content.number && !content.topic) return
-      const top = y
-      const column = { ...full, x: full.x + 20, width: full.width - 40 }
-
-      function panelText(paint: boolean) {
-        gap(14)
-        text(content.number, 22, column, true, paint)
-        text(content.topic, 35, column, true, paint)
-        gap(14)
-      }
-
-      panelText(false)
-      context.fillStyle = "#eee"
-      context.fillRect(margin, top, contentWidth, y - top)
-      y = top
-      panelText(true)
-      gap(28)
-    }
-
-    switch (template) {
-      case "classic":
-        institution(centered, 41)
-        gap(56)
-        rule(pageWidth / 2 - 36, 72, 2)
-        gap(24)
-        text(content.kind, 38, centered, true)
-        text(content.number, 20, centered)
-        text(content.topic, 31, centered, true)
-        gap(19)
-        course(centered)
-        gap(54)
-        contacts()
-        break
-      case "modern":
-        institution(full, 32)
-        gap(27)
-        rule()
-        gap(25)
-        text(content.kind, 23, full, true)
-        text(content.topic, 42, full, true)
-        text(content.number, 20, full)
-        gap(14)
-        course(full)
-        gap(44)
-        rule()
-        gap(19)
-        contact(content.teacher, full)
-        gap(21)
-        contact(content.student, full)
-        break
-      case "formal":
-        rule(margin, contentWidth, 3)
-        gap(5)
-        rule()
-        gap(22)
-        institution(centered, 46)
-        gap(24)
-        rule()
-        gap(25)
-        text(content.kind, 32, full, true)
-        course(full)
-        gap(15)
-        text(content.number, 20, full)
-        text(content.topic, 31, full, true)
-        gap(36)
-        contacts()
-        break
-      case "lab":
-        text(content.kind, 24, full, true)
-        gap(10)
-        rule(margin, contentWidth, 3)
-        gap(24)
-        institution(full, 33)
-        gap(32)
-        topicPanel()
-        course(full)
-        gap(38)
-        rule()
-        gap(18)
-        contacts()
-        break
-    }
-
-    if (content.submission.length) {
-      const footer =
-        template === "classic" || template === "formal" ? centered : full
-      gap(23)
-      y = Math.max(y, pageHeight - margin - 85)
-      rule()
-      gap(12)
-      for (const row of content.submission) text(row, 19, footer)
-    }
-    return y <= pageHeight - margin
+    coverLayouts[template](drawing, content, Boolean(logo))
+    return y <= pageHeight - margin ? operations : null
   }
 
-  for (const density of [1, 0.92, 0.84, 0.76]) {
-    if (draw(density)) return true
+  for (const density of [1, 0.92, 0.84, 0.76, 0.7]) {
+    const operations = planPage(density)
+    if (!operations) continue
+    context.fillStyle = "#fff"
+    context.fillRect(0, 0, pageWidth, pageHeight)
+    for (const paint of operations) paint()
+    return true
   }
-  context.clearRect(0, 0, pageWidth, pageHeight)
   return false
 }
 
