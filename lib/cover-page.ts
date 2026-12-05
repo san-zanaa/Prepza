@@ -11,17 +11,34 @@ export const coverTemplatesByType = {
     "gold",
     "geometric",
     "burgundy",
-    "engineering",
+    "royalNavy",
     "editorial",
+    "minimalBeige",
+    "corporateBlue",
+    "premiumMonochrome",
   ],
-  lab: ["lab", "engineering", "geometric", "classic", "modern"],
+  lab: [
+    "lab",
+    "engineering",
+    "scientificMinimal",
+    "modernTechnical",
+    "elegantNavy",
+    "greenResearch",
+    "geometricScience",
+    "professionalGray",
+    "academicResearch",
+    "premiumTechnical",
+  ],
 } as const
-export type CoverTemplate = (typeof coverTemplatesByType)[CoverType][number]
+export type CoverTemplateFor<Type extends CoverType> =
+  (typeof coverTemplatesByType)[Type][number]
+export type CoverTemplate = CoverTemplateFor<CoverType>
 
+type CoverTemplateDefaults = { [Type in CoverType]: CoverTemplateFor<Type> }
 export const defaultTemplates: Record<CoverType, CoverTemplate> = {
   assignment: "classic",
   lab: "lab",
-}
+} satisfies CoverTemplateDefaults
 
 export const formSections = [
   { id: "institution", fields: ["institutionName", "departmentName"] },

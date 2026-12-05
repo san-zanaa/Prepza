@@ -58,7 +58,7 @@ export function CoverTemplateGallery({
       className="@container min-w-0 rounded-xl border border-border bg-surface px-3 pb-4 sm:px-4"
     >
       <legend className="px-1.5 text-sm font-semibold">
-        {t("cover.template")}
+        {t(`cover.templateCollection.${type}`)}
       </legend>
       <p
         id="cover-gallery-hint"

@@ -1,12 +1,15 @@
 import type { CoverContent, CoverTemplate } from "@/lib/cover-page"
+import { assignmentLayouts } from "@/lib/cover-page-assignment-layouts"
+import { labLayouts } from "@/lib/cover-page-lab-layouts"
 import {
-  coverLayouts,
   margin,
   pageHeight,
   pageWidth,
   type CoverDrawing,
 } from "@/lib/cover-page-layouts"
 import { createCanvas, fitWithin, get2dContext } from "@/lib/image-processing"
+
+const coverLayouts = { ...assignmentLayouts, ...labLayouts }
 
 const unitsPerMm = 4
 export const a4 = {
