@@ -1,7 +1,6 @@
 import {
   useEffect,
   useImperativeHandle,
-  useMemo,
   useRef,
   useState,
   type Ref,
@@ -12,27 +11,42 @@ import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { localizeNumber } from "@/data/translations"
-import { cvFilename, type Cv } from "@/lib/cv-builder"
-import { cvDocument } from "@/lib/cv-document"
-import { paginateCv } from "@/lib/cv-pagination"
+import type { CvBlock } from "@/lib/cv-document"
+import { paginateDocument, type PaperSpec } from "@/lib/cv-pagination"
 
 import "./cv-print.css"
 
 const A4_WIDTH = (210 * 96) / 25.4
-export type CvPreviewHandle = { print: () => void }
+
+export type DocumentPreviewHandle = { print: () => void }
 export type PreviewStatus = "empty" | "loading" | "ready" | "error"
 
-export function CvPreview({
-  cv,
+/** A fully rendered document, independent of how it was authored. */
+export type PreviewDocument = PaperSpec & {
+  blocks: CvBlock[]
+  /** Base name the browser suggests when saving the print output as PDF. */
+  filename: string
+}
+
+/**
+ * Shared A4 preview used by every CV, resume and letter tool: it measures the
+ * real pages, paginates them and exposes a print action that produces a
+ * selectable-text PDF through the browser's own print pipeline.
+ */
+export function DocumentPreview({
+  doc,
   handle,
   onStatus,
+  emptyText,
 }: {
-  cv: Cv
-  handle: Ref<CvPreviewHandle>
+  doc: PreviewDocument
+  handle: Ref<DocumentPreviewHandle>
   onStatus: (status: PreviewStatus) => void
+  /** Shown when the document has no content yet. Defaults to the CV wording. */
+  emptyText?: string
 }) {
   const { language, t } = useTranslations()
-  const blocks = useMemo(() => cvDocument(cv), [cv])
+  const blocks = doc.blocks
   const papers = useRef<HTMLDivElement>(null)
   const printRoot = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLDivElement>(null)
@@ -94,7 +108,10 @@ export function CvPreview({
             )
           )
           if (!current) return
-          pages = paginateCv(cv, blocks)
+          pages = paginateDocument(
+            { paperClass: doc.paperClass, language: doc.language, pageNumbers: doc.pageNumbers },
+            blocks
+          )
         } else {
           await Promise.resolve()
         }
@@ -125,7 +142,7 @@ export function CvPreview({
     return () => {
       current = false
     }
-  }, [cv, blocks, onStatus, printAvailable])
+  }, [blocks, doc.paperClass, doc.language, doc.pageNumbers, onStatus, printAvailable])
 
   useEffect(() => {
     if (!papers.current) return
@@ -147,7 +164,8 @@ export function CvPreview({
           restoreTitle.current = null
         }
         restoreTitle.current = restore
-        document.title = cvFilename(cv.personal.fullName ?? "")
+        // The browser suggests this name in the "Save as PDF" dialog.
+        document.title = doc.filename
         window.addEventListener("afterprint", restore, { once: true })
         try {
           window.print()
@@ -157,7 +175,7 @@ export function CvPreview({
         }
       },
     }),
-    [cv.personal.fullName]
+    [doc.filename]
   )
 
   const pageLabel = t("cv.page")
@@ -223,7 +241,9 @@ export function CvPreview({
             role="status"
             className="grid min-h-72 place-content-center rounded-lg border border-dashed border-border bg-surface p-5 text-center text-sm text-muted-foreground"
           >
-            {t(error ? "cv.error.preview" : "cv.emptyPreview")}
+            {error
+              ? t("cv.error.preview")
+              : (emptyText ?? t("cv.emptyPreview"))}
           </p>
         )}
         <div

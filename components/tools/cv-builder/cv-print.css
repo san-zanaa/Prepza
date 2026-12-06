@@ -17,18 +17,11 @@
   line-height: 1.38;
   text-align: left;
   color-scheme: light;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
-.cv-paper-classic {
-  font-family: "Times New Roman", var(--font-bengali), serif;
-  font-size: 11pt;
-}
-
-.cv-paper-executive {
-  font-family: var(--font-sans), var(--font-bengali), sans-serif;
-  font-size: 10pt;
-  line-height: 1.46;
-}
+/* ── Base typography ─────────────────────────────────────────────── */
 
 .cv-paper-content {
   display: flow-root;
@@ -44,35 +37,6 @@
   font-size: 25pt;
   font-weight: 700;
   line-height: 1.15;
-}
-
-.cv-paper-classic :is(.cv-name, .cv-lead, .cv-contact) {
-  text-align: center;
-}
-
-.cv-paper-executive .cv-name {
-  font:
-    700 31pt/1.15 "Times New Roman",
-    var(--font-bengali),
-    serif;
-  border-bottom: 1.5pt solid #252525;
-  padding-bottom: 2.5mm;
-}
-
-.cv-paper-header img {
-  display: block;
-  width: 24mm;
-  height: 24mm;
-  margin-bottom: 2mm;
-  object-fit: contain;
-}
-
-.cv-paper-classic .cv-paper-header img {
-  margin-inline: auto;
-}
-
-.cv-paper-executive .cv-paper-header img {
-  margin-left: auto;
 }
 
 .cv-lead {
@@ -106,27 +70,6 @@
   text-transform: uppercase;
 }
 
-.cv-paper-classic .cv-section {
-  border-top: 0.65pt solid #333;
-  padding-top: 0.9mm;
-}
-
-.cv-paper-modern .cv-section {
-  border-bottom: 0.5pt solid #acacac;
-  padding-bottom: 0.7mm;
-}
-
-.cv-paper-executive .cv-section {
-  margin-top: 4.8mm;
-  border-left: 2pt solid #252525;
-  padding-left: 2mm;
-  letter-spacing: 0.025em;
-}
-
-.cv-paper[lang="bn"] .cv-section {
-  letter-spacing: normal;
-}
-
 .cv-entry {
   margin-top: 1.7mm;
   font-weight: 700;
@@ -148,6 +91,14 @@
   content: "•";
 }
 
+.cv-paper-header img {
+  display: block;
+  width: 24mm;
+  height: 24mm;
+  margin-bottom: 2mm;
+  object-fit: contain;
+}
+
 .cv-paper-number {
   position: absolute;
   bottom: 8mm;
@@ -163,6 +114,274 @@
   visibility: hidden;
   pointer-events: none;
 }
+
+/* Wide tracking and small caps read badly in Bengali. */
+.cv-paper[lang="bn"]
+  :is(.cv-name, .cv-lead, .cv-section, .cv-subject) {
+  letter-spacing: normal;
+  font-variant: normal;
+}
+
+/* ── 1. Classic Professional ─────────────────────────────────────── */
+
+.cv-paper-classic {
+  font-family: "Times New Roman", var(--font-bengali), serif;
+  font-size: 11pt;
+}
+
+.cv-paper-classic :is(.cv-name, .cv-lead, .cv-contact) {
+  text-align: center;
+}
+
+.cv-paper-classic .cv-section {
+  border-top: 0.65pt solid #333;
+  padding-top: 0.9mm;
+}
+
+/* ── 2. Modern Minimal ───────────────────────────────────────────── */
+
+.cv-paper-modern .cv-section {
+  border-bottom: 0.5pt solid #acacac;
+  padding-bottom: 0.7mm;
+}
+
+/* ── 3. Executive Professional ───────────────────────────────────── */
+
+.cv-paper-executive {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10pt;
+  line-height: 1.46;
+}
+
+.cv-paper-executive .cv-name {
+  font:
+    700 31pt/1.15 "Times New Roman",
+    var(--font-bengali),
+    serif;
+  border-bottom: 1.5pt solid #252525;
+  padding-bottom: 2.5mm;
+}
+
+.cv-paper-executive .cv-section {
+  margin-top: 4.8mm;
+  border-left: 2pt solid #252525;
+  padding-left: 2mm;
+  letter-spacing: 0.025em;
+}
+
+.cv-paper-executive .cv-paper-header img {
+  margin-left: auto;
+}
+
+/* ── 4. Elegant Academic ─────────────────────────────────────────── */
+
+.cv-paper-academic {
+  font-family: Georgia, "Times New Roman", var(--font-bengali), serif;
+  font-size: 10.5pt;
+  line-height: 1.46;
+  text-align: justify;
+}
+
+.cv-paper-academic :is(.cv-name, .cv-lead, .cv-contact, .cv-section, .cv-entry) {
+  text-align: left;
+}
+
+.cv-paper-academic .cv-name {
+  font-size: 23pt;
+  font-weight: 600;
+}
+
+.cv-paper-academic .cv-section {
+  margin-top: 4.4mm;
+  padding-bottom: 0.6mm;
+  font-size: 10.5pt;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  border-bottom: 0.5pt solid #4b4b4b;
+}
+
+.cv-paper-academic .cv-paragraph,
+.cv-paper-academic .cv-bullet {
+  text-align: justify;
+}
+
+/* ── 5. Student Focused ──────────────────────────────────────────── */
+
+.cv-paper-student {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.42;
+}
+
+.cv-paper-student :is(.cv-name, .cv-lead, .cv-contact, .cv-section) {
+  text-align: center;
+}
+
+.cv-paper-student .cv-name {
+  font-size: 23pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cv-paper-student .cv-section {
+  margin-top: 4.2mm;
+  padding: 0.8mm 0;
+  font-size: 10.5pt;
+  letter-spacing: 0.16em;
+  border-top: 0.5pt solid #6b7280;
+  border-bottom: 0.5pt solid #6b7280;
+}
+
+/* ── 6. Fresh Graduate ───────────────────────────────────────────── */
+
+.cv-paper-fresh {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.42;
+}
+
+.cv-paper-fresh .cv-name {
+  font-size: 26pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cv-paper-fresh .cv-section {
+  margin-top: 4.6mm;
+  padding-bottom: 0.8mm;
+  font-size: 11pt;
+  letter-spacing: 0.05em;
+  border-bottom: 1.5pt solid #6658e8;
+}
+
+.cv-paper-fresh .cv-lead {
+  color: #4b4f63;
+}
+
+/* ── 7. Corporate Blue ───────────────────────────────────────────── */
+
+.cv-paper-corporate {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.44;
+}
+
+.cv-paper-corporate .cv-name {
+  color: #1f4e79;
+  font-size: 25pt;
+  padding-bottom: 2mm;
+  border-bottom: 2.5pt solid #1f4e79;
+}
+
+.cv-paper-corporate .cv-lead {
+  color: #2f6fb0;
+}
+
+.cv-paper-corporate .cv-section {
+  margin-top: 4.2mm;
+  padding-bottom: 0.7mm;
+  color: #1f4e79;
+  font-size: 11pt;
+  letter-spacing: 0.03em;
+  border-bottom: 1pt solid #1f4e79;
+}
+
+.cv-paper-corporate .cv-entry {
+  color: #171b2d;
+}
+
+/* ── 8. Premium Monochrome ───────────────────────────────────────── */
+
+.cv-paper-monochrome {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10pt;
+  line-height: 1.52;
+  color: #2b2b2b;
+}
+
+.cv-paper-monochrome .cv-name {
+  font-size: 22pt;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cv-paper-monochrome .cv-lead {
+  color: #555;
+  font-size: 10pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cv-paper-monochrome .cv-section {
+  margin-top: 5.2mm;
+  padding: 1.1mm 0;
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  border-top: 0.5pt solid #111;
+  border-bottom: 0.5pt solid #111;
+}
+
+.cv-paper-monochrome :is(.cv-contact, .cv-detail) {
+  color: #464646;
+}
+
+/* ── Letter layouts ──────────────────────────────────────────────── */
+
+.cv-letter .cv-paragraph {
+  margin-top: 2.6mm;
+}
+
+.cv-letter .cv-subject {
+  margin-top: 3.4mm;
+  font-weight: 700;
+}
+
+.cv-letter .cv-signoff {
+  margin-top: 6mm;
+}
+
+.cv-paper-letter-business {
+  font-family: "Times New Roman", var(--font-bengali), serif;
+  font-size: 11.5pt;
+  line-height: 1.5;
+}
+
+.cv-paper-letter-business .cv-name {
+  font-size: 20pt;
+}
+
+.cv-paper-letter-modern {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+}
+
+.cv-paper-letter-modern .cv-name {
+  font-size: 22pt;
+}
+
+.cv-paper-letter-modern .cv-subject {
+  color: #1f4e79;
+}
+
+.cv-paper-letter-compact {
+  font-family: var(--font-sans), var(--font-bengali), sans-serif;
+  font-size: 10pt;
+  line-height: 1.36;
+}
+
+.cv-paper-letter-compact .cv-name {
+  font-size: 18pt;
+}
+
+.cv-paper-letter-compact .cv-paragraph {
+  margin-top: 2mm;
+}
+
+/* ── Preview & print chrome ──────────────────────────────────────── */
 
 .cv-preview-papers .cv-paper {
   box-shadow: 0 1px 8px rgb(0 0 0 / 12%);

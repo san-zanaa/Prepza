@@ -1,14 +1,11 @@
 import type { Metadata } from "next"
 
-import { getTool } from "@/data/tools"
-import { CvBuilderTool } from "@/components/tools/cv-builder/CvBuilderTool"
-import { requireSession } from "@/lib/session"
+import { CvSuiteDashboard } from "@/components/tools/cv-suite/CvSuiteDashboard"
 
 export const metadata: Metadata = {
-  title: getTool("cv-builder").name.en,
+  title: "CV & Resume Tools",
 }
 
-export default async function CvBuilderPage() {
-  const { user } = await requireSession()
-  return <CvBuilderTool userId={user.id} />
+export default function CvBuilderPage() {
+  return <CvSuiteDashboard />
 }

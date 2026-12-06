@@ -1,9 +1,42 @@
 import type { Language } from "@/types"
 
-export const cvTemplates = ["classic", "modern", "executive"] as const
+export const cvTemplates = [
+  "classic",
+  "modern",
+  "executive",
+  "academic",
+  "student",
+  "fresh",
+  "corporate",
+  "monochrome",
+] as const
 export type CvTemplate = (typeof cvTemplates)[number]
 
-export const levels = ["ssc", "hsc", "honors", "masters"] as const
+/**
+ * Templates that stay plain, single-column and free of background fills so a
+ * strict ATS parser can read the extracted text in a predictable order.
+ */
+export const atsTemplates: readonly CvTemplate[] = [
+  "classic",
+  "modern",
+  "executive",
+  "academic",
+  "monochrome",
+]
+
+/** The four document flavours the shared editor can produce. */
+export const docKinds = ["cv", "resume", "student", "fresh"] as const
+export type DocKind = (typeof docKinds)[number]
+
+/** Suffix appended to the suggested PDF file name for each document type. */
+export const docSuffixes: Record<DocKind, string> = {
+  cv: "CV",
+  resume: "Resume",
+  student: "Student_CV",
+  fresh: "Fresh_Graduate_CV",
+}
+
+export const levels = ["ssc", "hsc", "diploma", "honors", "masters", "other"] as const
 export const skillCategories = [
   "technical",
   "soft",
@@ -74,8 +107,12 @@ export const sectionFields = {
   volunteering: ["jobTitle", "organization", "start", "end", "description"],
   publications: ["name", "organization", "year", "website"],
   languages: ["name", "proficiency"],
+  coursework: ["name"],
+  extracurricular: ["name", "organization", "year", "description"],
+  training: ["name", "organization", "year", "description"],
 } as const
 export type CvSection = keyof typeof sectionFields
+export type CvHeadingKey = CvSection | "summary"
 export type CvField =
   (typeof personalFields)[number] | (typeof sectionFields)[CvSection][number]
 export const coreSections = [
@@ -91,8 +128,74 @@ export const extraSections = [
   "volunteering",
   "publications",
   "languages",
+  "coursework",
+  "extracurricular",
+  "training",
 ] as const
 export const cvSections = [...coreSections, ...extraSections] as const
+
+export type ExtraSection = (typeof extraSections)[number]
+
+/**
+ * Default active sections (in order) for each document type. Entries outside a
+ * preset are never dropped — see `applyDocKind`.
+ */
+export const docPresets: Record<
+  DocKind,
+  { sections: readonly CvSection[]; template: CvTemplate }
+> = {
+  cv: {
+    sections: [
+      ...coreSections,
+      "certifications",
+      "awards",
+      "volunteering",
+      "publications",
+      "languages",
+    ],
+    template: "classic",
+  },
+  resume: {
+    sections: [
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "awards",
+    ],
+    template: "modern",
+  },
+  student: {
+    sections: [
+      "education",
+      "awards",
+      "projects",
+      "skills",
+      "extracurricular",
+      "volunteering",
+      "certifications",
+      "languages",
+      "references",
+    ],
+    template: "student",
+  },
+  fresh: {
+    sections: [
+      "education",
+      "coursework",
+      "projects",
+      "experience",
+      "volunteering",
+      "skills",
+      "certifications",
+      "awards",
+      "extracurricular",
+      "references",
+    ],
+    template: "fresh",
+  },
+}
 export type CvOption = (
   | typeof levels
   | typeof skillCategories
@@ -116,8 +219,16 @@ export type Cv = {
   title: string
   personal: CvFields
   summary: string
+  /** Resume only: the role this document is targeting. */
+  targetPosition: string
   sections: Record<CvSection, CvEntry[]>
-  extra: (typeof extraSections)[number][]
+  /** Legacy mirror of `sectionOrder`, kept in sync for older saved documents. */
+  extra: ExtraSection[]
+  /** Source of truth for which sections appear and in what order. */
+  sectionOrder: CvSection[]
+  /** Optional user overrides for section headings. */
+  headings: Partial<Record<CvHeadingKey, string>>
+  docKind: DocKind
   template: CvTemplate
   language: Language
   photo: string
@@ -140,11 +251,13 @@ export type CvSummary = {
   updatedAt: string
 }
 
-export function blankCv(language: Language): Cv {
+export function blankCv(language: Language, docKind: DocKind = "cv"): Cv {
+  const preset = docPresets[docKind]
   return {
     title: "",
     personal: {},
     summary: "",
+    targetPosition: "",
     sections: {
       education: [],
       skills: [],
@@ -156,9 +269,17 @@ export function blankCv(language: Language): Cv {
       volunteering: [],
       publications: [],
       languages: [],
+      coursework: [],
+      extracurricular: [],
+      training: [],
     },
-    extra: [],
-    template: "classic",
+    sectionOrder: [...preset.sections],
+    extra: preset.sections.filter((section) =>
+      extraSections.some((option) => option === section)
+    ) as ExtraSection[],
+    headings: {},
+    docKind,
+    template: preset.template,
     language,
     photo: "",
     showPhoto: false,
@@ -174,6 +295,86 @@ export function newCvEntry(section: CvSection): CvEntry {
     id: crypto.randomUUID(),
     fields: section === "education" ? { level: "ssc" } : {},
     ...(section === "experience" ? { current: false } : {}),
+  }
+}
+
+/** Keeps `extra` mirroring the optional sections that are currently active. */
+export function sectionOrderChange(
+  cv: Cv,
+  order: CvSection[]
+): Pick<Cv, "sectionOrder" | "extra"> {
+  return {
+    sectionOrder: order,
+    extra: order.filter((section) =>
+      extraSections.some((option) => option === section)
+    ) as ExtraSection[],
+  }
+}
+
+export function enableSection(cv: Cv, section: CvSection) {
+  return cv.sectionOrder.includes(section)
+    ? {}
+    : sectionOrderChange(cv, [...cv.sectionOrder, section])
+}
+
+export function disableSection(cv: Cv, section: CvSection) {
+  return sectionOrderChange(
+    cv,
+    cv.sectionOrder.filter((option) => option !== section)
+  )
+}
+
+export function moveSection(cv: Cv, index: number, offset: number) {
+  const order = [...cv.sectionOrder]
+  const target = index + offset
+  if (index < 0 || index >= order.length || target < 0 || target >= order.length)
+    return {}
+  const [section] = order.splice(index, 1)
+  order.splice(target, 0, section)
+  return sectionOrderChange(cv, order)
+}
+
+/**
+ * Retargets a document at another type without dropping content: preset
+ * sections come first, and any other section that already holds entries is
+ * appended so nothing the user typed disappears.
+ */
+export function applyDocKind(cv: Cv, docKind: DocKind): Partial<Cv> {
+  const preset = docPresets[docKind].sections
+  const carried = cvSections.filter(
+    (section) => !preset.includes(section) && cv.sections[section].length > 0
+  )
+  return { docKind, ...sectionOrderChange(cv, [...preset, ...carried]) }
+}
+
+/** Restores fields added after a document was saved, without losing data. */
+export function normalizeCv(cv: Cv): Cv {
+  const legacyOrder: CvSection[] = [...coreSections, ...cv.extra]
+  const source: CvSection[] = Array.isArray(cv.sectionOrder)
+    ? cv.sectionOrder
+    : legacyOrder
+  const sectionOrder: CvSection[] = []
+  for (const section of source) {
+    if (cvSections.includes(section) && !sectionOrder.includes(section)) {
+      sectionOrder.push(section)
+    }
+  }
+  if (!sectionOrder.length) sectionOrder.push(...legacyOrder)
+  const sections = {} as Cv["sections"]
+  for (const section of cvSections) {
+    sections[section] = cv.sections[section] ?? []
+  }
+  return {
+    ...cv,
+    sections,
+    targetPosition:
+      typeof cv.targetPosition === "string" ? cv.targetPosition : "",
+    headings: cv.headings && typeof cv.headings === "object" ? cv.headings : {},
+    docKind: docKinds.includes(cv.docKind) ? cv.docKind : "cv",
+    sectionOrder,
+    extra: sectionOrder.filter((section) =>
+      extraSections.some((option) => option === section)
+    ) as ExtraSection[],
   }
 }
 
@@ -195,6 +396,13 @@ export function orderedEducation(entries: CvEntry[], manual: boolean) {
 }
 
 export const urlFields: readonly CvField[] = ["website", "linkedin", "github"]
+
+/** Sections currently visible on the document, in display order. */
+export function activeSections(cv: Cv): CvSection[] {
+  return cv.sectionOrder?.length
+    ? cv.sectionOrder
+    : [...coreSections, ...cv.extra]
+}
 export const longFields: readonly CvField[] = ["description", "achievements"]
 
 export function cvFieldLimit(field: CvField) {
@@ -269,7 +477,7 @@ export function hasCvErrors(cv: Cv) {
     )
   return (
     check(cv.personal) ||
-    [...coreSections, ...cv.extra].some(
+    activeSections(cv).some(
       (section) =>
         !(section === "references" && cv.referencesOnRequest) &&
         cv.sections[section].some((entry) => check(entry.fields, entry.current))
@@ -296,10 +504,18 @@ export function cvSuggestions(cv: Cv) {
   }
 }
 
-export function cvFilename(name: string) {
-  const safe = name
+export function documentFilename(base: string, suffix: string) {
+  const safe = base
     .trim()
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "_")
     .replace(/^_+|_+$/g, "")
-  return safe ? `${Array.from(safe).slice(0, 80).join("")}_CV` : "Prepza_CV"
+  const name = Array.from(safe).slice(0, 80).join("")
+  if (!name) return `Prepza_${suffix}`
+  return name.toLowerCase().endsWith(suffix.toLowerCase())
+    ? name
+    : `${name}_${suffix}`
+}
+
+export function cvFilename(name: string) {
+  return documentFilename(name, "CV")
 }

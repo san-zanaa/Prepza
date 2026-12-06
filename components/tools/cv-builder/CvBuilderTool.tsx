@@ -1,31 +1,36 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, FileUser, Plus, Printer, Save } from "lucide-react"
 
+import { cvApiErrorKey } from "@/components/tools/cv-suite/api-error"
 import { CvEditor } from "@/components/tools/cv-builder/CvEditor"
 import { CvLibrary } from "@/components/tools/cv-builder/CvLibrary"
 import {
-  CvPreview,
-  type CvPreviewHandle,
+  DocumentPreview,
+  type DocumentPreviewHandle,
+  type PreviewDocument,
   type PreviewStatus,
-} from "@/components/tools/cv-builder/CvPreview"
+} from "@/components/tools/cv-builder/DocumentPreview"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
-import type { TranslationKey } from "@/data/translations"
+import { translations, type TranslationKey } from "@/data/translations"
 import { getTool } from "@/data/tools"
 import {
   blankCv,
   cvSuggestions,
+  documentFilename,
+  docSuffixes,
   hasCvErrors,
   MAX_CV_BYTES,
   type Cv,
   type CvSummary,
+  type DocKind,
 } from "@/lib/cv-builder"
-import { fresherCv } from "@/lib/cv-sample"
+import { cvDocument } from "@/lib/cv-document"
+import { sampleCvFor } from "@/lib/cv-sample"
 import {
-  CvApiError,
   deleteSavedCv,
   listSavedCvs,
   openSavedCv,
@@ -40,22 +45,22 @@ import { cn } from "@/lib/utils"
 const tool = getTool("cv-builder")
 type Notice = { key: TranslationKey; error?: boolean }
 
-function apiError(error: unknown, fallback: TranslationKey): TranslationKey {
-  if (error instanceof CvApiError) {
-    if (error.status === 401) return "cv.error.session"
-    if (error.status === 404 && fallback !== "cv.error.api")
-      return "cv.error.missing"
-    if (error.status === 409) return "cv.error.conflict"
-    if (error.status === 413) return "cv.error.large"
-  }
-  return fallback
-}
+const isObjectId = (value: string | null): value is string =>
+  typeof value === "string" && /^[a-f\d]{24}$/i.test(value)
 
-export function CvBuilderTool({ userId }: { userId: string }) {
+export function CvBuilderTool({
+  userId,
+  docKind,
+}: {
+  userId: string | null
+  docKind: DocKind
+}) {
   const { language, t } = useTranslations()
-  const preview = useRef<CvPreviewHandle>(null)
+  const preview = useRef<DocumentPreviewHandle>(null)
   const editorVersion = useRef(0)
   const recoveryFailed = useRef(false)
+  const requestedOpen = useRef(false)
+  const autoExport = useRef(false)
   const [updateVersion, setUpdateVersion] = useState(0)
   const [draft, setDraft] = useState<CvDraft | null>(null)
   const [draftError, setDraftError] = useState(false)
@@ -71,26 +76,52 @@ export function CvBuilderTool({ userId }: { userId: string }) {
 
   useEffect(() => {
     let active = true
+    const params = new URLSearchParams(window.location.search)
+    const requested = params.get("doc")
+    autoExport.current = params.get("autoExport") === "1"
     queueMicrotask(() => {
       if (!active) return
+      let recovered: CvDraft | null = null
       try {
-        setDraft(
-          readCvDraft(userId) ?? {
-            cv: blankCv(readLanguage()),
-            source: null,
-            dirty: false,
-          }
-        )
+        recovered = readCvDraft(userId ?? "guest")
       } catch {
         recoveryFailed.current = true
-        setDraft({ cv: blankCv(readLanguage()), source: null, dirty: false })
         setDraftError(true)
       }
+      const blank: CvDraft = {
+        cv: blankCv(readLanguage(), docKind),
+        source: null,
+        dirty: false,
+      }
+      setDraft(recovered ?? blank)
+
+      // A ?doc=<id> link from "My CVs" opens that saved document. Never
+      // discard unsaved local edits without asking first.
+      if (!userId || !isObjectId(requested) || requestedOpen.current) return
+      if (recovered?.dirty) {
+        const message = translations[readLanguage()]["cv.replaceConfirm"]
+        if (!window.confirm(message)) return
+      }
+      requestedOpen.current = true
+      openSavedCv(requested)
+        .then((saved) => {
+          if (!active) return
+          setDraft({
+            cv: saved.cv,
+            source: { id: saved.id, revision: saved.revision },
+            dirty: false,
+          })
+          setNotice(null)
+        })
+        .catch((error: unknown) => {
+          if (active)
+            setNotice({ key: cvApiErrorKey(error, "cv.error.api"), error: true })
+        })
     })
     return () => {
       active = false
     }
-  }, [userId])
+  }, [userId, docKind])
 
   useEffect(() => {
     if (!draft) return
@@ -100,7 +131,7 @@ export function CvBuilderTool({ userId }: { userId: string }) {
     // Write from the committed editor state so a route change or refresh can recover active edits.
     let failed = false
     try {
-      writeCvDraft(userId, draft)
+      writeCvDraft(userId ?? "guest", draft)
     } catch {
       failed = true
     }
@@ -122,6 +153,12 @@ export function CvBuilderTool({ userId }: { userId: string }) {
   }, [draft?.dirty, draftError])
 
   useEffect(() => {
+    if (!userId) {
+      setList([])
+      setListError(null)
+      setLoading(false)
+      return
+    }
     const controller = new AbortController()
     listSavedCvs(controller.signal)
       .then((items) => {
@@ -130,15 +167,16 @@ export function CvBuilderTool({ userId }: { userId: string }) {
       })
       .catch((error: unknown) => {
         if (!controller.signal.aborted)
-          setListError(apiError(error, "cv.error.api"))
+          setListError(cvApiErrorKey(error, "cv.error.api"))
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false)
       })
     return () => controller.abort()
-  }, [refresh])
+  }, [refresh, userId])
 
   function reloadList() {
+    if (!userId) return
     setLoading(true)
     setRefresh((value) => value + 1)
   }
@@ -168,16 +206,20 @@ export function CvBuilderTool({ userId }: { userId: string }) {
     return !draft?.dirty || window.confirm(t("cv.replaceConfirm"))
   }
 
-  function open(entry: CvSummary) {
+  async function openById(id: string) {
     if (!confirmReplacement()) return
-    void run("manage", async () => {
-      const saved = await openSavedCv(entry.id)
+    await run("manage", async () => {
+      const saved = await openSavedCv(id)
       replace({
         cv: saved.cv,
         source: { id: saved.id, revision: saved.revision },
         dirty: false,
       })
     })
+  }
+
+  function open(entry: CvSummary) {
+    void openById(entry.id)
   }
 
   function duplicate(entry: CvSummary) {
@@ -217,7 +259,7 @@ export function CvBuilderTool({ userId }: { userId: string }) {
     try {
       await operation()
     } catch (error) {
-      const key = apiError(
+      const key = cvApiErrorKey(
         error,
         action === "save" ? "cv.error.save" : "cv.error.api"
       )
@@ -231,6 +273,10 @@ export function CvBuilderTool({ userId }: { userId: string }) {
 
   async function save(asNew = false) {
     if (!draft) return
+    if (!userId) {
+      setNotice({ key: "cv.signInToSave", error: true })
+      return
+    }
     const data = draft.cv
     if (hasCvErrors(data)) {
       setMode("editor")
@@ -264,6 +310,38 @@ export function CvBuilderTool({ userId }: { userId: string }) {
     })
   }
 
+  useEffect(() => {
+    if (!autoExport.current || previewStatus !== "ready") return
+    autoExport.current = false
+    const id = window.setTimeout(() => {
+      try {
+        preview.current?.print()
+      } catch {
+        setNotice({ key: "cv.error.print", error: true })
+      }
+    }, 350)
+    return () => window.clearTimeout(id)
+  }, [previewStatus])
+
+  // ?doc=<id> lets "My CVs" hand a saved document straight to this editor.
+
+  const previewDoc = useMemo<PreviewDocument | null>(
+    () =>
+      cv
+        ? {
+            blocks: cvDocument(cv),
+            paperClass: `cv-paper-${cv.template}`,
+            language: cv.language,
+            pageNumbers: cv.pageNumbers,
+            filename: documentFilename(
+              cv.title.trim() || cv.personal.fullName?.trim() || "",
+              docSuffixes[cv.docKind]
+            ),
+          }
+        : null,
+    [cv]
+  )
+
   const suggestions = cv
     ? Object.entries(cvSuggestions(cv))
         .filter(([, complete]) => !complete)
@@ -274,26 +352,31 @@ export function CvBuilderTool({ userId }: { userId: string }) {
     <div className="flex min-w-0 flex-col gap-5">
       <header className="flex flex-col gap-3">
         <Link
-          href="/"
+          href="/cv-builder"
           className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-brand"
         >
           <ArrowLeft className="size-4" aria-hidden />
-          {t("common.backToDashboard")}
+          {t("suite.back")}
         </Link>
         <div className="flex items-center gap-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
             <FileUser className="size-5" aria-hidden />
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {tool.name[language]}
-          </h1>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              {t(`suite.tools.${docKind}`)}
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              {t(`cv.docKind.${docKind}`)}
+            </p>
+          </div>
         </div>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
           {tool.description[language]}
         </p>
       </header>
 
-      {!cv ? (
+      {!cv || !previewDoc ? (
         <p
           role="status"
           className="rounded-xl border border-border bg-surface p-5 text-sm"
@@ -312,7 +395,7 @@ export function CvBuilderTool({ userId }: { userId: string }) {
                 onClick={() => {
                   if (confirmReplacement())
                     replace({
-                      cv: blankCv(language),
+                      cv: blankCv(language, docKind),
                       source: null,
                       dirty: false,
                     })
@@ -329,7 +412,7 @@ export function CvBuilderTool({ userId }: { userId: string }) {
                 onClick={() => {
                   if (confirmReplacement())
                     replace({
-                      cv: fresherCv(language),
+                      cv: sampleCvFor(language, docKind),
                       source: null,
                       dirty: true,
                     })
@@ -416,17 +499,33 @@ export function CvBuilderTool({ userId }: { userId: string }) {
                 mode === "editor" ? "flex" : "hidden xl:flex"
               )}
             >
-              <CvLibrary
-                items={list}
-                loading={loading}
-                unavailable={listError}
-                busy={Boolean(busy)}
-                currentId={draft.source?.id}
-                refresh={reloadList}
-                open={open}
-                duplicate={duplicate}
-                remove={remove}
-              />
+              {userId ? (
+                <CvLibrary
+                  items={list}
+                  loading={loading}
+                  unavailable={listError}
+                  busy={Boolean(busy)}
+                  currentId={draft.source?.id}
+                  refresh={reloadList}
+                  open={open}
+                  duplicate={duplicate}
+                  remove={remove}
+                />
+              ) : (
+                <div className="rounded-xl border border-border bg-accent p-3 text-sm">
+                  <p>{t("cv.librarySignIn")}</p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="mt-2 min-h-9"
+                    onClick={() => {
+                      window.location.href = "/sign-in"
+                    }}
+                  >
+                    {t("auth.signIn")}
+                  </Button>
+                </div>
+              )}
               <p className="px-1 text-xs text-muted-foreground">
                 {t("cv.draftLocal")}
               </p>
@@ -446,8 +545,7 @@ export function CvBuilderTool({ userId }: { userId: string }) {
                         update({ sample: false })
                     }}
                   >
-                    {t("cv.sampleUse")}
-                  </Button>
+                    {t("cv.sampleUse")}</Button>
                 </div>
               )}
               <CvEditor
@@ -481,7 +579,11 @@ export function CvBuilderTool({ userId }: { userId: string }) {
                 mode === "editor" && "hidden xl:block"
               )}
             >
-              <CvPreview cv={cv} handle={preview} onStatus={setPreviewStatus} />
+              <DocumentPreview
+                doc={previewDoc}
+                handle={preview}
+                onStatus={setPreviewStatus}
+              />
               {previewStatus === "loading" && (
                 <span className="sr-only" role="status">
                   {t("cv.preparing")}

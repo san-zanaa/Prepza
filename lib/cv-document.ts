@@ -1,12 +1,13 @@
-import { translations } from "@/data/translations"
+import { localizeNumber, translations } from "@/data/translations"
 import {
-  coreSections,
+  activeSections,
   cvLink,
   isCvMonth,
   orderedEducation,
   skillCategories,
   type Cv,
   type CvEntry,
+  type CvHeadingKey,
   type CvOption,
   type CvSection,
 } from "@/lib/cv-builder"
@@ -23,6 +24,8 @@ export type CvBlock = {
     | "paragraph"
     | "bullet"
     | "sample"
+    | "subject"
+    | "signoff"
   parts: CvPart[]
   photo?: string
   keepWithNext?: boolean
@@ -109,6 +112,13 @@ export function cvDocument(cv: Cv): CvBlock[] {
   }
   if (personal.professionalTitle?.trim())
     blocks.push(textBlock("lead", personal.professionalTitle.trim()))
+  if (cv.targetPosition?.trim())
+    blocks.push(
+      textBlock(
+        "detail",
+        `${t["cv.targetPosition"]}: ${cv.targetPosition.trim()}`
+      )
+    )
   blocks.push(
     ...contactBlock([
       { text: personal.email ?? "" },
@@ -124,11 +134,27 @@ export function cvDocument(cv: Cv): CvBlock[] {
     blocks.push(...contactBlock([link(address)]))
   }
 
-  function section(title: string, children: CvBlock[]) {
-    if (children.length)
-      blocks.push(textBlock("section", title, true), ...children)
+  const heading = (key: CvHeadingKey, fallback: string) =>
+    cv.headings?.[key]?.trim() || fallback
+  const summaryFallback =
+    cv.docKind === "student" || cv.docKind === "fresh"
+      ? t["cv.section.objective"]
+      : t["cv.section.summary"]
+
+  let sectionIndex = 0
+  function section(key: CvHeadingKey, fallback: string, children: CvBlock[]) {
+    if (!children.length) return
+    sectionIndex += 1
+    let title = heading(key, fallback)
+    // The Fresh Graduate template numbers its headings; keep digits localised.
+    if (cv.template === "fresh") {
+      const digits = localizeNumber(sectionIndex, cv.language)
+      const pad = localizeNumber(0, cv.language)
+      title = `${digits.length < 2 ? pad + digits : digits} ${title}`
+    }
+    blocks.push(textBlock("section", title, true), ...children)
   }
-  section(t["cv.section.summary"], paragraphs(cv.summary))
+  section("summary", summaryFallback, paragraphs(cv.summary))
 
   function entry(section: CvSection, data: CvEntry) {
     const f = data.fields
@@ -195,7 +221,7 @@ export function cvDocument(cv: Cv): CvBlock[] {
     }
   }
 
-  for (const key of [...coreSections, ...cv.extra]) {
+  for (const key of activeSections(cv)) {
     if (key === "skills") {
       const children = [...skillCategories, ""].flatMap((category) => {
         const values = cv.sections.skills
@@ -212,17 +238,27 @@ export function cvDocument(cv: Cv): CvBlock[] {
             ]
           : []
       })
-      section(t["cv.section.skills"], children)
+      section(key, t["cv.section.skills"], children)
     } else if (key === "references" && cv.referencesOnRequest) {
-      section(t["cv.section.references"], [
+      section(key, t["cv.section.references"], [
         textBlock("paragraph", t["cv.availableReferences"]),
       ])
+    } else if (key === "coursework") {
+      const courses = cv.sections.coursework
+        .map((entry) => entry.fields.name?.trim())
+        .filter(Boolean)
+      section(
+        key,
+        t["cv.section.coursework"],
+        courses.length ? [textBlock("paragraph", courses.join(", "))] : []
+      )
     } else {
       const entries =
         key === "education"
           ? orderedEducation(cv.sections.education, cv.manualEducation)
           : cv.sections[key]
       section(
+        key,
         t[`cv.section.${key}`],
         entries.flatMap((data) => entry(key, data))
       )

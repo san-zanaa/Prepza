@@ -1,6 +1,7 @@
 import { emailGeneratorEn, emailGeneratorBn } from "./email-generator/translations"
 import { productivityExtrasEn, productivityExtrasBn } from "./productivity-extras/translations"
 import { careerGuideEn, careerGuideBn } from "./career-guide/translations"
+import { cvSuiteEn, cvSuiteBn } from "./cv-suite/translations"
 import type { Language } from "@/types"
 
 
@@ -8,6 +9,7 @@ export const en = {
   ...careerGuideEn,
   ...emailGeneratorEn,
   ...productivityExtrasEn,
+  ...cvSuiteEn,
   "study.pomodoro.roundsBeforeLongBreak": "Focus rounds before a long break",
   "study.pomodoro.settingsRange": "Enter a whole number from {min} to {max}.",
   "study.pomodoro.settingsLoadError": "Could not load synced settings. Using the settings on this device.",
@@ -419,7 +421,7 @@ export const en = {
   "cv.preview": "Live A4 preview",
   "cv.mobilePreview": "Preview",
   "cv.new": "New blank CV",
-  "cv.sample": "Load fresher sample",
+  "cv.sample": "Load sample",
   "cv.sampleFlag": "Fictional sample CV",
   "cv.sampleNote": "This example uses fictional personal and career details.",
   "cv.sampleUse": "Mark as my CV",
@@ -517,6 +519,8 @@ export const en = {
   "cv.option.hsc": "HSC",
   "cv.option.honors": "Honors / Bachelor's",
   "cv.option.masters": "Masters",
+  "cv.option.diploma": "Diploma",
+  "cv.option.other": "Other",
   "cv.option.gpa": "GPA",
   "cv.option.cgpa": "CGPA",
   "cv.option.division": "Division / class",
@@ -591,6 +595,7 @@ export const bn: Record<TranslationKey, string> = {
   ...careerGuideBn,
   ...emailGeneratorBn,
   ...productivityExtrasBn,
+  ...cvSuiteBn,
   "study.pomodoro.roundsBeforeLongBreak": "দীর্ঘ বিরতির আগে পড়ার রাউন্ড",
   "study.pomodoro.settingsRange": "{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা লিখুন।",
   "study.pomodoro.settingsLoadError": "সিঙ্ক করা সেটিংস লোড করা যায়নি। এই ডিভাইসের সেটিংস ব্যবহার হচ্ছে।",
@@ -997,7 +1002,7 @@ export const bn: Record<TranslationKey, string> = {
   "cv.preview": "লাইভ A4 প্রিভিউ",
   "cv.mobilePreview": "প্রিভিউ",
   "cv.new": "নতুন খালি সিভি",
-  "cv.sample": "নবীন প্রার্থীর নমুনা",
+  "cv.sample": "নমুনা লোড করুন",
   "cv.sampleFlag": "কাল্পনিক নমুনা সিভি",
   "cv.sampleNote": "এই নমুনায় কাল্পনিক ব্যক্তিগত ও কর্মজীবনের তথ্য রয়েছে।",
   "cv.sampleUse": "আমার সিভি হিসেবে চিহ্নিত করুন",
@@ -1095,6 +1100,8 @@ export const bn: Record<TranslationKey, string> = {
   "cv.option.hsc": "এইচএসসি",
   "cv.option.honors": "অনার্স / স্নাতক",
   "cv.option.masters": "স্নাতকোত্তর",
+  "cv.option.diploma": "ডিপ্লোমা",
+  "cv.option.other": "অন্যান্য",
   "cv.option.gpa": "GPA",
   "cv.option.cgpa": "CGPA",
   "cv.option.division": "বিভাগ / শ্রেণি",

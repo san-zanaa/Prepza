@@ -1,4 +1,4 @@
-import type { Cv } from "@/lib/cv-builder"
+import type { Language } from "@/types"
 import type { CvBlock } from "@/lib/cv-document"
 
 const sectionTags = {
@@ -11,7 +11,16 @@ const sectionTags = {
   paragraph: "p",
   bullet: "p",
   sample: "p",
+  subject: "p",
+  signoff: "p",
 } as const
+
+/** Everything the paper chrome needs — shared by CVs, resumes and letters. */
+export type PaperSpec = {
+  paperClass: string
+  language: Language
+  pageNumbers: boolean
+}
 
 function blockNode(block: CvBlock) {
   const node = document.createElement(sectionTags[block.kind])
@@ -40,10 +49,10 @@ function blockNode(block: CvBlock) {
   return node
 }
 
-function newPaper(cv: Cv) {
+function newPaper(spec: PaperSpec) {
   const paper = document.createElement("article")
-  paper.className = `cv-paper cv-paper-${cv.template}`
-  paper.lang = cv.language
+  paper.className = `cv-paper ${spec.paperClass}`
+  paper.lang = spec.language
   const body = document.createElement("div")
   body.className = "cv-paper-content"
   paper.append(body)
@@ -61,7 +70,7 @@ function splitText(text: string) {
     : Array.from(text)
 }
 
-export function paginateCv(cv: Cv, blocks: CvBlock[]) {
+export function paginateDocument(spec: PaperSpec, blocks: CvBlock[]) {
   const measurement = document.createElement("div")
   measurement.className = "cv-measurement"
   measurement.setAttribute("aria-hidden", "true")
@@ -71,7 +80,7 @@ export function paginateCv(cv: Cv, blocks: CvBlock[]) {
   let pending: CvBlock[] = []
 
   function nextPage() {
-    const result = newPaper(cv)
+    const result = newPaper(spec)
     measurement.replaceChildren(result.paper)
     pages.push(result.paper)
     return result
@@ -116,7 +125,7 @@ export function paginateCv(cv: Cv, blocks: CvBlock[]) {
       for (const item of [...leadingNodes, node]) item.remove()
       return block
     }
-    if (!low) throw new Error("CV paragraph does not fit on an empty page")
+    if (!low) throw new Error("Document paragraph does not fit on an empty page")
 
     const boundary = unicode
       .slice(0, low + 1)
@@ -145,7 +154,7 @@ export function paginateCv(cv: Cv, blocks: CvBlock[]) {
         ) {
           remaining = fragment(remaining)
         } else if (!page.body.childElementCount) {
-          throw new Error("CV heading or detail does not fit on an empty page")
+          throw new Error("Document heading or detail does not fit on an empty page")
         }
         page = nextPage()
       }
@@ -153,11 +162,11 @@ export function paginateCv(cv: Cv, blocks: CvBlock[]) {
     }
     page.body.append(...pending.map(blockNode))
     for (const [index, paper] of pages.entries()) {
-      if (cv.pageNumbers) {
+      if (spec.pageNumbers) {
         const number = document.createElement("footer")
         number.className = "cv-paper-number"
         number.textContent = new Intl.NumberFormat(
-          cv.language === "bn" ? "bn-BD" : "en"
+          spec.language === "bn" ? "bn-BD" : "en"
         ).format(index + 1)
         paper.append(number)
       }

@@ -118,9 +118,9 @@ export const tools: Tool[] = [
   {
     id: "cv-builder",
     href: "/cv-builder",
-    name: { en: "ATS CV Builder", bn: "ATS CV বিল্ডার" },
+    name: { en: "CV & Resume Tools", bn: "ATS CV বিল্ডার" },
     description: {
-      en: "Design an ATS-friendly CV with a live A4 preview.",
+      en: "Create CVs, resumes, and career letters with templates and PDF export.",
       bn: "লাইভ A4 প্রিভিউসহ ATS-বান্ধব সিভি তৈরি করুন।",
     },
     category: "documents",

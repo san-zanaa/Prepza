@@ -1,12 +1,35 @@
 import {
   cvSections,
   cvTemplates,
+  docKinds,
   extraSections,
   MAX_CV_PHOTO_LENGTH,
+  normalizeCv,
   type Cv,
   type CvSummary,
   type SavedCv,
 } from "@/lib/cv-builder"
+
+const sectionIds = cvSections as readonly string[]
+
+function stringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === "string")
+}
+
+function knownSections(value: unknown): boolean {
+  return stringList(value) && value.every((item) => sectionIds.includes(item))
+}
+
+function headingMap(value: unknown): boolean {
+  return (
+    object(value) &&
+    Object.entries(value).every(
+      ([key, item]) =>
+        typeof item === "string" &&
+        (key === "summary" || sectionIds.includes(key))
+    )
+  )
+}
 
 export type CvDraft = {
   cv: Cv
@@ -45,6 +68,14 @@ function isCv(value: unknown): value is Cv {
       extraSections.some((option) => option === section)
     ) &&
     new Set(value.extra).size === value.extra.length &&
+    // Fields added after the first release: optional so older saves still load.
+    (value.targetPosition === undefined ||
+      typeof value.targetPosition === "string") &&
+    (value.sectionOrder === undefined || knownSections(value.sectionOrder)) &&
+    (value.headings === undefined || headingMap(value.headings)) &&
+    (value.docKind === undefined ||
+      (typeof value.docKind === "string" &&
+        docKinds.some((kind) => kind === value.docKind))) &&
     typeof value.photo === "string" &&
     value.photo.length <= MAX_CV_PHOTO_LENGTH &&
     (!value.photo ||
@@ -58,6 +89,8 @@ function isCv(value: unknown): value is Cv {
     ].every((key) => typeof value[key] === "boolean") &&
     cvSections.every((section) => {
       const entries = (value.sections as Record<string, unknown>)[section]
+      // Sections introduced later may be absent from older saved documents.
+      if (entries === undefined) return true
       return (
         Array.isArray(entries) &&
         entries.every(
@@ -97,7 +130,11 @@ export function readCvDraft(userId: string): CvDraft | null {
     (value.source === null || validSource(value.source)) &&
     typeof value.dirty === "boolean"
   ) {
-    return { cv: value.cv, source: value.source, dirty: value.dirty }
+    return {
+      cv: normalizeCv(value.cv),
+      source: value.source,
+      dirty: value.dirty,
+    }
   }
   throw new Error("Invalid CV recovery draft")
 }
@@ -163,7 +200,7 @@ function savedCv(value: unknown): SavedCv {
     id: value.id,
     updatedAt: value.updatedAt,
     revision: value.revision,
-    cv: value.cv,
+    cv: normalizeCv(value.cv),
   }
 }
 
