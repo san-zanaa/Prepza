@@ -53,10 +53,12 @@ function safeRead(key: string): string | null {
   }
 }
 
-function safeWrite(key: string, value: string): void {
+function safeWrite(key: string, value: string): boolean {
   try {
     window.localStorage.setItem(key, value)
+    return true
   } catch {
+    return false
   }
 }
 
@@ -84,17 +86,21 @@ export function writeFontSize(next: FontSizePreference): void {
 
 const knownToolIds = new Set(tools.map((tool) => tool.id))
 
-function parseToolIds(raw: string | null): string[] {
-  if (!raw) return []
+function parseToolIds(key: string, raw: string | null): { ids: string[]; raw: string | null } {
+  if (!raw) return { ids: [], raw }
   try {
     const parsed: unknown = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-    return parsed
-      .filter(
-        (id): id is string => typeof id === "string" && knownToolIds.has(id)
-      )
+    if (!Array.isArray(parsed)) return { ids: [], raw }
+    const ids = parsed.filter(
+      (id): id is string => typeof id === "string" && knownToolIds.has(id)
+    )
+    if (ids.length !== parsed.length && safeRead(key) === raw) {
+      const cleaned = JSON.stringify(ids)
+      if (safeWrite(key, cleaned)) return { ids, raw: cleaned }
+    }
+    return { ids, raw }
   } catch {
-    return []
+    return { ids: [], raw }
   }
 }
 
@@ -104,8 +110,9 @@ let recentIdsCache: string[] = []
 export function readRecentTools(): string[] {
   const raw = safeRead(RECENT_TOOLS_KEY)
   if (raw !== recentRawCache) {
-    recentRawCache = raw
-    recentIdsCache = parseToolIds(raw).slice(0, MAX_RECENT_TOOLS)
+    const parsed = parseToolIds(RECENT_TOOLS_KEY, raw)
+    recentRawCache = parsed.raw
+    recentIdsCache = parsed.ids.slice(0, MAX_RECENT_TOOLS)
   }
   return recentIdsCache
 }
@@ -125,8 +132,9 @@ let favoriteIdsCache: string[] = []
 export function readFavoriteTools(): string[] {
   const raw = safeRead(FAVORITE_TOOLS_KEY)
   if (raw !== favoriteRawCache) {
-    favoriteRawCache = raw
-    favoriteIdsCache = [...new Set(parseToolIds(raw))]
+    const parsed = parseToolIds(FAVORITE_TOOLS_KEY, raw)
+    favoriteRawCache = parsed.raw
+    favoriteIdsCache = [...new Set(parsed.ids)]
   }
   return favoriteIdsCache
 }

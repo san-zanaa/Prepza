@@ -45,8 +45,6 @@ one clean dashboard — processed locally in the browser wherever possible.
   Signed-in users can create, edit, duplicate, and delete private CVs.
 - **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
-  - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
-  - `/calculators` — Age, Score & Fee Calculators
   - `/career-guide` — Career Roadmap & Skill Guide
   - `/scam-checker` — Job & Internship Scam Checker
   - `/email-templates` — Professional Email Generator

@@ -4,40 +4,36 @@ import Link from "next/link"
 
 import { ToolCard } from "@/components/dashboard/ToolCard"
 import { usePreferences } from "@/contexts/PreferencesContext"
-import { toolCategories, tools } from "@/data/tools"
-import type { ToolCategoryId } from "@/types"
+import { sectionsWithTools, type SectionId } from "@/data/sections"
 import { cn } from "@/lib/utils"
 
-type Filter = ToolCategoryId | "all"
+type Filter = SectionId | "all"
 
-function categoryHref(filter: Filter): string {
+function sectionHref(filter: Filter): string {
   return filter === "all"
     ? "/#all-tools-heading"
     : `/?category=${filter}#all-tools-heading`
 }
 
-export function CategoryShortcuts({ filter }: { filter: Filter }) {
+export function SectionShortcuts({ filter }: { filter: Filter }) {
   const { t, language, formatToolCount } = usePreferences()
   return (
     <section
-      aria-labelledby="categories-heading"
+      aria-labelledby="sections-heading"
       className="flex flex-col gap-4"
     >
-      <h2 id="categories-heading" className="text-lg font-semibold">
-        {t("dashboard.categoriesTitle")}
+      <h2 id="sections-heading" className="text-lg font-semibold">
+        {t("dashboard.sectionsTitle")}
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {toolCategories.map((category) => {
-          const Icon = category.icon
-          const active = filter === category.id
-          const count = tools.filter(
-            (tool) => tool.category === category.id
-          ).length
+        {sectionsWithTools.map((section) => {
+          const Icon = section.icon
+          const active = filter === section.id
 
           return (
             <Link
-              key={category.id}
-              href={categoryHref(active ? "all" : category.id)}
+              key={section.id}
+              href={sectionHref(active ? "all" : section.id)}
               aria-current={active ? "true" : undefined}
               className={cn(
                 "flex flex-col gap-2.5 rounded-xl border p-4 text-left transition-all",
@@ -58,12 +54,12 @@ export function CategoryShortcuts({ filter }: { filter: Filter }) {
               >
                 <Icon className="size-5" />
               </span>
-              <span className="font-semibold">{category.label[language]}</span>
+              <span className="font-semibold">{section.label[language]}</span>
               <span className="text-sm leading-relaxed text-muted-foreground">
-                {category.description[language]}
+                {section.description[language]}
               </span>
               <span className="text-xs font-medium text-muted-foreground">
-                {formatToolCount(count)}
+                {formatToolCount(section.tools.length)}
               </span>
             </Link>
           )
@@ -75,8 +71,11 @@ export function CategoryShortcuts({ filter }: { filter: Filter }) {
 
 export function ToolsSection({ filter }: { filter: Filter }) {
   const { t, language, formatToolCount } = usePreferences()
-  const visibleTools =
-    filter === "all" ? tools : tools.filter((tool) => tool.category === filter)
+  const visibleSections =
+    filter === "all"
+      ? sectionsWithTools
+      : sectionsWithTools.filter((section) => section.id === filter)
+  const toolCount = visibleSections.reduce((total, section) => total + section.tools.length, 0)
   return (
     <section
       aria-labelledby="all-tools-heading"
@@ -97,30 +96,41 @@ export function ToolsSection({ filter }: { filter: Filter }) {
           aria-label={t("dashboard.allToolsTitle")}
           className="flex flex-wrap gap-1.5"
         >
-          <FilterChip active={filter === "all"} href={categoryHref("all")}>
+          <FilterChip active={filter === "all"} href={sectionHref("all")}>
             {t("dashboard.filterAll")}
           </FilterChip>
-          {toolCategories.map((category) => (
+          {sectionsWithTools.map((section) => (
             <FilterChip
-              key={category.id}
-              active={filter === category.id}
-              href={categoryHref(category.id)}
+              key={section.id}
+              active={filter === section.id}
+              href={sectionHref(section.id)}
             >
-              {category.label[language]}
+              {section.label[language]}
             </FilterChip>
           ))}
         </div>
       </div>
 
       <p aria-live="polite" className="sr-only">
-        {formatToolCount(visibleTools.length)}
+        {formatToolCount(toolCount)}
       </p>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visibleTools.map((tool) => (
-          <ToolCard key={tool.id} tool={tool} />
-        ))}
-      </div>
+      {visibleSections.map((section) => (
+        <section
+          key={section.id}
+          aria-labelledby={`tools-section-${section.id}`}
+          className="space-y-3"
+        >
+          <h3 id={`tools-section-${section.id}`} className="text-base font-semibold">
+            {section.label[language]}
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {section.tools.map((tool) => (
+              <ToolCard key={tool.id} tool={tool} headingLevel={4} />
+            ))}
+          </div>
+        </section>
+      ))}
     </section>
   )
 }

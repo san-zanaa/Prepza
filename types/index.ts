@@ -6,9 +6,6 @@ export type FontSizePreference = "normal" | "large"
 
 export type ThemePreference = "light" | "dark" | "high-contrast"
 
-export type ToolCategoryId =
-  "documents" | "calculators" | "career" | "productivity"
-
 export interface LocalizedText {
   en: string
   bn: string
@@ -17,19 +14,11 @@ export interface LocalizedText {
 /** Whether a tool is usable today or still an honest placeholder page. */
 export type ToolStatus = "available" | "planned"
 
-export interface ToolCategory {
-  id: ToolCategoryId
-  label: LocalizedText
-  description: LocalizedText
-  icon: LucideIcon
-}
-
 export interface Tool {
   id: string
   href: string
   name: LocalizedText
   description: LocalizedText
-  category: ToolCategoryId
   icon: LucideIcon
   plan: LocalizedText[]
   /** Defaults to `"planned"` when omitted. */

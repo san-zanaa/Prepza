@@ -5,11 +5,10 @@ import { useSyncExternalStore } from "react"
 import { History } from "lucide-react"
 
 import { useTranslations } from "@/contexts/PreferencesContext"
-import { getTool } from "@/data/tools"
+import { findTool } from "@/data/tools"
 import { readRecentTools, subscribePreferences } from "@/lib/storage"
 
 const EMPTY_RECENT: string[] = []
-
 
 export function RecentTools() {
   const { t, language } = useTranslations()
@@ -19,9 +18,10 @@ export function RecentTools() {
     () => EMPTY_RECENT
   )
 
-  if (recentIds.length === 0) return null
-
-  const recentTools = recentIds.map((id) => getTool(id))
+  const recentTools = recentIds
+    .map(findTool)
+    .filter((tool) => tool !== undefined)
+  if (recentTools.length === 0) return null
 
   return (
     <section aria-labelledby="recent-heading" className="flex flex-col gap-4">

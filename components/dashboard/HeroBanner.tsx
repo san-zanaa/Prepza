@@ -1,7 +1,8 @@
 "use client"
 
 import { usePreferences } from "@/contexts/PreferencesContext"
-import { toolCategories, tools } from "@/data/tools"
+import { sectionsWithTools } from "@/data/sections"
+import { tools } from "@/data/tools"
 import { localizeNumber, type TranslationKey } from "@/data/translations"
 
 type HeroBannerProps = {
@@ -26,8 +27,8 @@ export function HeroBanner({ userName }: HeroBannerProps) {
       label: t("dashboard.stats.tools"),
     },
     {
-      value: localizeNumber(toolCategories.length, language),
-      label: t("dashboard.stats.categories"),
+      value: localizeNumber(sectionsWithTools.length, language),
+      label: t("dashboard.stats.sections"),
     },
     {
       value: localizeNumber(2, language),
