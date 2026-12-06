@@ -300,6 +300,7 @@ export const tools: Tool[] = [
   },
   {
     id: "email-templates",
+    status: "available",
     href: "/email-templates",
     name: { en: "Professional Email Generator", bn: "প্রফেশনাল ইমেইল জেনারেটর" },
     description: {

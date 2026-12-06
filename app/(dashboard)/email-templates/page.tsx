@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 
 import { getTool } from "@/data/tools"
-import { ToolPlaceholder } from "@/components/tools/ToolPlaceholder"
+import { EmailGenerator } from "@/components/tools/email-generator/EmailGenerator"
 
 export const metadata: Metadata = {
   title: getTool("email-templates").name.en,
 }
 
 export default function EmailTemplatesPage() {
-  return <ToolPlaceholder toolId="email-templates" />
+  return <EmailGenerator />
 }

@@ -47,12 +47,15 @@ one clean dashboard — processed locally in the browser wherever possible.
   builds a six-month plan with 24 weekly checklists, skill recommendations,
   learning resources, and interview practice. Includes 15 dedicated curricula
   and starting plans for additional and custom career goals.
+- **Professional Email Generator** (`/email-templates`) — drafts job and
+  internship applications, leave requests, and assignment extensions in
+  Formal, Short, or Bangla Formal style. Edit the subject and body, copy them,
+  or open a prefilled Gmail compose tab.
 - **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
   - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
   - `/calculators` — Age, Score & Fee Calculators
   - `/scam-checker` — Job & Internship Scam Checker
-  - `/email-templates` — Professional Email Generator
   - `/voice-notes` — Voice Notes & Transcription
   - `/productivity-extras` — Typing test, word counter, CV QR generator
 
@@ -122,6 +125,16 @@ then generate a plan. Complete a task, mark a skill as learned, and
 practice an interview question. Reload the page to verify progress and
 the selected month. Under **Assessment profile**, export the plan or
 try replacing it and cancel at the confirmation prompt.
+
+## Verify Professional Email Generator locally
+
+Run `node --test tests/email-generator.test.ts` with Node 22.18+ to test all
+12 category and style combinations, validation, and Gmail URL encoding.
+Open `/email-templates` to try an example, generate and edit an email, and
+copy its subject or the full email. Open in Gmail to review the prefilled fields.
+Clipboard access requires a compatible browser on HTTPS or localhost.
+For long emails, use the copy controls and paste into your email app.
+Email drafts are held in memory and disappear when the page is reloaded.
 
 ## Verify Focus locally
 

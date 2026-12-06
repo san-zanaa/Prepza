@@ -1,9 +1,11 @@
+import { emailGeneratorEn, emailGeneratorBn } from "./email-generator/translations"
 import { careerGuideEn, careerGuideBn } from "./career-guide/translations"
 import type { Language } from "@/types"
 
 
 export const en = {
   ...careerGuideEn,
+  ...emailGeneratorEn,
   "study.pomodoro.roundsBeforeLongBreak": "Focus rounds before a long break",
   "study.pomodoro.settingsRange": "Enter a whole number from {min} to {max}.",
   "study.pomodoro.settingsLoadError": "Could not load synced settings. Using the settings on this device.",
@@ -585,6 +587,7 @@ export type TranslationKey = keyof typeof en
 
 export const bn: Record<TranslationKey, string> = {
   ...careerGuideBn,
+  ...emailGeneratorBn,
   "study.pomodoro.roundsBeforeLongBreak": "দীর্ঘ বিরতির আগে পড়ার রাউন্ড",
   "study.pomodoro.settingsRange": "{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা লিখুন।",
   "study.pomodoro.settingsLoadError": "সিঙ্ক করা সেটিংস লোড করা যায়নি। এই ডিভাইসের সেটিংস ব্যবহার হচ্ছে।",
