@@ -241,6 +241,7 @@ export const tools: Tool[] = [
   },
   {
     id: "career-guide",
+    status: "available",
     href: "/career-guide",
     name: { en: "Career Roadmap", bn: "ক্যারিয়ার রোডম্যাপ" },
     description: {

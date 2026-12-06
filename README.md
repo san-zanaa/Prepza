@@ -43,11 +43,14 @@ one clean dashboard — processed locally in the browser wherever possible.
   Bangladesh-specific education levels, three single-column templates, a
   fictional fresher sample, multi-page A4 preview, and selectable PDF text.
   Signed-in users can create, edit, duplicate, and delete private CVs.
+- **Career Roadmap & Skill Guide** (`/career-guide`) — a bilingual assessment
+  builds a six-month plan with 24 weekly checklists, skill recommendations,
+  learning resources, and interview practice. Includes 15 dedicated curricula
+  and starting plans for additional and custom career goals.
 - **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
   - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
   - `/calculators` — Age, Score & Fee Calculators
-  - `/career-guide` — Career Roadmap & Skill Guide
   - `/scam-checker` — Job & Internship Scam Checker
   - `/email-templates` — Professional Email Generator
   - `/voice-notes` — Voice Notes & Transcription
@@ -109,6 +112,16 @@ npm run lint       # ESLint (includes react-hooks rules)
 npm run typecheck  # tsc --noEmit
 npm run format     # Prettier (sorts Tailwind classes too)
 ```
+
+## Verify Career Roadmap locally
+
+Run `node --test tests/career-guide.test.ts` with Node 22.18+ to check
+curriculum coverage, personalization, progress, and storage recovery.
+Open `/career-guide`, load the sample assessment or enter a custom goal,
+then generate a plan. Complete a task, mark a skill as learned, and
+practice an interview question. Reload the page to verify progress and
+the selected month. Under **Assessment profile**, export the plan or
+try replacing it and cancel at the confirmation prompt.
 
 ## Verify Focus locally
 
@@ -196,6 +209,11 @@ types/                 # shared TypeScript contracts
 - CV edits recover from a draft scoped to the signed-in account on the
   current browser. Saving sends the CV to the authenticated Prepza API.
   Exporting a PDF uses the browser's print engine locally.
+
+- Career assessment drafts and roadmap progress are stored in this browser,
+  including for signed-in users. Use **Assessment profile → Export roadmap**
+  to keep a JSON copy before clearing browser data or replacing a plan.
+  External resource links open the provider's site.
 
 ## Deployment
 
