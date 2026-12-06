@@ -359,11 +359,12 @@ export const tools: Tool[] = [
   },
   {
     id: "productivity-extras",
+    status: "available",
     href: "/productivity-extras",
     name: { en: "Productivity Extras", bn: "প্রোডাক্টিভিটি এক্সট্রা" },
     description: {
-      en: "Typing test, word counter, and CV QR code generator.",
-      bn: "টাইপিং টেস্ট, ওয়ার্ড কাউন্টার ও সিভি QR জেনারেটর।",
+      en: "Practice typing and count or transform English and Bangla text.",
+      bn: "টাইপিং অনুশীলন করুন এবং ইংরেজি ও বাংলা লেখা গুনুন বা বদলান।",
     },
     category: "productivity",
     icon: Zap,
@@ -375,10 +376,6 @@ export const tools: Tool[] = [
       {
         en: "Word, character, and sentence counter with case conversion.",
         bn: "শব্দ, অক্ষর ও বাক্য গণনা এবং কেস রূপান্তর।",
-      },
-      {
-        en: "QR code generation from a CV or portfolio URL with download.",
-        bn: "সিভি বা পোর্টফোলিও URL থেকে QR কোড তৈরি ও ডাউনলোড।",
       },
     ],
   },

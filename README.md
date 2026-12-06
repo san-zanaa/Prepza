@@ -51,13 +51,16 @@ one clean dashboard — processed locally in the browser wherever possible.
   internship applications, leave requests, and assignment extensions in
   Formal, Short, or Bangla Formal style. Edit the subject and body, copy them,
   or open a prefilled Gmail compose tab.
+- **Productivity Extras** (`/productivity-extras`) — a 60-second typing test
+  with nine English passages and character-level feedback, plus a live English
+  and Bangla word, character, and sentence counter with case conversion,
+  clipboard copy, and TXT download. Both tools work in the browser.
 - **Planned tools**
   - `/pdf-studio` — Smart PDF Studio
   - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
   - `/calculators` — Age, Score & Fee Calculators
   - `/scam-checker` — Job & Internship Scam Checker
   - `/voice-notes` — Voice Notes & Transcription
-  - `/productivity-extras` — Typing test, word counter, CV QR generator
 
 ## Technology stack
 
@@ -135,6 +138,17 @@ copy its subject or the full email. Open in Gmail to review the prefilled fields
 Clipboard access requires a compatible browser on HTTPS or localhost.
 For long emails, use the copy controls and paste into your email app.
 Email drafts are held in memory and disappear when the page is reloaded.
+
+## Verify Productivity Extras locally
+
+Run `node --test tests/productivity-extras.test.ts` with Node 22.18+.
+Open `/productivity-extras`, type a mismatch and then backspace to verify
+the score changes. Let the timer finish, inspect the results, then restart
+with a fresh passage. In the counter, paste English and Bangla text, convert
+its case, and download the TXT to check that all text and line breaks survive.
+The tools keep text in memory while switching sections and clear it on reload.
+Older browsers without `Intl.Segmenter` count Unicode code points instead of
+graphemes, which can change character totals for joined letters and emoji.
 
 ## Verify Focus locally
 
