@@ -11,7 +11,7 @@ import {
 } from "@/lib/study-storage"
 import type { CreateStudySessionInput, PomodoroConfiguration } from "@/types"
 
-const phaseFields = {
+export const phaseFields = {
   focus: "focusMinutes",
   shortBreak: "shortBreakMinutes",
   longBreak: "longBreakMinutes",
@@ -29,7 +29,7 @@ type Timer = {
   endsAt: number | null
   queue: CreateStudySessionInput[]
 }
-type Action = "start" | "pause" | "tick" | "skip" | "reset"
+type Action = "start" | "pause" | "tick" | "skip" | "reset" | "select"
 
 const timerKey = (userId?: string) =>
   userId ? `prepza.pomodoroTimer.${userId}` : "prepza.pomodoroTimer"
@@ -144,7 +144,7 @@ export function usePomodoro({
   const [syncError, setSyncError] = useState(false)
 
   const act = useCallback(
-    (action: Action) => {
+    (action: Action, phase?: Phase) => {
       const clock = Date.now()
       setClock(clock)
       if (action === "tick" && (deadline === null || clock < deadline)) return
@@ -163,6 +163,22 @@ export function usePomodoro({
           )
         } else if (complete) {
           writeStudyValue(key, settled)
+        } else if (
+          action === "select" &&
+          phase &&
+          phase !== settled.phase &&
+          settled.endsAt === null
+        ) {
+          writeStudyValue(
+            key,
+            makePhase(
+              phase,
+              settings,
+              settled.rounds,
+              settled.roundsSinceLongBreak,
+              settled.queue
+            )
+          )
         } else if (action === "skip") {
           writeStudyValue(
             key,
@@ -257,7 +273,7 @@ export function usePomodoro({
         : timer.remainingMs
   return {
     phase: timer.phase,
-    rounds: timer.rounds,
+    rounds: timer.roundsSinceLongBreak,
     running: deadline !== null,
     paused: deadline === null && timer.startedAt !== null,
     remainingSeconds: Math.ceil(remainingMs / 1000),
@@ -269,5 +285,6 @@ export function usePomodoro({
     pause: () => act("pause"),
     reset: () => act("reset"),
     skip: () => act("skip"),
+    selectPhase: (phase: Phase) => act("select", phase),
   }
 }

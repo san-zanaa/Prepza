@@ -53,6 +53,7 @@ const languageOptions: { value: Language; labelKey: TranslationKey }[] = [
 
 function getPageTitle(pathname: string, language: Language): string {
   if (pathname === "/") return translations[language]["nav.dashboard"]
+  if (pathname === "/focus") return translations[language]["nav.focus"]
   const tool = tools.find((candidate) => candidate.href === pathname)
   if (tool) return tool.name[language]
   return "Prepza"

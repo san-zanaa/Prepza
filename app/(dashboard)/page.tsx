@@ -9,12 +9,11 @@ import {
   CategoryShortcuts,
   ToolsSection,
 } from "@/components/dashboard/ToolsSection"
-import { StudySection } from "@/components/dashboard/study/StudySection"
 import { toolCategories } from "@/data/tools"
 import { getSession } from "@/lib/session"
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: "Home",
 }
 
 export default async function DashboardPage({
@@ -30,7 +29,6 @@ export default async function DashboardPage({
 
   return (
     <>
-      <StudySection user={user ? { id: user.id } : null} />
       <div className="space-y-5">
         <HeroBanner userName={displayName} />
         <ToolSearch className="w-full sm:max-w-lg" />

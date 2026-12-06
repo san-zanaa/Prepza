@@ -127,7 +127,7 @@ export function StrictStudy({ userId }: { userId: string }) {
         ))}
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        <div>
+        <div className={tab === "pomodoro" ? "lg:col-span-2" : undefined}>
           <div
             id={`${tabId}-panel-pomodoro`}
             role="tabpanel"

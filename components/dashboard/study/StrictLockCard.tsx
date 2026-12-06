@@ -43,7 +43,7 @@ export function StrictLockCard() {
         </ul>
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href="/sign-in"
+            href="/sign-in?next=%2Ffocus"
             className={buttonVariants({
               size: "lg",
               className: "h-auto min-h-9 whitespace-normal",
@@ -52,7 +52,7 @@ export function StrictLockCard() {
             {t("study.strict.signIn")}
           </Link>
           <Link
-            href="/sign-up"
+            href="/sign-up?next=%2Ffocus"
             className={buttonVariants({ variant: "outline", size: "lg" })}
           >
             {t("auth.signUp")}

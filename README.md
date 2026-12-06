@@ -15,13 +15,13 @@ one clean dashboard — processed locally in the browser wherever possible.
 
 - **Authentication** — Better Auth with email and password, plus optional
   Google, Apple, and GitHub sign-in through Prepza-Server.
-- **Dashboard** — personalized greeting, global tool search, category
+- **Home** — personalized greeting, global tool search, category
   browsing, recent and favourite tools stored on the device, and tips.
   Home and all tool pages are available to guests.
-- **Study Streak & Time Tracker** — a persistent Home timer, daily study goal,
+- **Focus** (`/focus`) — a persistent study timer, daily study goal,
   20-week calendar, session history, and streak and XP tracking through
   Prepza-Server.
-- **Pomodoro** — Home offers an editable focus timer to everyone. The
+- **Pomodoro** — Focus offers an editable focus timer to everyone. The
   defaults are 25 minutes of focus, 5-minute short breaks, and a 15-minute
   break after four completed focus rounds. When a phase ends, the next one
   is ready to start. The countdown survives a page reload.
@@ -93,7 +93,7 @@ In the frontend directory, run `npm run dev`. To use a different backend,
 set `PREPZA_API_URL` and `NEXT_PUBLIC_API_URL` in the frontend's `.env.local`
 to its HTTP(S) origin. Both default to `http://localhost:5000`.
 Visit `http://localhost:3000/api/health` to check connectivity and database
-health. Sign in and reload the dashboard to verify session continuity.
+health. Sign in and reload Home to verify session continuity.
 
 The sign-in and sign-up pages support Google, Apple, and GitHub using credentials configured in
 `Prepza-Server/.env`. See the backend README for callback URLs and Apple's
@@ -110,19 +110,19 @@ npm run typecheck  # tsc --noEmit
 npm run format     # Prettier (sorts Tailwind classes too)
 ```
 
-## Verify the Home study section locally
+## Verify Focus locally
 
-Open Home in a private browser window. It should load directly with the
-Pomodoro timer and **Make it strict** card as the first section. Start,
+Open `/focus` in a private browser window. It should load directly with the
+Pomodoro timer and **Make it strict** card. Start,
 pause, skip a phase, or reset the cycle. The fourth completed focus round
-leads to a 15-minute break with the default settings. Open the settings
-gear, change a duration during a running phase, and confirm the active
-countdown keeps its original duration. Guest settings and timer state
+leads to a 15-minute break with the default settings. Select a phase, then use the pencil beside the countdown to edit its duration.
+Use the pencil beside the rounds counter to change the long-break interval.
+The active countdown keeps its original duration when settings change. Guest settings and timer state
 stay in browser storage. Filter the browser Network panel for
 `/api/v1/study` and verify there are zero requests while using the guest
 timer.
 
-1. Start Prepza-Server and Prepza, then sign in with a test account. Home
+1. Start Prepza-Server and Prepza, then sign in with a test account. Focus
    uses the server session to show the **Pomodoro** and **Full Time (Strict)**
    tabs with a shared goal, stats, calendar, and history. A new account
    starts with an empty history and zero XP.
@@ -130,7 +130,7 @@ timer.
    sync. Complete a focus round and confirm it appears in history as
    **Pomodoro**. Breaks and skipped focus rounds do not appear in history.
 3. Switch to Full Time and start the stopwatch with an optional subject.
-   The other timer cannot start while one timer is running. Reload Home,
+   The other timer cannot start while one timer is running. Reload Focus,
    open Full Time again, then pause, resume, and finish. The session should
    appear as **Full**. Failed saves retain their original timestamps so
    retrying cannot add the same time twice.
@@ -147,7 +147,7 @@ timer.
 ```
 app/
 ├── (auth)/            # sign-in, sign-up (redirects authed users home)
-├── (dashboard)/       # public Home and 11 tool pages
+├── (dashboard)/       # public Home, Focus, and 11 tool pages
 ├── layout.tsx         # fonts, metadata, theme + preferences providers
 └── globals.css        # design tokens (light/dark/high-contrast)
 components/

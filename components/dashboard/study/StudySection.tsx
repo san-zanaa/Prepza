@@ -35,10 +35,10 @@ function GuestStudy() {
           id="study-heading"
           className="text-xl font-semibold tracking-tight sm:text-2xl"
         >
-          {t("study.pomodoro.title")}
+          {t("nav.focus")}
         </h2>
       </header>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <PomodoroTimer settings={settings} timer={timer} />
         <StrictLockCard />
       </div>

@@ -2,9 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
+import { useId, useState, useSyncExternalStore } from "react"
 
-import { navGroups } from "@/data/navigation"
+import { sidebarSections, workspaceGroup } from "@/data/navigation"
+import { getTool } from "@/data/tools"
+import type { Language, NavItem } from "@/types"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { cn } from "@/lib/utils"
 
@@ -15,6 +18,75 @@ type SidebarProps = {
   onCloseMobile: () => void
 }
 
+const sections = sidebarSections.map((section) => ({
+  ...section,
+  items: section.toolIds.map((id) => {
+    const tool = getTool(id)
+    return { href: tool.href, label: tool.name, icon: tool.icon }
+  }),
+}))
+
+const desktopQuery = "(min-width: 64rem)"
+function subscribeDesktop(listener: () => void) {
+  const query = window.matchMedia(desktopQuery)
+  query.addEventListener("change", listener)
+  return () => query.removeEventListener("change", listener)
+}
+const isDesktop = () => window.matchMedia(desktopQuery).matches
+const serverDesktop = () => false
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(href + "/")
+}
+
+function SidebarLinks({
+  items,
+  pathname,
+  language,
+  collapsed,
+  onCloseMobile,
+}: {
+  items: readonly NavItem[]
+  pathname: string
+  language: Language
+  collapsed: boolean
+  onCloseMobile: () => void
+}) {
+  return (
+    <ul className="flex flex-col gap-0.5">
+      {items.map(({ href, label, icon: Icon }) => {
+        const active = isActive(pathname, href)
+        return (
+          <li key={href}>
+            <Link
+              href={href}
+              onClick={onCloseMobile}
+              aria-current={active ? "page" : undefined}
+              title={collapsed ? label[language] : undefined}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors",
+                "focus-visible:outline-2 focus-visible:outline-primary",
+                collapsed && "lg:justify-center lg:px-0",
+                active
+                  ? "bg-accent font-semibold text-accent-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <Icon
+                className={cn("size-4.5 shrink-0", active && "text-brand")}
+                aria-hidden
+              />
+              <span className={cn("truncate", collapsed && "lg:hidden")}>
+                {label[language]}
+              </span>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 export function Sidebar({
   collapsed,
   onToggleCollapse,
@@ -23,6 +95,37 @@ export function Sidebar({
 }: SidebarProps) {
   const { t, language } = useTranslations()
   const pathname = usePathname()
+  const panelPrefix = useId()
+  const iconOnly =
+    useSyncExternalStore(subscribeDesktop, isDesktop, serverDesktop) &&
+    collapsed
+  const activeSection = sections.find((section) =>
+    section.items.some((item) => isActive(pathname, item.href))
+  )?.id
+  const [navigation, setNavigation] = useState<{
+    pathname: string
+    open: Record<string, boolean>
+  }>(() => ({
+    pathname,
+    open: activeSection ? { [activeSection]: true } : {},
+  }))
+
+  if (pathname !== navigation.pathname) {
+    setNavigation({
+      pathname,
+      open: activeSection
+        ? { ...navigation.open, [activeSection]: true }
+        : navigation.open,
+    })
+  }
+
+  function toggleSection(id: string) {
+    setNavigation((current) => ({
+      ...current,
+      open: { ...current.open, [id]: iconOnly || !current.open[id] },
+    }))
+    if (iconOnly) onToggleCollapse()
+  }
 
   return (
     <>
@@ -108,60 +211,99 @@ export function Sidebar({
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4">
-          <ul className="flex flex-col gap-5">
-            {navGroups.map((group) => (
-              <li key={group.id}>
-                <p
-                  className={cn(
-                    "px-2.5 pb-1.5 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase",
-                    collapsed && "lg:hidden"
-                  )}
-                >
-                  {group.label[language]}
-                </p>
-                <ul className="flex flex-col gap-0.5">
-                  {group.items.map((item) => {
-                    const active =
-                      item.href === "/"
-                        ? pathname === "/"
-                        : pathname.startsWith(item.href)
-                    const Icon = item.icon
-
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={onCloseMobile}
-                          aria-current={active ? "page" : undefined}
-                          title={collapsed ? item.label[language] : undefined}
-                          className={cn(
-                            "flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors",
-                            "focus-visible:outline-2 focus-visible:outline-primary",
-                            collapsed && "lg:justify-center lg:px-0",
-                            active
-                              ? "bg-accent font-semibold text-accent-foreground"
-                              : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                          )}
-                        >
-                          <Icon
-                            className={cn(
-                              "size-4.5 shrink-0",
-                              active && "text-brand"
-                            )}
-                            aria-hidden
+          <div className="mb-5">
+            <p
+              className={cn(
+                "px-2.5 pb-1.5 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase",
+                collapsed && "lg:hidden"
+              )}
+            >
+              {workspaceGroup.label[language]}
+            </p>
+            <SidebarLinks
+              items={workspaceGroup.items}
+              pathname={pathname}
+              language={language}
+              collapsed={collapsed}
+              onCloseMobile={onCloseMobile}
+            />
+          </div>
+          <ul className="flex flex-col gap-1">
+            {sections.map(({ id, label, icon: Icon, items }) => {
+              const active = id === activeSection
+              const expanded = !iconOnly && Boolean(navigation.open[id])
+              const panelId = `${panelPrefix}-${id}`
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection(id)}
+                    aria-label={label[language]}
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    title={iconOnly ? label[language] : undefined}
+                    className={cn(
+                      "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start text-sm font-medium transition-colors",
+                      "focus-visible:outline-2 focus-visible:outline-primary",
+                      iconOnly && "justify-center px-0",
+                      active
+                        ? "bg-accent font-semibold text-accent-foreground"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    <Icon
+                      className={cn(
+                        "size-4.5 shrink-0",
+                        active && "text-brand"
+                      )}
+                      aria-hidden
+                    />
+                    <span
+                      className={cn("min-w-0 flex-1", iconOnly && "hidden")}
+                    >
+                      {label[language]}
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "size-4 shrink-0 transition-transform motion-reduce:transition-none",
+                        expanded && "rotate-180",
+                        iconOnly && "hidden"
+                      )}
+                      aria-hidden
+                    />
+                  </button>
+                  <div
+                    id={panelId}
+                    inert={!expanded}
+                    aria-hidden={!expanded}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none",
+                      expanded
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="ms-4 border-s border-border py-1 ps-2 pe-0.5">
+                        {items.length ? (
+                          <SidebarLinks
+                            items={items}
+                            pathname={pathname}
+                            language={language}
+                            collapsed={false}
+                            onCloseMobile={onCloseMobile}
                           />
-                          <span
-                            className={cn("truncate", collapsed && "lg:hidden")}
-                          >
-                            {item.label[language]}
-                          </span>
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </li>
-            ))}
+                        ) : (
+                          <p className="px-2.5 py-2 text-xs text-muted-foreground">
+                            {t("common.comingSoon")}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
           </ul>
         </nav>
 
