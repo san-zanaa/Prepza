@@ -495,6 +495,12 @@ export const tools: Tool[] = [
     plan: [],
   },
   {
+    id: "homework-tracker", href: "/homework-tracker", icon: ClipboardList, status: "available",
+    name: { en: translations.en["homeworkTracker.name"], bn: translations.bn["homeworkTracker.name"] },
+    description: { en: translations.en["homeworkTracker.description"], bn: translations.bn["homeworkTracker.description"] },
+    plan: [],
+  },
+  {
     id: "timetable-generator", href: "/timetable-generator", icon: CalendarRange, status: "available",
     name: { en: translations.en["timetableGenerator.name"], bn: translations.bn["timetableGenerator.name"] },
     description: { en: translations.en["timetableGenerator.description"], bn: translations.bn["timetableGenerator.description"] },
