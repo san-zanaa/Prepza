@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   CalendarClock,
   ClipboardList,
+  BarChart3,
   LockKeyhole,
   LockKeyholeOpen,
   CalendarRange,
@@ -492,6 +493,12 @@ export const tools: Tool[] = [
     description: { en: "Protect and unlock PDFs.", bn: "PDF সুরক্ষিত ও আনলক করুন।" },
     icon: FileText,
     status: "available",
+    plan: [],
+  },
+  {
+    id: "grade-tracker", href: "/grade-tracker", icon: BarChart3, status: "available",
+    name: { en: translations.en["gradeTracker.name"], bn: translations.bn["gradeTracker.name"] },
+    description: { en: translations.en["gradeTracker.description"], bn: translations.bn["gradeTracker.description"] },
     plan: [],
   },
   {
