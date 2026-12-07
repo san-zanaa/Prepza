@@ -4,6 +4,10 @@ import {
   Calculator,
   CalendarDays,
   CalendarCheck,
+  CalendarClock,
+  ClipboardList,
+  LockKeyhole,
+  LockKeyholeOpen,
   CalendarRange,
   Timer,
   GraduationCap,
@@ -46,6 +50,30 @@ import { documentHub, documentTools } from "@/data/document-tools"
 import type { Tool } from "@/types"
 
 export const tools: Tool[] = [
+  {
+    id: "assignment-tracker", href: "/assignment-tracker", icon: ClipboardList, status: "available",
+    name: { en: translations.en["assignment.name"], bn: translations.bn["assignment.name"] },
+    description: { en: translations.en["assignment.description"], bn: translations.bn["assignment.description"] },
+    plan: [],
+  },
+  {
+    id: "protect-pdf", href: "/protect-pdf", icon: LockKeyhole, status: "available",
+    name: { en: translations.en["pdfSecurityTools.protect"], bn: translations.bn["pdfSecurityTools.protect"] },
+    description: { en: translations.en["pdfSecurityTools.protectDescription"], bn: translations.bn["pdfSecurityTools.protectDescription"] },
+    plan: [],
+  },
+  {
+    id: "unlock-pdf", href: "/unlock-pdf", icon: LockKeyholeOpen, status: "available",
+    name: { en: translations.en["pdfSecurityTools.unlock"], bn: translations.bn["pdfSecurityTools.unlock"] },
+    description: { en: translations.en["pdfSecurityTools.unlockDescription"], bn: translations.bn["pdfSecurityTools.unlockDescription"] },
+    plan: [],
+  },
+  {
+    id: "exam-countdown", href: "/exam-countdown", icon: CalendarDays, status: "available",
+    name: { en: translations.en["examCountdown.name"], bn: translations.bn["examCountdown.name"] },
+    description: { en: translations.en["examCountdown.description"], bn: translations.bn["examCountdown.description"] },
+    plan: [],
+  },
   imageHub,
   ...imageTools,
   documentHub,
@@ -464,6 +492,18 @@ export const tools: Tool[] = [
     description: { en: "Protect and unlock PDFs.", bn: "PDF সুরক্ষিত ও আনলক করুন।" },
     icon: FileText,
     status: "available",
+    plan: [],
+  },
+  {
+    id: "timetable-generator", href: "/timetable-generator", icon: CalendarRange, status: "available",
+    name: { en: translations.en["timetableGenerator.name"], bn: translations.bn["timetableGenerator.name"] },
+    description: { en: translations.en["timetableGenerator.description"], bn: translations.bn["timetableGenerator.description"] },
+    plan: [],
+  },
+  {
+    id: "study-planner", href: "/study-planner", icon: CalendarClock, status: "available",
+    name: { en: translations.en["studyPlanner.name"], bn: translations.bn["studyPlanner.name"] },
+    description: { en: translations.en["studyPlanner.description"], bn: translations.bn["studyPlanner.description"] },
     plan: [],
   },
 ]

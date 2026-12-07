@@ -39,7 +39,7 @@ const sectionConfig = [
     label: { en: "Student Tools", bn: "ছাত্র টুলস" },
     description: { en: "Tools for everyday student work.", bn: "শিক্ষার্থীদের দৈনন্দিন কাজের টুল।" },
     icon: GraduationCap,
-    toolIds: [],
+    toolIds: ["study-planner", "exam-countdown", "assignment-tracker", "timetable-generator"],
   },
   {
     id: "personal",
@@ -98,7 +98,7 @@ const sectionConfig = [
     label: { en: "PDF Tools", bn: "PDF টুলস" },
     description: { en: "Create, merge, and compress PDFs.", bn: "PDF তৈরি, একত্র ও সংকুচিত করুন।" },
     icon: FileText,
-    toolIds: ["pdf-studio", "merge-pdf", "split-pdf", "compress-pdf", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "reorder-pdf-pages", "add-watermark", "sign-pdf", "crop-pdf", "pdf-page-tools", "pdf-security"],
+    toolIds: ["pdf-studio", "merge-pdf", "split-pdf", "compress-pdf", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "reorder-pdf-pages", "add-watermark", "sign-pdf", "crop-pdf", "pdf-page-tools", "pdf-security", "protect-pdf", "unlock-pdf"],
     subsections: [{
       id: "pdf-converter",
       label: { en: "PDF Converter", bn: "PDF কনভার্টার" },
