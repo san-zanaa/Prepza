@@ -21,6 +21,7 @@ import {
   Stamp,
   FileDigit,
   PenLine,
+  Crop,
   Hash,
   FileImage,
   Images,
@@ -80,6 +81,12 @@ export const tools: Tool[] = [
     id: "sign-pdf", href: "/sign-pdf", icon: PenLine, status: "available",
     name: { en: translations.en["signPdf.name"], bn: translations.bn["signPdf.name"] },
     description: { en: translations.en["signPdf.description"], bn: translations.bn["signPdf.description"] },
+    plan: [],
+  },
+  {
+    id: "crop-pdf", href: "/crop-pdf", icon: Crop, status: "available",
+    name: { en: translations.en["cropPdf.name"], bn: translations.bn["cropPdf.name"] },
+    description: { en: translations.en["cropPdf.description"], bn: translations.bn["cropPdf.description"] },
     plan: [],
   },
   {
