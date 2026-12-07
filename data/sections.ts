@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { getTool } from "@/data/tools"
 import { imageHub, imageToolGroups } from "@/data/image-tools/catalog"
+import { documentHub, documentTools } from "@/data/document-tools"
 import type { LocalizedText } from "@/types"
 
 type SubSection = {
@@ -119,7 +120,7 @@ const sectionConfig = [
     label: { en: "Document Tools", bn: "ডকুমেন্ট টুলস" },
     description: { en: "Create assignment and lab report covers.", bn: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্টের কভার তৈরি করুন।" },
     icon: FileSignature,
-    toolIds: ["cover-page"],
+    toolIds: ["cover-page", documentHub.id, ...documentTools.map((tool) => tool.id)],
   },
   {
     id: "career",

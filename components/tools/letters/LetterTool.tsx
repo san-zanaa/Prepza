@@ -33,7 +33,7 @@ import {
   type Letter,
   type LetterKind,
 } from "@/lib/letters"
-import { readLetterDraft, writeLetterDraft } from "@/lib/letter-storage"
+import { readLetterDraft } from "@/lib/letter-storage"
 import { sampleLetter } from "@/lib/letter-sample"
 import { readLanguage } from "@/lib/storage"
 import { cn } from "@/lib/utils"
@@ -65,7 +65,7 @@ export function LetterTool({ kind }: { kind: LetterKind }) {
   const { language, t } = useTranslations()
   const preview = useRef<DocumentPreviewHandle>(null)
   const [letter, setLetter] = useState<Letter | null>(null)
-  const [draftError, setDraftError] = useState(false)
+  const [savedDraft, setSavedDraft] = useState<Letter | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [mode, setMode] = useState<"editor" | "preview">("editor")
   const [previewStatus, setPreviewStatus] = useState<PreviewStatus>("empty")
@@ -75,24 +75,14 @@ export function LetterTool({ kind }: { kind: LetterKind }) {
     let active = true
     queueMicrotask(() => {
       if (!active) return
-      setLetter(readLetterDraft(kind) ?? blankLetter(kind, readLanguage()))
+      setLetter(blankLetter(kind, readLanguage()))
+      setSavedDraft(readLetterDraft(kind))
       setNotice(null)
-      setDraftError(false)
     })
     return () => {
       active = false
     }
   }, [kind])
-
-  useEffect(() => {
-    if (!letter) return
-    try {
-      writeLetterDraft(letter)
-      setDraftError(false)
-    } catch {
-      setDraftError(true)
-    }
-  }, [letter])
 
   function update(changes: Partial<Letter>) {
     setLetter((current) => (current ? { ...current, ...changes } : current))
@@ -178,6 +168,13 @@ export function LetterTool({ kind }: { kind: LetterKind }) {
         <>
           <div className="z-10 flex flex-col gap-2 border-b border-border bg-background py-2 max-xl:sticky max-xl:top-16">
             <div className="flex flex-wrap items-center gap-2">
+              {savedDraft && (
+                <Button type="button" variant="outline" className="min-h-10" onClick={() => {
+                  if (confirmReset()) reset(savedDraft)
+                }}>
+                  {language === "bn" ? "সংরক্ষিত খসড়া খুলুন" : "Open saved draft"}
+                </Button>
+              )}
               <Button
                 type="button"
                 className="min-h-10"
@@ -242,11 +239,6 @@ export function LetterTool({ kind }: { kind: LetterKind }) {
                 )}
               >
                 {t(notice.key)}
-              </p>
-            )}
-            {draftError && (
-              <p role="alert" className="text-xs text-destructive">
-                {t("cv.draftError")}
               </p>
             )}
           </div>

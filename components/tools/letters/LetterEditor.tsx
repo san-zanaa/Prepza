@@ -107,10 +107,12 @@ export function LetterEditor({
   letter,
   update,
   regenerate,
+  hideDetails = false,
 }: {
   letter: Letter
   update: (changes: Partial<Letter>) => void
   regenerate: () => void
+  hideDetails?: boolean
 }) {
   const { language, t } = useTranslations()
   const titleId = useId()
@@ -229,7 +231,7 @@ export function LetterEditor({
         </label>
       </EditorSection>
 
-      <EditorSection title={t("letter.details")}>
+      {!hideDetails && <EditorSection title={t("letter.details")}>
         <p className="text-xs leading-relaxed text-muted-foreground">
           {t("letter.detailsHint")}
         </p>
@@ -245,7 +247,7 @@ export function LetterEditor({
             />
           ))}
         </div>
-      </EditorSection>
+      </EditorSection>}
 
       <EditorSection title={t("letter.body")} initiallyOpen>
         <p className="text-xs leading-relaxed text-muted-foreground">
@@ -311,14 +313,14 @@ export function LetterEditor({
         </Button>
       </EditorSection>
 
-      <details className="rounded-xl border border-border bg-surface">
+      {!hideDetails && <details className="rounded-xl border border-border bg-surface">
         <summary className="cursor-pointer rounded-xl px-4 py-3 text-sm font-medium">
           {t("letter.tips")}
         </summary>
         <p className="border-t border-border px-4 py-3 text-sm leading-relaxed text-muted-foreground">
           {t(tipKeys[letter.kind])}
         </p>
-      </details>
+      </details>}
     </fieldset>
   )
 }

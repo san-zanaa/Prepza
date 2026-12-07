@@ -25,11 +25,14 @@ import {
 } from "lucide-react"
 import { translations } from "@/data/translations"
 import { imageHub, imageTools } from "@/data/image-tools/catalog"
+import { documentHub, documentTools } from "@/data/document-tools"
 import type { Tool } from "@/types"
 
 export const tools: Tool[] = [
   imageHub,
   ...imageTools,
+  documentHub,
+  ...documentTools,
   {
     id: "scientific-calculator",
     href: "/scientific-calculator",
