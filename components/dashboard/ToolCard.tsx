@@ -15,10 +15,12 @@ import type { Tool } from "@/types"
 
 type ToolCardProps = {
   tool: Tool
+  headingLevel?: 3 | 4
 }
 
-export function ToolCard({ tool }: ToolCardProps) {
+export function ToolCard({ tool, headingLevel = 3 }: ToolCardProps) {
   const { t, language } = useTranslations()
+  const Heading = headingLevel === 4 ? "h4" : "h3"
   const Icon = tool.icon
   const available = isToolAvailable(tool)
   const favorite = useSyncExternalStore(
@@ -51,9 +53,9 @@ export function ToolCard({ tool }: ToolCardProps) {
         </div>
 
         <div className="min-w-0">
-          <h3 className="text-base leading-snug font-semibold tracking-tight">
+          <Heading className="text-base leading-snug font-semibold tracking-tight">
             {tool.name[language]}
-          </h3>
+          </Heading>
           <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {tool.description[language]}
           </p>

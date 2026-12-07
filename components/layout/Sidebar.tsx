@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation"
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
 import { useId, useState, useSyncExternalStore } from "react"
 
-import { sidebarSections, workspaceGroup } from "@/data/navigation"
-import { getTool } from "@/data/tools"
+import { workspaceGroup } from "@/data/navigation"
+import { sections as toolSections } from "@/data/sections"
 import type { Language, NavItem } from "@/types"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { cn } from "@/lib/utils"
@@ -18,13 +18,27 @@ type SidebarProps = {
   onCloseMobile: () => void
 }
 
-const sections = sidebarSections.map((section) => ({
-  ...section,
-  items: section.toolIds.map((id) => {
-    const tool = getTool(id)
-    return { href: tool.href, label: tool.name, icon: tool.icon }
-  }),
-}))
+const sections = toolSections.map((section) => {
+  const nestedToolIds = new Set<string>(
+    section.subsections?.flatMap((subSection) => subSection.toolIds) ?? []
+  )
+  return {
+    ...section,
+    items: section.tools
+      .filter((tool) => !nestedToolIds.has(tool.id))
+      .map((tool) => ({ href: tool.href, label: tool.name, icon: tool.icon })),
+    subsections: (section.subsections ?? []).map((subSection) => ({
+      id: subSection.id,
+      label: subSection.label,
+      icon: "icon" in subSection ? subSection.icon : undefined,
+      items: subSection.tools.map((tool) => ({
+        href: tool.href,
+        label: tool.name,
+        icon: tool.icon,
+      })),
+    })),
+  }
+})
 
 const desktopQuery = "(min-width: 64rem)"
 function subscribeDesktop(listener: () => void) {
@@ -37,6 +51,16 @@ const serverDesktop = () => false
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/")
+}
+
+function findActiveSubKey(pathname: string): string | null {
+  for (const section of sections) {
+    for (const subSection of section.subsections) {
+      if (subSection.items.some((item) => isActive(pathname, item.href)))
+        return `${section.id}/${subSection.id}`
+    }
+  }
+  return null
 }
 
 function SidebarLinks({
@@ -76,7 +100,7 @@ function SidebarLinks({
                 className={cn("size-4.5 shrink-0", active && "text-brand")}
                 aria-hidden
               />
-              <span className={cn("truncate", collapsed && "lg:hidden")}>
+              <span className={cn("min-w-0 leading-snug", collapsed && "lg:hidden")}>
                 {label[language]}
               </span>
             </Link>
@@ -99,23 +123,33 @@ export function Sidebar({
   const iconOnly =
     useSyncExternalStore(subscribeDesktop, isDesktop, serverDesktop) &&
     collapsed
-  const activeSection = sections.find((section) =>
-    section.items.some((item) => isActive(pathname, item.href))
+  const activeSection = sections.find(
+    (section) =>
+      section.items.some((item) => isActive(pathname, item.href)) ||
+      section.subsections.some((subSection) =>
+        subSection.items.some((item) => isActive(pathname, item.href))
+      )
   )?.id
+  const activeSubKey = findActiveSubKey(pathname)
   const [navigation, setNavigation] = useState<{
     pathname: string
     open: Record<string, boolean>
   }>(() => ({
     pathname,
-    open: activeSection ? { [activeSection]: true } : {},
+    open: {
+      ...(activeSection ? { [activeSection]: true } : {}),
+      ...(activeSubKey ? { [activeSubKey]: true } : {}),
+    },
   }))
 
   if (pathname !== navigation.pathname) {
     setNavigation({
       pathname,
-      open: activeSection
-        ? { ...navigation.open, [activeSection]: true }
-        : navigation.open,
+      open: {
+        ...navigation.open,
+        ...(activeSection ? { [activeSection]: true } : {}),
+        ...(activeSubKey ? { [activeSubKey]: true } : {}),
+      },
     })
   }
 
@@ -141,7 +175,7 @@ export function Sidebar({
       <aside
         aria-label={t("nav.mainNavigation")}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col border-r border-border bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:translate-x-0 lg:transition-[width]",
+          "fixed inset-y-0 left-0 z-50 flex w-[296px] max-w-[calc(100vw-2rem)] flex-col border-r border-border bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:max-w-none lg:translate-x-0 lg:transition-[width]",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
           collapsed && "lg:w-[88px]"
         )}
@@ -229,7 +263,7 @@ export function Sidebar({
             />
           </div>
           <ul className="flex flex-col gap-1">
-            {sections.map(({ id, label, icon: Icon, items }) => {
+            {sections.map(({ id, label, icon: Icon, items, subsections }) => {
               const active = id === activeSection
               const expanded = !iconOnly && Boolean(navigation.open[id])
               const panelId = `${panelPrefix}-${id}`
@@ -284,7 +318,7 @@ export function Sidebar({
                     )}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <div className="ms-4 border-s border-border py-1 ps-2 pe-0.5">
+                      <div className="ms-3.5 border-s border-border py-1 ps-2 pe-0">
                         {items.length ? (
                           <SidebarLinks
                             items={items}
@@ -293,11 +327,75 @@ export function Sidebar({
                             collapsed={false}
                             onCloseMobile={onCloseMobile}
                           />
-                        ) : (
+                        ) : null}
+                        {subsections.map((subSection) => {
+                          const subKey = `${id}/${subSection.id}`
+                          const subActive = subSection.items.some((item) =>
+                            isActive(pathname, item.href)
+                          )
+                          const subExpanded = Boolean(navigation.open[subKey])
+                          const subPanelId = `${panelPrefix}-${id}-${subSection.id}`
+                          const SubIcon = subSection.icon
+                          return (
+                            <div key={subSection.id} className="mt-1">
+                              <button
+                                type="button"
+                                onClick={() => toggleSection(subKey)}
+                                aria-expanded={subExpanded}
+                                aria-controls={subPanelId}
+                                className={cn(
+                                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold transition-colors",
+                                  "focus-visible:outline-2 focus-visible:outline-primary",
+                                  subActive
+                                    ? "text-brand"
+                                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                )}
+                              >
+                                {SubIcon ? (
+                                  <SubIcon className="size-3.5 shrink-0" aria-hidden />
+                                ) : null}
+                                <span className="min-w-0 flex-1 truncate">
+                                  {subSection.label[language]}
+                                </span>
+                                <ChevronDown
+                                  className={cn(
+                                    "size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                                    subExpanded && "rotate-180"
+                                  )}
+                                  aria-hidden
+                                />
+                              </button>
+                              <div
+                                id={subPanelId}
+                                inert={!subExpanded}
+                                aria-hidden={!subExpanded}
+                                className={cn(
+                                  "grid transition-[grid-template-rows,opacity] duration-200 motion-reduce:transition-none",
+                                  subExpanded
+                                    ? "grid-rows-[1fr] opacity-100"
+                                    : "grid-rows-[0fr] opacity-0"
+                                )}
+                              >
+                                <div className="min-h-0 overflow-hidden">
+                                  <div className="ms-2.5 border-s border-border py-0.5 ps-2 pe-0">
+                                    <SidebarLinks
+                                      items={subSection.items}
+                                      pathname={pathname}
+                                      language={language}
+                                      collapsed={false}
+                                      onCloseMobile={onCloseMobile}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          )
+                        })}
+                        {!items.length && !subsections.length ? (
                           <p className="px-2.5 py-2 text-xs text-muted-foreground">
                             {t("common.comingSoon")}
                           </p>
-                        )}
+                        ) : null}
                       </div>
                     </div>
                   </div>

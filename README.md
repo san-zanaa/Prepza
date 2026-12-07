@@ -56,11 +56,9 @@ one clean dashboard — processed locally in the browser wherever possible.
   and Bangla word, character, and sentence counter with case conversion,
   clipboard copy, and TXT download. Both tools work in the browser.
 - **Planned tools**
-  - `/pdf-studio` — Smart PDF Studio
-  - `/cgpa-calculator` — CGPA Calculator (UGC 4.00 scale)
-  - `/calculators` — Age, Score & Fee Calculators
-  - `/scam-checker` — Job & Internship Scam Checker
-  - `/voice-notes` — Voice Notes & Transcription
+  - `/pdf-studio` - Smart PDF Studio
+  - `/scam-checker` - Job & Internship Scam Checker
+  - `/voice-notes` - Voice Notes & Transcription
 
 ## Technology stack
 
@@ -227,11 +225,6 @@ types/                 # shared TypeScript contracts
 - The cover page form, logo, and PDF are processed in the browser. The tool
   keeps draft information in memory until you leave or reload the page.
 - Recent tools, favourites, and all preferences are stored only in the
-  browser's `localStorage`.
-- CV edits recover from a draft scoped to the signed-in account on the
-  current browser. Saving sends the CV to the authenticated Prepza API.
-  Exporting a PDF uses the browser's print engine locally.
->>>>>>> Stashed changes
   browser's `localStorage`.
 - CV edits recover from a draft scoped to the signed-in account on the
   current browser. Saving sends the CV to the authenticated Prepza API.

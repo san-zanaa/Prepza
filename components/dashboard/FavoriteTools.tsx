@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Star } from "lucide-react"
 import { useSyncExternalStore } from "react"
 import { useTranslations } from "@/contexts/PreferencesContext"
-import { getTool } from "@/data/tools"
+import { findTool } from "@/data/tools"
 import { readFavoriteTools, subscribePreferences } from "@/lib/storage"
 
 const empty: string[] = []
@@ -16,6 +16,9 @@ export function FavoriteTools() {
     readFavoriteTools,
     () => empty
   )
+  const favoriteTools = favoriteIds
+    .map(findTool)
+    .filter((tool) => tool !== undefined)
 
   return (
     <section
@@ -29,18 +32,17 @@ export function FavoriteTools() {
         <Star className="size-4.5 text-muted-foreground" aria-hidden />
         {t("dashboard.favoritesTitle")}
       </h2>
-      {!favoriteIds.length ? (
+      {!favoriteTools.length ? (
         <p className="text-sm text-muted-foreground">
           {t("dashboard.favoritesEmpty")}
         </p>
       ) : (
         <div className="flex flex-wrap gap-3">
-          {favoriteIds.map((id) => {
-            const tool = getTool(id)
+          {favoriteTools.map((tool) => {
             const Icon = tool.icon
             return (
               <Link
-                key={id}
+                key={tool.id}
                 href={tool.href}
                 className="group flex items-center gap-2.5 rounded-xl border border-border bg-surface px-4 py-2.5 shadow-[var(--shadow-card)] hover:border-primary/40"
               >

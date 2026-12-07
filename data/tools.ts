@@ -1,119 +1,225 @@
 import {
+  Banknote,
   Briefcase,
   Calculator,
+  CalendarDays,
+  CalendarCheck,
+  CalendarRange,
+  Timer,
+  GraduationCap,
   Camera,
+  Divide,
   FileSignature,
   FileText,
-  FolderOpen,
-  GraduationCap,
   Mail,
   Map,
   Mic,
+  Percent,
+  PiggyBank,
+  Receipt,
+  Scale,
   ShieldAlert,
-  Target,
+  Sigma,
+  TrendingUp,
   Zap,
 } from "lucide-react"
-import type { Tool, ToolCategory, ToolCategoryId } from "@/types"
-
-export const toolCategories: ToolCategory[] = [
-  {
-    id: "documents",
-    label: { en: "Documents", bn: "নথি" },
-    description: {
-      en: "Create photos, PDFs, CVs, and cover pages.",
-      bn: "ছবি, PDF, সিভি ও কভার পেজ তৈরি করুন।",
-    },
-    icon: FolderOpen,
-  },
-  {
-    id: "calculators",
-    label: { en: "Calculators", bn: "ক্যালকুলেটর" },
-    description: {
-      en: "CGPA, age, score, and fee calculations.",
-      bn: "সিজিপিএ, বয়স, স্কোর ও ফি হিসাব।",
-    },
-    icon: Calculator,
-  },
-  {
-    id: "career",
-    label: { en: "Career", bn: "ক্যারিয়ার" },
-    description: {
-      en: "Guidance for jobs, skills, and applications.",
-      bn: "চাকরি, স্কিল ও আবেদনের নির্দেশনা।",
-    },
-    icon: Target,
-  },
-  {
-    id: "productivity",
-    label: { en: "Productivity", bn: "প্রোডাক্টিভিটি" },
-    description: {
-      en: "Voice notes and everyday utilities.",
-      bn: "ভয়েস নোট ও দৈনন্দিন টুল।",
-    },
-    icon: Zap,
-  },
-]
-
+import { translations } from "@/data/translations"
+import type { Tool } from "@/types"
 
 export const tools: Tool[] = [
+  {
+    id: "scientific-calculator",
+    href: "/scientific-calculator",
+    name: { en: translations.en["calculator.name"], bn: translations.bn["calculator.name"] },
+    description: { en: translations.en["calculator.description"], bn: translations.bn["calculator.description"] },
+    icon: Calculator,
+    status: "available",
+    plan: [
+      { en: translations.en["calculator.planArithmetic"], bn: translations.bn["calculator.planArithmetic"] },
+      { en: translations.en["calculator.planHistory"], bn: translations.bn["calculator.planHistory"] },
+    ],
+  },
+  {
+    id: "age-calculator",
+    href: "/age-calculator",
+    name: { en: translations.en["age.name"], bn: translations.bn["age.name"] },
+    description: { en: translations.en["age.description"], bn: translations.bn["age.description"] },
+    icon: CalendarDays,
+    status: "available",
+    plan: [
+      { en: translations.en["age.planAge"], bn: translations.bn["age.planAge"] },
+      { en: translations.en["age.planCompare"], bn: translations.bn["age.planCompare"] },
+    ],
+  },
+  {
+    id: "percentage-calculator",
+    href: "/percentage-calculator",
+    name: { en: translations.en["percent.name"], bn: translations.bn["percent.name"] },
+    description: { en: translations.en["percent.description"], bn: translations.bn["percent.description"] },
+    icon: Percent,
+    status: "available",
+    plan: [
+      { en: translations.en["percent.planModes"], bn: translations.bn["percent.planModes"] },
+      { en: translations.en["percent.planLive"], bn: translations.bn["percent.planLive"] },
+      { en: translations.en["percent.planCopy"], bn: translations.bn["percent.planCopy"] },
+    ],
+  },
+  {
+    id: "fraction-calculator",
+    href: "/fraction-calculator",
+    name: { en: translations.en["fraction.name"], bn: translations.bn["fraction.name"] },
+    description: { en: translations.en["fraction.description"], bn: translations.bn["fraction.description"] },
+    icon: Divide,
+    status: "available",
+    plan: [
+      { en: translations.en["fraction.planMixed"], bn: translations.bn["fraction.planMixed"] },
+      { en: translations.en["fraction.planResults"], bn: translations.bn["fraction.planResults"] },
+      { en: translations.en["fraction.planExact"], bn: translations.bn["fraction.planExact"] },
+    ],
+  },
+  {
+    id: "ratio-calculator",
+    href: "/ratio-calculator",
+    name: { en: translations.en["ratio.name"], bn: translations.bn["ratio.name"] },
+    description: { en: translations.en["ratio.description"], bn: translations.bn["ratio.description"] },
+    icon: Scale,
+    status: "available",
+    plan: [
+      { en: translations.en["ratio.planSimplify"], bn: translations.bn["ratio.planSimplify"] },
+      { en: translations.en["ratio.planCompare"], bn: translations.bn["ratio.planCompare"] },
+      { en: translations.en["ratio.planShare"], bn: translations.bn["ratio.planShare"] },
+    ],
+  },
+  {
+    id: "average-calculator",
+    href: "/average-calculator",
+    name: { en: translations.en["average.name"], bn: translations.bn["average.name"] },
+    description: { en: translations.en["average.description"], bn: translations.bn["average.description"] },
+    icon: Sigma,
+    status: "available",
+    plan: [
+      { en: translations.en["average.planPaste"], bn: translations.bn["average.planPaste"] },
+      { en: translations.en["average.planChips"], bn: translations.bn["average.planChips"] },
+      { en: translations.en["average.planRounded"], bn: translations.bn["average.planRounded"] },
+    ],
+  },
+  {
+    id: "profit-loss-calculator",
+    href: "/profit-loss-calculator",
+    name: { en: translations.en["profitLoss.name"], bn: translations.bn["profitLoss.name"] },
+    description: { en: translations.en["profitLoss.description"], bn: translations.bn["profitLoss.description"] },
+    icon: TrendingUp,
+    status: "available",
+    plan: [
+      { en: translations.en["profitLoss.planCompare"], bn: translations.bn["profitLoss.planCompare"] },
+      { en: translations.en["profitLoss.planFind"], bn: translations.bn["profitLoss.planFind"] },
+      { en: translations.en["profitLoss.planSteps"], bn: translations.bn["profitLoss.planSteps"] },
+    ],
+  },
+  {
+    id: "savings-calculator",
+    href: "/savings-calculator",
+    name: { en: "Savings Calculator", bn: "সঞ্চয় ক্যালকুলেটর" },
+    description: { en: "Estimate savings growth.", bn: "সঞ্চয়ের বৃদ্ধি অনুমান করুন।" },
+    icon: PiggyBank,
+    status: "available",
+    plan: [],
+  },
+  {
+    id: "tax-calculator",
+    href: "/tax-calculator",
+    name: { en: translations.en["tax.name"], bn: translations.bn["tax.name"] },
+    description: { en: translations.en["tax.description"], bn: translations.bn["tax.description"] },
+    icon: Receipt,
+    status: "available",
+    plan: [
+      { en: translations.en["tax.planAdd"], bn: translations.bn["tax.planAdd"] },
+      { en: translations.en["tax.planRemove"], bn: translations.bn["tax.planRemove"] },
+      { en: translations.en["tax.planSteps"], bn: translations.bn["tax.planSteps"] },
+    ],
+  },
+  {
+    id: "salary-calculator",
+    href: "/salary-calculator",
+    name: { en: translations.en["salary.name"], bn: translations.bn["salary.name"] },
+    description: { en: translations.en["salary.description"], bn: translations.bn["salary.description"] },
+    icon: Banknote,
+    status: "available",
+    plan: [
+      { en: translations.en["salary.planPeriods"], bn: translations.bn["salary.planPeriods"] },
+      { en: translations.en["salary.planSchedule"], bn: translations.bn["salary.planSchedule"] },
+      { en: translations.en["salary.planSteps"], bn: translations.bn["salary.planSteps"] },
+    ],
+  },
+  {
+    id: "gpa-calculator",
+    href: "/gpa-calculator",
+    name: { en: "GPA & CGPA Calculator", bn: "জিপিএ ও সিজিপিএ ক্যালকুলেটর" },
+    description: { en: "Calculate GPA and cumulative GPA.", bn: "জিপিএ ও সিজিপিএ হিসাব করুন।" },
+    icon: GraduationCap,
+    status: "available",
+    plan: [
+      { en: "Choose a grading scale.", bn: "গ্রেডিং স্কেল বেছে নিন।" },
+      { en: "Add course grades and credits.", bn: "কোর্সের গ্রেড ও ক্রেডিট যোগ করুন।" },
+      { en: "Review the calculation.", bn: "হিসাবের ধাপ দেখুন।" },
+    ],
+  },
+  {
+    id: "countdown-calculator",
+    href: "/countdown-calculator",
+    name: { en: translations.en["countdown.name"], bn: translations.bn["countdown.name"] },
+    description: { en: translations.en["countdown.description"], bn: translations.bn["countdown.description"] },
+    icon: Timer,
+    status: "available",
+    plan: [
+      { en: translations.en["countdown.planDate"], bn: translations.bn["countdown.planDate"] },
+      { en: translations.en["countdown.planTime"], bn: translations.bn["countdown.planTime"] },
+      { en: translations.en["countdown.planLive"], bn: translations.bn["countdown.planLive"] },
+    ],
+  },
+  {
+    id: "days-between-dates",
+    href: "/days-between-dates",
+    name: { en: translations.en["daysBetween.name"], bn: translations.bn["daysBetween.name"] },
+    description: { en: translations.en["daysBetween.description"], bn: translations.bn["daysBetween.description"] },
+    icon: CalendarRange,
+    status: "available",
+    plan: [
+      { en: translations.en["daysBetween.planDates"], bn: translations.bn["daysBetween.planDates"] },
+      { en: translations.en["daysBetween.planDifference"], bn: translations.bn["daysBetween.planDifference"] },
+      { en: translations.en["daysBetween.planSteps"], bn: translations.bn["daysBetween.planSteps"] },
+    ],
+  },
+  {
+    id: "working-days-calculator",
+    href: "/working-days-calculator",
+    name: { en: translations.en["working.name"], bn: translations.bn["working.name"] },
+    description: { en: translations.en["working.description"], bn: translations.bn["working.description"] },
+    icon: CalendarCheck,
+    status: "available",
+    plan: [
+      { en: translations.en["working.planRange"], bn: translations.bn["working.planRange"] },
+      { en: translations.en["working.planWeek"], bn: translations.bn["working.planWeek"] },
+      { en: translations.en["working.planResult"], bn: translations.bn["working.planResult"] },
+    ],
+  },
   {
     id: "photo-maker",
     href: "/photo-maker",
     name: { en: "Photo & Signature Maker", bn: "ফটো ও সিগনেচার মেকার" },
-    description: {
-      en: "Prepare job application photos and signatures with exact presets.",
-      bn: "চাকরির আবেদনের জন্য ঠিক প্রিসেটে ছবি ও সিগনেচার তৈরি করুন।",
-    },
-    category: "documents",
+    description: { en: "Prepare job application photos and signatures with exact presets.", bn: "চাকরির আবেদনের জন্য ঠিক প্রিসেটে ছবি ও সিগনেচার তৈরি করুন।" },
     icon: Camera,
     status: "available",
-    plan: [
-      {
-        en: "Upload JPG or PNG photos and signatures with a live preview.",
-        bn: "JPG বা PNG ছবি ও সিগনেচার আপলোড করে লাইভ প্রিভিউ দেখুন।",
-      },
-      {
-        en: "Remove backgrounds and switch between white, sky-blue, or transparent.",
-        bn: "ব্যাকগ্রাউন্ড সরিয়ে সাদা, আকাশি নীল বা স্বচ্ছ পটভূমি বেছে নিন।",
-      },
-      {
-        en: "Crop, resize, and download with verified file dimensions and size.",
-        bn: "ক্রপ, রিসাইজ করে যাচাই করা মাপ ও সাইজসহ ডাউনলোড করুন।",
-      },
-      {
-        en: "Presets for job photos (300×300), signatures (300×80), and passport photos (413×531).",
-        bn: "চাকরির ছবি (৩০০×৩০০), সিগনেচার (৩০০×৮০) ও পাসপোর্ট ছবি (৪১৩×৫৩১)-এর প্রিসেট।",
-      },
-    ],
+    plan: [],
   },
   {
     id: "pdf-studio",
     href: "/pdf-studio",
     name: { en: "Smart PDF Studio", bn: "স্মার্ট PDF স্টুডিও" },
-    description: {
-      en: "Build, merge, and compress PDFs entirely in your browser.",
-      bn: "সম্পূর্ণ ব্রাউজারেই PDF তৈরি, মার্জ ও কম্প্রেস করুন।",
-    },
-    category: "documents",
+    description: { en: "Build, merge, and compress PDFs entirely in your browser.", bn: "সম্পূর্ণ ব্রাউজারেই PDF তৈরি, মার্জ ও কম্প্রেস করুন।" },
     icon: FileText,
-    plan: [
-      {
-        en: "Convert one or many images into a clean A4 PDF.",
-        bn: "এক বা একাধিক ছবি থেকে পরিপাটি A4 PDF তৈরি করুন।",
-      },
-      {
-        en: "Reorder images before export and merge multiple PDF files.",
-        bn: "এক্সপোর্টের আগে ছবির ক্রম বদলান একাধিক PDF মার্জ করুন।",
-      },
-      {
-        en: "Compress certificates to 100 KB, 200 KB, or 500 KB targets when achievable.",
-        bn: "সম্ভব হলে সনদ ১০০ KB, ২০০ KB বা ৫০০ KB লক্ষ্যে কম্প্রেস করুন।",
-      },
-      {
-        en: "Honest feedback when a target size cannot be reached.",
-        bn: "লক্ষ্য সাইজ না পাওয়া গেলে সৎ প্রতিক্রিয়া দেখানো হবে।",
-      },
-    ],
+    status: "available",
+    plan: [],
   },
   {
     id: "cv-builder",
@@ -123,239 +229,56 @@ export const tools: Tool[] = [
       en: "Create CVs, resumes, and career letters with templates and PDF export.",
       bn: "লাইভ A4 প্রিভিউসহ ATS-বান্ধব সিভি তৈরি করুন।",
     },
-    category: "documents",
     icon: Briefcase,
     status: "available",
-    plan: [
-      {
-        en: "Split-screen editor with a live A4 preview.",
-        bn: "স্প্লিট-স্ক্রিন এডিটর ও লাইভ A4 প্রিভিউ।",
-      },
-      {
-        en: "Sections for objective, education (SSC to Masters), skills, projects, experience, and references.",
-        bn: "অবজেক্টিভ, শিক্ষা (SSC থেকে মাস্টার্স), স্কিল, প্রজেক্ট, অভিজ্ঞতা ও রেফারেন্স সেকশন।",
-      },
-      {
-        en: "Sample fresher CV you can load and edit.",
-        bn: "লোড ও সম্পাদনা করা যায় এমন ফ্রেশার সিভির নমুনা।",
-      },
-      {
-        en: "Selectable A4 PDF export and private account saves.",
-        bn: "নির্বাচনযোগ্য লেখাসহ A4 PDF এবং ব্যক্তিগত অ্যাকাউন্টে সিভি সংরক্ষণ।",
-      },
-    ],
+    plan: [],
   },
   {
     id: "cover-page",
     href: "/cover-page",
-    name: {
-      en: "Assignment & Lab Report Cover Page Maker",
-      bn: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট কভার পেজ মেকার",
-    },
-    description: {
-      en: "Create an academic cover page, preview it live, and download it as an A4 PDF.",
-      bn: "একাডেমিক কভার পেজ তৈরি করুন, সঙ্গে সঙ্গে প্রিভিউ দেখুন এবং A4 PDF ডাউনলোড করুন।",
-    },
-    category: "documents",
+    name: { en: "Assignment & Lab Report Cover Page Maker", bn: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্ট কভার পেজ মেকার" },
+    description: { en: "Create an academic cover page, preview it live, and download it as an A4 PDF.", bn: "একাডেমিক কভার পেজ তৈরি করুন, সঙ্গে সঙ্গে প্রিভিউ দেখুন এবং A4 PDF ডাউনলোড করুন।" },
     icon: FileSignature,
     status: "available",
-    plan: [
-      {
-        en: "Templates for assignment and lab report cover pages.",
-        bn: "অ্যাসাইনমেন্ট ও ল্যাব রিপোর্টের টেমপ্লেট।",
-      },
-      {
-        en: "Fields for institution, student, course, teacher, and submission date.",
-        bn: "প্রতিষ্ঠান, শিক্ষার্থী, কোর্স, শিক্ষক ও জমার তারিখের ঘর।",
-      },
-      {
-        en: "Live preview as you type.",
-        bn: "টাইপ করার সাথে সাথে লাইভ প্রিভিউ।",
-      },
-      {
-        en: "A4 PDF export.",
-        bn: "A4 PDF এক্সপোর্ট।",
-      },
-    ],
-  },
-  {
-    id: "cgpa-calculator",
-    href: "/cgpa-calculator",
-    name: { en: "CGPA Calculator", bn: "সিজিপিএ ক্যালকুলেটর" },
-    description: {
-      en: "Bangladesh UGC-compatible GPA and CGPA calculation.",
-      bn: "বাংলাদেশ ইউজিসি অনুযায়ী জিপিএ ও সিজিপিএ হিসাব।",
-    },
-    category: "calculators",
-    icon: GraduationCap,
-    plan: [
-      {
-        en: "Add courses with name, credit, and obtained grade.",
-        bn: "কোর্সের নাম, ক্রেডিট ও প্রাপ্ত গ্রেডসহ কোর্স যোগ করুন।",
-      },
-      {
-        en: "Semester GPA and cumulative CGPA totals.",
-        bn: "সেমিস্টার GPA ও কিউমুলেটিভ CGPA হিসাব।",
-      },
-      {
-        en: "Target GPA calculator for remaining semesters.",
-        bn: "বাকি সেমিস্টারের জন্য টার্গেট GPA ক্যালকুলেটর।",
-      },
-      {
-        en: "Configurable grading scale to match institutional policies.",
-        bn: "প্রতিষ্ঠানের নীতি অনুযায়ী গ্রেডিং স্কেল কনফিগারযোগ্য।",
-      },
-    ],
-  },
-  {
-    id: "calculators",
-    href: "/calculators",
-    name: {
-      en: "Age, Score & Fee Calculators",
-      bn: "বয়স, স্কোর ও ফি ক্যালকুলেটর",
-    },
-    description: {
-      en: "Age, GPA conversion, and mobile banking fee tools.",
-      bn: "বয়স, GPA রূপান্তর ও মোবাইল ব্যাংকিং ফি হিসাব।",
-    },
-    category: "calculators",
-    icon: Calculator,
-    plan: [
-      {
-        en: "Exact age in years, months, and days — including on a cutoff date.",
-        bn: "কাটঅফ তারিখসহ বছর, মাস ও দিনে সঠিক বয়স।",
-      },
-      {
-        en: "Eligibility checks for 30 and 32-year age limits.",
-        bn: "৩০ ও ৩২ বছর বয়সসীমার যোগ্যতা যাচাই।",
-      },
-      {
-        en: "Configurable GPA scale conversion rules.",
-        bn: "কনফিগারযোগ্য GPA স্কেল রূপান্তর নিয়ম।",
-      },
-      {
-        en: "Mobile banking fee calculator with editable provider rates.",
-        bn: "সম্পাদনাযোগ্য হারসহ মোবাইল ব্যাংকিং ফি ক্যালকুলেটর।",
-      },
-    ],
+    plan: [],
   },
   {
     id: "career-guide",
     status: "available",
     href: "/career-guide",
     name: { en: "Career Roadmap", bn: "ক্যারিয়ার রোডম্যাপ" },
-    description: {
-      en: "Personalized learning roadmaps with progress tracking.",
-      bn: "অগ্রগতি ট্র্যাকিংসহ ব্যক্তিগত শেখার রোডম্যাপ।",
-    },
-    category: "career",
+    description: { en: "Personalized learning roadmaps with progress tracking.", bn: "অগ্রগতি ট্র্যাকিংসহ ব্যক্তিগত শেখার রোডম্যাপ।" },
     icon: Map,
-    plan: [
-      {
-        en: "Pick your academic background and career target.",
-        bn: "আপনার শিক্ষাগত পটভূই ও ক্যারিয়ার লক্ষ্য বেছে নিন।",
-      },
-      {
-        en: "Get a personalized roadmap with a six-month checklist.",
-        bn: "ছয় মাসের চেকলিস্টসহ ব্যক্তিগত রোডম্যাপ পান।",
-      },
-      {
-        en: "Recommended skills, interview questions, and answers.",
-        bn: "প্রস্তাবিত স্কিল, ইন্টারভিউ প্রশ্ন ও উত্তর।",
-      },
-      {
-        en: "Progress saved locally in your browser.",
-        bn: "অগ্রগতি ব্রাউজারে স্থানীয়ভাবে সংরক্ষিত হয়।",
-      },
-    ],
+    status: "available",
+    plan: [],
   },
   {
     id: "scam-checker",
     href: "/scam-checker",
     name: { en: "Job Scam Checker", bn: "স্ক্যাম চেকার" },
-    description: {
-      en: "Indicator-based risk assessment for job postings.",
-      bn: "চাকরির বিজ্ঞাপনের ঝুঁকির ইঙ্গিত-ভিত্তিক যাচাই।",
-    },
-    category: "career",
+    description: { en: "Indicator-based risk assessment for job postings.", bn: "চাকরির বিজ্ঞাপনের ঝুঁকির ইঙ্গিত-ভিত্তিক যাচাই।" },
     icon: ShieldAlert,
-    plan: [
-      {
-        en: "Paste a job description and company details for analysis.",
-        bn: "বিশ্লেষণের জন্য চাকরির বর্ণনা ও প্রতিষ্ঠানের তথ্য দিন।",
-      },
-      {
-        en: "Rule-based risk score from 0 to 100 with highlighted indicators.",
-        bn: "০ থেকে ১০০ রুল-ভিত্তিক রিস্ক স্কোর ও সংকেত হাইলাইট।",
-      },
-      {
-        en: "Plain-language explanations for every warning sign.",
-        bn: "প্রতিটি সতর্কতার সহজ ভাষায় ব্যাখ্যা।",
-      },
-      {
-        en: "Always presented as an indicator, never a definitive verdict.",
-        bn: "সর্বদা ইঙ্গিত হিসেবে উপস্থাপিত হবে, চূড়ান্ত সিদ্ধান্ত নয়।",
-      },
-    ],
+    status: "available",
+    plan: [],
   },
   {
     id: "email-templates",
     status: "available",
     href: "/email-templates",
     name: { en: "Professional Email Generator", bn: "প্রফেশনাল ইমেইল জেনারেটর" },
-    description: {
-      en: "Draft job, internship, leave, and extension emails.",
-      bn: "চাকরি, ইন্টার্নশিপ, ছুটি ও এক্সটেনশনের ইমেইল খসড়া তৈরি।",
-    },
-    category: "career",
+    description: { en: "Draft job, internship, leave, and extension emails.", bn: "চাকরি, ইন্টার্নশিপ, ছুটি ও এক্সটেনশনের ইমেইল খসড়া তৈরি।" },
     icon: Mail,
-    plan: [
-      {
-        en: "Templates for job applications, internships, leave, and assignment extensions.",
-        bn: "চাকরি, ইন্টার্নশিপ, ছুটি ও অ্যাসাইনমেন্ট এক্সটেনশনের টেমপ্লেট।",
-      },
-      {
-        en: "Formal, short, and Bangla formal writing styles.",
-        bn: "ফরমাল, সংক্ষিপ্ত ও বাংলা ফরমাল লেখার ধরন।",
-      },
-      {
-        en: "Editable output with copy-to-clipboard.",
-        bn: "সম্পাদনাযোগ্য ফলাফল ও ক্লিপবোর্ডে কপি।",
-      },
-      {
-        en: "Open a prepared draft in Gmail where supported.",
-        bn: "সমর্থিত হলে Gmail-এ প্রস্তুত খসড়া খুলুন।",
-      },
-    ],
+    status: "available",
+    plan: [],
   },
   {
     id: "voice-notes",
     href: "/voice-notes",
     name: { en: "Voice Notes & Transcription", bn: "ভয়েস নোট ও ট্রান্সক্রিপশন" },
-    description: {
-      en: "Speak and get text — processed entirely on your device.",
-      bn: "কথা বলুন, লেখা পান — সম্পূর্ণ আপনার ডিভাইসেই প্রসেসিং।",
-    },
-    category: "productivity",
+    description: { en: "Speak and get text — processed entirely on your device.", bn: "কথা বলুন, লেখা পান — সম্পূর্ণ আপনার ডিভাইসেই প্রসেসিং।" },
     icon: Mic,
-    plan: [
-      {
-        en: "Browser-based speech recognition for Bengali (bn-BD) and English (en-US).",
-        bn: "বাংলা (bn-BD) ও ইংরেজি (en-US)-এর জন্য ব্রাউজার-ভিত্তিক বাচন চেনা।",
-      },
-      {
-        en: "Editable transcript with copy and TXT/PDF export.",
-        bn: "সম্পাদনাযোগ্য ট্রান্সক্রিপ্ট, কপি ও TXT/PDF এক্সপোর্ট।",
-      },
-      {
-        en: "Clear messages for unsupported browsers and microphone errors.",
-        bn: "অসমর্থিত ব্রাউজার ও মাইক্রোফোন ত্রুটির জন্য পরিষ্কার বার্তা।",
-      },
-      {
-        en: "No audio is ever uploaded to a server.",
-        bn: "কোনো অডিও সার্ভারে আপলোড করা হয় না।",
-      },
-    ],
+    status: "available",
+    plan: [],
   },
   {
     id: "productivity-extras",
@@ -366,7 +289,6 @@ export const tools: Tool[] = [
       en: "Practice typing and count or transform English and Bangla text.",
       bn: "টাইপিং অনুশীলন করুন এবং ইংরেজি ও বাংলা লেখা গুনুন বা বদলান।",
     },
-    category: "productivity",
     icon: Zap,
     plan: [
       {
@@ -381,27 +303,15 @@ export const tools: Tool[] = [
   },
 ]
 
+export function findTool(id: string): Tool | undefined {
+  return tools.find(candidate => candidate.id === id)
+}
 export function getTool(id: string): Tool {
-  const tool = tools.find((candidate) => candidate.id === id)
-  if (!tool) {
-    throw new Error(`Unknown tool id: ${id}`)
-  }
+  const tool = findTool(id)
+  if (!tool) throw new Error(`Unknown tool id: ${id}`)
   return tool
 }
-
-/** A tool only counts as ready once it has shipped; the rest stay honest. */
 export function isToolAvailable(tool: Tool): boolean {
   return tool.status === "available"
 }
-
-export function getToolsByCategory(category: ToolCategoryId): Tool[] {
-  return tools.filter((tool) => tool.category === category)
-}
-
-/** Curated shortcuts shown as "Quick access" — a fixed list, not fake analytics. */
-export const quickAccessToolIds = [
-  "photo-maker",
-  "cv-builder",
-  "cgpa-calculator",
-  "pdf-studio",
-] as const
+export const quickAccessToolIds = ["photo-maker", "cv-builder", "pdf-studio"] as const

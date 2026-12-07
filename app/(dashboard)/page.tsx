@@ -6,10 +6,10 @@ import { RecentTools } from "@/components/dashboard/RecentTools"
 import { TipsSection } from "@/components/dashboard/TipsSection"
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
 import {
-  CategoryShortcuts,
+  SectionShortcuts,
   ToolsSection,
 } from "@/components/dashboard/ToolsSection"
-import { toolCategories } from "@/data/tools"
+import { sectionsWithTools } from "@/data/sections"
 import { getSession } from "@/lib/session"
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default async function DashboardPage({
   const user = (await getSession())?.user ?? null
   const { category } = await searchParams
   const selected =
-    toolCategories.find((item) => item.id === category)?.id ?? "all"
+    sectionsWithTools.find((item) => item.id === category)?.id ?? "all"
   const displayName = user?.name.trim().split(/\s+/)[0]
 
   return (
@@ -32,7 +32,7 @@ export default async function DashboardPage({
       <div className="space-y-5">
         <HeroBanner userName={displayName} />
         <ToolSearch className="w-full sm:max-w-lg" />
-        <CategoryShortcuts filter={selected} />
+        <SectionShortcuts filter={selected} />
       </div>
       <div className="grid gap-5 xl:grid-cols-2">
         <RecentTools />
