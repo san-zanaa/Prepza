@@ -7,12 +7,14 @@ export const PassagePreview = memo(function PassagePreview({
   active,
   finished,
   label,
+  onFocusRequest,
 }: {
   passage: string
   typed: string
   active: boolean
   finished: boolean
   label: string
+  onFocusRequest?: () => void
 }) {
   const frame = useRef<HTMLDivElement>(null)
   const caret = useRef<HTMLSpanElement>(null)
@@ -21,20 +23,26 @@ export const PassagePreview = memo(function PassagePreview({
   useLayoutEffect(() => {
     const box = frame.current
     const cursor = caret.current
-    if (!active || !box) return
-    if (!typed) box.scrollTop = 0
-    else if (cursor) {
+    if (!box) return
+    if (!typed) {
+      box.scrollTop = 0
+      return
+    }
+    if (cursor) {
       const bounds = box.getBoundingClientRect()
       const position = cursor.getBoundingClientRect()
-      if (position.bottom > bounds.bottom - 12)
-        box.scrollTop += position.bottom - bounds.bottom + 24
-      if (position.top < bounds.top + 12)
-        box.scrollTop += position.top - bounds.top - 24
+      const padding = 56
+      if (position.bottom > bounds.bottom - padding) {
+        box.scrollTop += position.bottom - bounds.bottom + padding
+      }
+      if (position.top < bounds.top + padding) {
+        box.scrollTop += position.top - bounds.top - padding
+      }
     }
   }, [active, passage, typed])
 
   return (
-    <figure className="min-w-0">
+    <figure className="flex min-h-0 min-w-0 flex-1 flex-col">
       <figcaption className="sr-only">{label}</figcaption>
       <p className="sr-only" lang="en">
         {passage}
@@ -43,11 +51,24 @@ export const PassagePreview = memo(function PassagePreview({
         ref={frame}
         aria-hidden
         lang="en"
-        className="max-h-40 overflow-y-auto rounded-xl border border-border bg-background p-3 font-mono text-base leading-loose wrap-break-word whitespace-pre-wrap sm:max-h-48 sm:p-4 sm:text-lg"
+        onPointerDown={(event) => {
+          event.preventDefault()
+          onFocusRequest?.()
+        }}
+        className={cn(
+          "min-h-0 flex-1 cursor-text overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-surface px-4 py-5 sm:px-8 sm:py-7",
+          "font-mono text-[1.2rem] leading-[2.35] tracking-[0.01em] wrap-break-word whitespace-pre-wrap select-none",
+          "sm:text-[1.45rem] sm:leading-[2.35] md:text-[1.7rem] md:leading-[2.3] lg:text-[1.85rem]",
+          "focus:outline-none"
+        )}
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(to bottom, transparent, transparent calc(2.35em - 1px), color-mix(in oklab, var(--border) 70%, transparent) calc(2.35em - 1px), color-mix(in oklab, var(--border) 70%, transparent) 2.35em)",
+          backgroundAttachment: "local",
+        }}
       >
         {Array.from(passage, (character, index) => {
-          const matched =
-            index < characters.length && character === characters[index]
+          const matched = index < characters.length && character === characters[index]
           const mismatch = index < characters.length && !matched
           const current = index === characters.length && !finished
           return (
@@ -55,27 +76,19 @@ export const PassagePreview = memo(function PassagePreview({
               key={index}
               ref={current ? caret : undefined}
               data-character-state={
-                current
-                  ? "current"
-                  : matched
-                    ? "correct"
-                    : mismatch
-                      ? "incorrect"
-                      : undefined
+                current ? "current" : matched ? "correct" : mismatch ? "incorrect" : "pending"
               }
               className={cn(
-                "text-muted-foreground",
-                matched && "font-semibold text-positive",
-                mismatch &&
-                  "rounded-sm bg-destructive/10 font-semibold text-destructive underline decoration-wavy underline-offset-4",
-                current &&
-                  "rounded-sm bg-primary/20 text-foreground outline-1 outline-primary",
-                mismatch &&
-                  character === " " &&
-                  "border-b-2 border-dashed border-current"
+                "rounded-[3px] transition-colors duration-100",
+                !matched && !mismatch && !current && "text-foreground/80",
+                matched && "bg-positive/12 text-positive",
+                mismatch && "bg-destructive/12 text-destructive",
+                mismatch && character !== " " && "underline decoration-destructive/70 decoration-wavy underline-offset-[5px]",
+                mismatch && character === " " && "bg-destructive/20 shadow-[inset_0_-2px_0_0_var(--destructive)]",
+                current && "text-foreground bg-primary/10 shadow-[inset_0_-3px_0_0_var(--primary)]"
               )}
             >
-              {current && character === " " ? " " : character}
+              {current && character === " " ? "\u00A0" : character}
             </span>
           )
         })}
