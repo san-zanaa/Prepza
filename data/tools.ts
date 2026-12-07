@@ -24,9 +24,12 @@ import {
   Zap,
 } from "lucide-react"
 import { translations } from "@/data/translations"
+import { imageHub, imageTools } from "@/data/image-tools/catalog"
 import type { Tool } from "@/types"
 
 export const tools: Tool[] = [
+  imageHub,
+  ...imageTools,
   {
     id: "scientific-calculator",
     href: "/scientific-calculator",
@@ -244,7 +247,6 @@ export const tools: Tool[] = [
   },
   {
     id: "career-guide",
-    status: "available",
     href: "/career-guide",
     name: { en: "Career Roadmap", bn: "ক্যারিয়ার রোডম্যাপ" },
     description: { en: "Personalized learning roadmaps with progress tracking.", bn: "অগ্রগতি ট্র্যাকিংসহ ব্যক্তিগত শেখার রোডম্যাপ।" },
@@ -263,7 +265,6 @@ export const tools: Tool[] = [
   },
   {
     id: "email-templates",
-    status: "available",
     href: "/email-templates",
     name: { en: "Professional Email Generator", bn: "প্রফেশনাল ইমেইল জেনারেটর" },
     description: { en: "Draft job, internship, leave, and extension emails.", bn: "চাকরি, ইন্টার্নশিপ, ছুটি ও এক্সটেনশনের ইমেইল খসড়া তৈরি।" },

@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { getTool } from "@/data/tools"
+import { imageHub, imageToolGroups } from "@/data/image-tools/catalog"
 import type { LocalizedText } from "@/types"
 
 type SubSection = {
@@ -103,7 +104,8 @@ const sectionConfig = [
     label: { en: "Image & Signature", bn: "ইমেজ ও সিগনেচার" },
     description: { en: "Prepare job photos and signatures.", bn: "চাকরির জন্য ছবি ও স্বাক্ষর তৈরি করুন।" },
     icon: Image,
-    toolIds: ["photo-maker"],
+    toolIds: [imageHub.id, "photo-maker"],
+    subsections: imageToolGroups,
   },
   {
     id: "file",

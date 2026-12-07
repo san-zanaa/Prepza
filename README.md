@@ -34,6 +34,9 @@ one clean dashboard — processed locally in the browser wherever possible.
   and preset-based export (job photo, signature, passport) with measured file
   sizes. Select Signature to upload an image or draw with a mouse, stylus, or
   finger, then download a 300 × 80 px signature under 60 KB.
+- **Image Tools** (`/image-tools`) — 18 bilingual tools for editing, resizing,
+  format conversion, PDF and ZIP export, passport photos, signatures, image
+  details, and colors. Image files stay in browser memory.
 
 - **Assignment & Lab Report Cover Page Maker** (`/cover-page`) — edit academic
   details in English or Bangla, add an optional PNG or JPEG logo, and choose
@@ -116,6 +119,15 @@ npm run lint       # ESLint (includes react-hooks rules)
 npm run typecheck  # tsc --noEmit
 npm run format     # Prettier (sorts Tailwind classes too)
 ```
+
+## Verify Image Tools locally
+
+Open `/image-tools` and search in English and Bangla. Try a transparent PNG,
+a JPEG, and a WebP. Verify the exported format, dimensions, transparency, and
+measured size. In the PDF tool, reorder a batch and check the downloaded
+page order. In the bulk resizer, check that the ZIP contains each successful
+image. For passport sheets, print at Actual Size to preserve the selected
+dimensions. Check the tools at a mobile viewport and switch themes from the navbar.
 
 ## Verify Career Roadmap locally
 
@@ -261,3 +273,8 @@ types/                 # shared TypeScript contracts
   able to run it.
 - The interface language preference is client-side only (SEO/locale routing
   is intentionally out of scope for this product).
+- Image encoding depends on the browser. Image Tools process still images
+  and Canvas exports discard original metadata. Passport JPGs use
+  300 pixels per inch, and the A4 PDF sets the exact
+  print size. PNG quality is lossless, and a requested file-size limit may be
+  smaller than the browser can encode.

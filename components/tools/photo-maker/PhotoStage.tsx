@@ -91,6 +91,9 @@ export function PhotoStage({
   const [containerRef, containerSize] = useElementSize<HTMLDivElement>()
   const frameRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const finishDrag = useRef<(() => void) | null>(null)
+
+  useEffect(() => () => finishDrag.current?.(), [])
 
   const frame: FrameSize | null = useMemo(() => {
     if (containerSize.width < 1 || containerSize.height < 1) return null
@@ -148,9 +151,11 @@ export function PhotoStage({
         const scaleY = source.height / bounds.height
         const originX = event.clientX
         const originY = event.clientY
+        const pointerId = event.pointerId
         const startCrop = crop
 
         const handleMove = (moveEvent: PointerEvent) => {
+          if (moveEvent.pointerId !== pointerId) return
           onCropChange(
             applyCropDrag(
               startCrop,
@@ -162,12 +167,16 @@ export function PhotoStage({
             )
           )
         }
-        const handleEnd = () => {
+        const handleEnd = (endEvent?: PointerEvent) => {
+          if (endEvent && endEvent.pointerId !== pointerId) return
           window.removeEventListener("pointermove", handleMove)
           window.removeEventListener("pointerup", handleEnd)
           window.removeEventListener("pointercancel", handleEnd)
+          finishDrag.current = null
         }
 
+        finishDrag.current?.()
+        finishDrag.current = handleEnd
         window.addEventListener("pointermove", handleMove)
         window.addEventListener("pointerup", handleEnd)
         window.addEventListener("pointercancel", handleEnd)
