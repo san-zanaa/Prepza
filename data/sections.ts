@@ -75,7 +75,19 @@ const sectionConfig = [
         id: "money-calculators",
         label: { en: "Money Calculators", bn: "অর্থ ক্যালকুলেটর" },
         icon: Coins,
-        toolIds: ["profit-loss-calculator", "savings-calculator"],
+        toolIds: ["profit-loss-calculator", "savings-calculator", "tax-calculator", "salary-calculator"],
+      },
+      {
+        id: "study-calculators",
+        label: { en: "Study Calculators", bn: "শিক্ষা ক্যালকুলেটর" },
+        icon: GraduationCap,
+        toolIds: ["gpa-calculator"],
+      },
+      {
+        id: "date-calculators",
+        label: { en: "Date & Time Calculators", bn: "তারিখ ও সময় ক্যালকুলেটর" },
+        icon: Calculator,
+        toolIds: ["working-days-calculator", "days-between-dates", "countdown-calculator"],
       },
     ],
   },
@@ -134,7 +146,10 @@ export type SectionId = (typeof sectionConfig)[number]["id"]
 
 export const sections = sectionConfig.map((section) => ({
   ...section,
-  tools: section.toolIds.map(getTool),
+  tools: [...new Set([
+    ...section.toolIds,
+    ...("subsections" in section ? section.subsections.flatMap((subSection) => subSection.toolIds) : []),
+  ])].map(getTool),
   subsections:
     "subsections" in section
       ? section.subsections.map((subSection) => ({

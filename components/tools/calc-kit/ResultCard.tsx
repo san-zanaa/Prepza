@@ -25,6 +25,7 @@ type ResultCardProps = {
   empty: boolean
   emptyMessage: string
   emptyIcon?: typeof Calculator
+  animateChanges?: boolean
 }
 
 function useCountUp(
@@ -74,6 +75,7 @@ export function ResultCard({
   empty,
   emptyMessage,
   emptyIcon: EmptyIcon = Calculator,
+  animateChanges = true,
 }: ResultCardProps) {
   const { t } = useTranslations()
   const animated = useCountUp(countValue, formatCount)
@@ -132,9 +134,9 @@ export function ResultCard({
           <>
             <span className="sr-only">{plainText}</span>
             <div
-              key={signature}
+              key={animateChanges ? signature : undefined}
               aria-hidden
-              className="flex min-w-0 flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-150"
+              className={cn("flex min-w-0 flex-col gap-3", animateChanges && "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-150")}
             >
               {indicator}
               <p className="text-4xl font-semibold break-all tabular-nums sm:text-5xl">
