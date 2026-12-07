@@ -3,14 +3,24 @@ import { PDFDocument } from "pdf-lib"
 import type { CoverContent, CoverTemplate, CoverType } from "@/lib/cover-page"
 import { a4, loadCoverFonts, renderCover } from "@/lib/cover-page-renderer"
 import { canvasToBlob, createCanvas } from "@/lib/image-processing"
-import { downloadBlob } from "@/lib/photo-maker"
 
-export async function downloadCoverPdf(
+/** File name used when a cover page PDF is downloaded. */
+export function coverPdfFilename(type: CoverType): string {
+  return type === "lab"
+    ? "lab-report-cover-page.pdf"
+    : "assignment-cover-page.pdf"
+}
+
+/**
+ * Builds the A4 cover page PDF in the browser.
+ * Returns `false` when the content does not fit on a single page, otherwise a
+ * PDF blob the caller can download and/or preview.
+ */
+export async function createCoverPdf(
   content: CoverContent,
   template: CoverTemplate,
-  type: CoverType,
   logo: HTMLCanvasElement | null
-) {
+): Promise<Blob | false> {
   await loadCoverFonts(content)
   const canvas = createCanvas(1, 1)
   let png: ArrayBuffer
@@ -28,12 +38,7 @@ export async function downloadCoverPdf(
   const page = pdf.addPage([width, height])
   const image = await pdf.embedPng(png)
   page.drawImage(image, { x: 0, y: 0, width, height })
-  const blob = new Blob([new Uint8Array(await pdf.save())], {
+  return new Blob([new Uint8Array(await pdf.save())], {
     type: "application/pdf",
   })
-  downloadBlob(
-    blob,
-    type === "lab" ? "lab-report-cover-page.pdf" : "assignment-cover-page.pdf"
-  )
-  return true
 }

@@ -1,10 +1,11 @@
 "use client"
 
-import { useMemo, useState, type FormEvent } from "react"
+import { useEffect, useMemo, useState, type FormEvent } from "react"
 import Link from "next/link"
 import {
   ArrowLeft,
   Download,
+  Eye,
   FileSignature,
   RotateCcw,
   ShieldCheck,
@@ -13,6 +14,7 @@ import {
 import { CoverPageForm } from "@/components/tools/cover-page/CoverPageForm"
 import { CoverPagePreview } from "@/components/tools/cover-page/CoverPagePreview"
 import { CoverTemplateGallery } from "@/components/tools/cover-page/CoverTemplateGallery"
+import { PdfPreview } from "@/components/shared/PdfPreview"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { getTool } from "@/data/tools"
@@ -28,6 +30,7 @@ import {
   type CoverValues,
 } from "@/lib/cover-page"
 import { readCoverLogo } from "@/lib/cover-page-renderer"
+import { downloadBlob } from "@/lib/photo-maker"
 import { cn } from "@/lib/utils"
 
 const tool = getTool("cover-page")
@@ -54,6 +57,19 @@ export function CoverPageTool() {
   } | null>(null)
   const [busy, setBusy] = useState<"logo" | "export" | null>(null)
   const [view, setView] = useState<"edit" | "preview">("edit")
+  const [coverPdf, setCoverPdf] = useState<{
+    url: string
+    name: string
+  } | null>(null)
+  const [showPdf, setShowPdf] = useState(false)
+
+  // Revoke the generated PDF object URL when it is replaced or on unmount.
+  useEffect(
+    () => () => {
+      if (coverPdf) URL.revokeObjectURL(coverPdf.url)
+    },
+    [coverPdf]
+  )
   const template = templates[type]
   const content = useMemo(
     () => getCoverContent(values, type, language, t),
@@ -97,6 +113,8 @@ export function CoverPageTool() {
     setValues({})
     setInvalidDates({})
     setShowErrors(false)
+    setCoverPdf(null)
+    setShowPdf(false)
     removeLogo()
     if (resetDesign) {
       setType("assignment")
@@ -138,18 +156,19 @@ export function CoverPageTool() {
     setBusy("export")
     setNotice(null)
     try {
-      const { downloadCoverPdf } = await import("@/lib/cover-page-pdf")
-      const downloaded = await downloadCoverPdf(
-        content,
-        template,
-        type,
-        logo?.image ?? null
+      const { coverPdfFilename, createCoverPdf } = await import(
+        "@/lib/cover-page-pdf"
       )
-      setNotice(
-        downloaded
-          ? { message: "cover.exported", error: false }
-          : { message: "cover.error.overflow", error: true }
-      )
+      const blob = await createCoverPdf(content, template, logo?.image ?? null)
+      if (!blob) {
+        setNotice({ message: "cover.error.overflow", error: true })
+        return
+      }
+      const name = coverPdfFilename(type)
+      downloadBlob(blob, name)
+      setCoverPdf({ url: URL.createObjectURL(blob), name })
+      setShowPdf(true)
+      setNotice({ message: "cover.exported", error: false })
     } catch {
       setNotice({ message: "cover.error.export", error: true })
     } finally {
@@ -199,6 +218,19 @@ export function CoverPageTool() {
               <Download aria-hidden />
               {t(busy === "export" ? "cover.exporting" : "cover.download")}
             </Button>
+            {coverPdf && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={Boolean(busy)}
+                aria-pressed={showPdf}
+                onClick={() => setShowPdf((value) => !value)}
+                className="min-h-11 whitespace-normal"
+              >
+                <Eye aria-hidden />
+                {t(showPdf ? "pdfPreview.hide" : "pdfPreview.preview")}
+              </Button>
+            )}
             <div
               role="group"
               aria-label={t("cover.workspace")}
@@ -346,6 +378,14 @@ export function CoverPageTool() {
           />
         </div>
       </form>
+
+      {coverPdf && showPdf && (
+        <PdfPreview
+          source={coverPdf.url}
+          title={coverPdf.name}
+          className="min-w-0"
+        />
+      )}
     </div>
   )
 }

@@ -98,7 +98,12 @@ const sectionConfig = [
     label: { en: "PDF Tools", bn: "PDF টুলস" },
     description: { en: "Create, merge, and compress PDFs.", bn: "PDF তৈরি, একত্র ও সংকুচিত করুন।" },
     icon: FileText,
-    toolIds: ["pdf-studio"],
+    toolIds: ["pdf-studio", "merge-pdf", "split-pdf", "compress-pdf", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "reorder-pdf-pages", "add-watermark", "sign-pdf", "pdf-page-tools", "pdf-security"],
+    subsections: [{
+      id: "pdf-converter",
+      label: { en: "PDF Converter", bn: "PDF কনভার্টার" },
+      toolIds: ["pdf-to-jpg", "jpg-to-pdf", "word-to-pdf", "pdf-to-word"],
+    }],
   },
   {
     id: "image",
@@ -163,4 +168,7 @@ export const sections = sectionConfig.map((section) => ({
 }))
 
 export const sectionsWithTools = sections.filter((section) => section.tools.length > 0)
+
+
+
 
