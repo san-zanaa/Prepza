@@ -29,6 +29,7 @@ const getServerCollapsed = () => false
 export function DashboardShell({ user, children }: DashboardShellProps) {
   const { t } = useTranslations()
   const pathname = usePathname()
+  const immersiveTyping = pathname === "/typing-speed-test"
 
   const collapsed = useSyncExternalStore(
     subscribePreferences,
@@ -65,17 +66,17 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
         {t("common.skipToContent")}
       </a>
 
-      <Sidebar
+      {!immersiveTyping && <Sidebar
         collapsed={collapsed}
         onToggleCollapse={handleToggleCollapse}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
-      />
+      />}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Navbar user={user} onOpenMenu={() => setMobileOpen(true)} />
-        <main id="main-content" className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
+        {!immersiveTyping && <Navbar user={user} onOpenMenu={() => setMobileOpen(true)} />}
+        <main id="main-content" className={immersiveTyping ? "flex min-h-svh flex-1 px-3 py-3 sm:px-5" : "flex-1 px-4 py-6 sm:px-6 lg:px-8"}>
+          <div className={immersiveTyping ? "flex w-full min-w-0 flex-col" : "mx-auto flex w-full max-w-6xl flex-col gap-8"}>
             {children}
           </div>
         </main>

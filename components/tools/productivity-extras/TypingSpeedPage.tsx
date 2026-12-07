@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { TypingSpeedTest } from "./TypingSpeedTest"
@@ -17,12 +19,16 @@ export function TypingSpeedPage() {
     <div
       className={
         section === "test"
-          ? "flex min-h-[calc(100svh-6.5rem)] w-full min-w-0 flex-col gap-3"
+          ? "flex h-[calc(100svh-1.5rem)] min-h-[26rem] w-full min-w-0 flex-col gap-3"
           : "mx-auto grid w-full max-w-6xl min-w-0 gap-5"
       }
     >
       <h1 className="sr-only">{t("productivityExtras.typing")}</h1>
       <nav aria-label={t("productivityExtras.typing")} className="flex flex-wrap items-center gap-2">
+        <Link href="/" className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-muted-foreground hover:text-foreground">
+          <ArrowLeft aria-hidden className="size-4" />
+          {language === "bn" ? "হোম" : "Home"}
+        </Link>
         {(["test", "practice", "history"] as const).map((item) => (
           <Button
             key={item}
@@ -36,9 +42,9 @@ export function TypingSpeedPage() {
           </Button>
         ))}
       </nav>
-      {section === "test" && (
-        <TypingSpeedTest active={section === "test"} onViewHistory={() => setSection("history")} />
-      )}
+      <div hidden={section !== "test"} className={section === "test" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
+        <TypingSpeedTest active={section === "test"} />
+      </div>
       {section === "practice" && (
         <div className="mx-auto w-full max-w-6xl">
           <TypingPractice />

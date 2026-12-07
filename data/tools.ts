@@ -11,6 +11,7 @@ import {
   Divide,
   FileSignature,
   FileText,
+  Keyboard,
   Mail,
   Map,
   Mic,
@@ -33,6 +34,15 @@ export const tools: Tool[] = [
   ...imageTools,
   documentHub,
   ...documentTools,
+  {
+    id: "typing-speed-test",
+    href: "/typing-speed-test",
+    name: { en: "Typing Speed Test", bn: "টাইপিং গতি পরীক্ষা" },
+    description: { en: "Practice typing and measure your speed and accuracy.", bn: "টাইপিং অনুশীলন করুন এবং গতি ও নির্ভুলতা পরিমাপ করুন।" },
+    icon: Keyboard,
+    status: "available",
+    plan: [],
+  },
   {
     id: "scientific-calculator",
     href: "/scientific-calculator",

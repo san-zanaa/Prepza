@@ -9,23 +9,24 @@ export const performanceLevels = [
   { level: "expert", minimum: 70 },
 ] as const
 
-export function getElapsed(start: number, now: number) {
-  return Math.min(TEST_DURATION_MS, Math.max(0, now - start))
+export function getElapsed(start: number, now: number, duration = TEST_DURATION_MS) {
+  return Math.min(duration, Math.max(0, now - start))
 }
 
-export function getSecondsRemaining(elapsed: number) {
+export function getSecondsRemaining(elapsed: number, duration = TEST_DURATION_MS) {
   return Math.ceil(
-    (TEST_DURATION_MS - Math.min(TEST_DURATION_MS, Math.max(0, elapsed))) / 1000
+    (duration - Math.min(duration, Math.max(0, elapsed))) / 1000
   )
 }
 
 export function scoreCharacters(passage: string, typed: string) {
   let correct = 0
   const characters = Array.from(typed)
+  const expected = Array.from(passage)
   // Score only the characters currently present, at their original positions.
   // Deleting a mismatch removes it from both the incorrect and total counts.
   for (let index = 0; index < characters.length; index += 1) {
-    if (characters[index] === passage[index]) correct += 1
+    if (characters[index] === expected[index]) correct += 1
   }
   return {
     correct,
@@ -34,9 +35,9 @@ export function scoreCharacters(passage: string, typed: string) {
   }
 }
 
-export function getWpm(correct: number, elapsed: number) {
+export function getWpm(correct: number, elapsed: number, duration = TEST_DURATION_MS) {
   if (!Number.isFinite(elapsed) || elapsed <= 0) return 0
-  return correct / 5 / (Math.min(elapsed, TEST_DURATION_MS) / 60_000)
+  return correct / 5 / (Math.min(elapsed, duration) / 60_000)
 }
 
 export function getAccuracy(correct: number, total: number) {

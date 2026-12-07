@@ -85,7 +85,7 @@ export const PassagePreview = memo(function PassagePreview({
                 mismatch && "bg-destructive/12 text-destructive",
                 mismatch && character !== " " && "underline decoration-destructive/70 decoration-wavy underline-offset-[5px]",
                 mismatch && character === " " && "bg-destructive/20 shadow-[inset_0_-2px_0_0_var(--destructive)]",
-                current && "text-foreground bg-primary/10 shadow-[inset_0_-3px_0_0_var(--primary)]"
+                current && "bg-sky-500/10 text-sky-700 shadow-[inset_0_-3px_0_0_#0284c7] dark:text-sky-300"
               )}
             >
               {current && character === " " ? "\u00A0" : character}

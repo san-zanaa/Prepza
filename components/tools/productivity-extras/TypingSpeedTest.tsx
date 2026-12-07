@@ -29,7 +29,7 @@ export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; on
   const running = phase === "running"
 
   useEffect(() => {
-    if (finished && active && document.activeElement === editor.current) {
+    if (finished && active) {
       results.current?.focus()
     }
   }, [active, finished])

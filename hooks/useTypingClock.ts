@@ -8,21 +8,24 @@ import {
   TEST_DURATION_MS,
 } from "@/lib/productivity-extras/typing"
 
-export function useTypingClock() {
+export function useTypingClock(duration = TEST_DURATION_MS) {
   const startedAt = useRef<number | null>(null)
   const [elapsed, setElapsed] = useState<number | null>(null)
+  const [completed, setCompleted] = useState(false)
   const phase =
-    elapsed === null
+    completed
+      ? "finished"
+      : elapsed === null
       ? "idle"
-      : elapsed >= TEST_DURATION_MS
+      : elapsed >= duration
         ? "finished"
         : "running"
   const running = phase === "running"
 
   const sync = useCallback(() => {
     if (startedAt.current !== null)
-      setElapsed(getElapsed(startedAt.current, performance.now()))
-  }, [])
+      setElapsed(getElapsed(startedAt.current, performance.now(), duration))
+  }, [duration])
 
   useEffect(() => {
     if (!running || startedAt.current === null) return
@@ -31,7 +34,7 @@ export function useTypingClock() {
     const period = window.setInterval(sync, 200)
     const deadline = window.setTimeout(
       sync,
-      TEST_DURATION_MS - getElapsed(startedAt.current, performance.now())
+      duration - getElapsed(startedAt.current, performance.now(), duration)
     )
     document.addEventListener("visibilitychange", sync)
     window.addEventListener("pageshow", sync)
@@ -41,7 +44,7 @@ export function useTypingClock() {
       document.removeEventListener("visibilitychange", sync)
       window.removeEventListener("pageshow", sync)
     }
-  }, [running, sync])
+  }, [running, sync, duration])
 
   function begin(now = performance.now()) {
     if (startedAt.current !== null) return
@@ -50,27 +53,37 @@ export function useTypingClock() {
   }
 
   function acceptInput() {
+    if (completed) return false
     const now = performance.now()
     if (startedAt.current === null) {
       begin(now)
       return true
     }
-    const actual = getElapsed(startedAt.current, now)
+    const actual = getElapsed(startedAt.current, now, duration)
     setElapsed(actual)
-    return actual < TEST_DURATION_MS
+    return actual < duration
   }
 
   function reset() {
     startedAt.current = null
     setElapsed(null)
+    setCompleted(false)
+  }
+
+  function finish() {
+    if (startedAt.current !== null) {
+      setElapsed(getElapsed(startedAt.current, performance.now(), duration))
+      setCompleted(true)
+    }
   }
 
   return {
     phase,
     elapsed: elapsed ?? 0,
-    remaining: getSecondsRemaining(elapsed ?? 0),
+    remaining: getSecondsRemaining(elapsed ?? 0, duration),
     begin,
     acceptInput,
     reset,
+    finish,
   }
 }

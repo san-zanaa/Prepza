@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import { practiceCategories, practiceCharacters, practiceDifficulties, scorePractice } from "../data/productivity-extras/practice.ts"
 
 import {
   difficulties,
@@ -37,6 +38,36 @@ test("a typing deadline lasts exactly 60 seconds and never goes below zero", () 
   assert.equal(getSecondsRemaining(getElapsed(start, start + 120_000)), 0)
   assert.equal(getElapsed(start, start + 120_000), 60_000)
   assert.equal(getElapsed(start, start - 10), 0)
+})
+
+test("three- and five-minute tests use their selected deadlines and elapsed time", () => {
+  for (const duration of [180_000, 300_000]) {
+    assert.equal(getSecondsRemaining(getElapsed(100, 1100, duration), duration), duration / 1000 - 1)
+    assert.equal(getElapsed(100, duration + 1000, duration), duration)
+    assert.equal(getSecondsRemaining(duration, duration), 0)
+    assert.equal(getWpm(300, duration, duration), 300 / 5 / (duration / 60_000))
+  }
+})
+
+test("practice passages cover every category and difficulty", () => {
+  assert.equal(practiceCategories.length, 7)
+  for (const category of practiceCategories) {
+    assert.equal(category.samples.length, practiceDifficulties.length)
+    assert.ok(category.samples.every((passage) => passage.trim().length > 20))
+  }
+})
+
+test("practice scores Bangla graphemes and removes corrected mistakes", () => {
+  const target = "বাংলা লেখা"
+  const chars = practiceCharacters(target)
+  assert.ok(chars.length < Array.from(target).length)
+  assert.deepEqual(scorePractice(target, chars[0] + "x"), {
+    correct: 1, incorrect: 1, total: 2, progress: 2 / chars.length * 100,
+  })
+  const corrected = scorePractice(target, chars[0])
+  assert.equal(corrected.correct, 1)
+  assert.equal(corrected.incorrect, 0)
+  assert.equal(scorePractice(target, target).progress, 100)
 })
 
 test("character scores are position-based and corrections remove active mistakes", () => {

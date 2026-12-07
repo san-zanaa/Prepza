@@ -141,7 +141,7 @@ const sectionConfig = [
     label: { en: "Typing Speed", bn: "টাইপিং স্পিড" },
     description: { en: "Practice typing and measure your speed.", bn: "টাইপিং অনুশীলন করুন ও গতি মাপুন।" },
     icon: Keyboard,
-    toolIds: [],
+    toolIds: ["typing-speed-test"],
   },
 ] as const satisfies readonly Section[]
 
