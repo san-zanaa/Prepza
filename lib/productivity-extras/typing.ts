@@ -9,13 +9,13 @@ export const performanceLevels = [
   { level: "expert", minimum: 70 },
 ] as const
 
-export function getElapsed(start: number, now: number, duration = TEST_DURATION_MS) {
-  return Math.min(duration, Math.max(0, now - start))
+export function getElapsed(start: number, now: number, durationMs = TEST_DURATION_MS) {
+  return Math.min(durationMs, Math.max(0, now - start))
 }
 
-export function getSecondsRemaining(elapsed: number, duration = TEST_DURATION_MS) {
+export function getSecondsRemaining(elapsed: number, durationMs = TEST_DURATION_MS) {
   return Math.ceil(
-    (duration - Math.min(duration, Math.max(0, elapsed))) / 1000
+    (durationMs - Math.min(durationMs, Math.max(0, elapsed))) / 1000
   )
 }
 
@@ -35,9 +35,14 @@ export function scoreCharacters(passage: string, typed: string) {
   }
 }
 
-export function getWpm(correct: number, elapsed: number, duration = TEST_DURATION_MS) {
+export function getWpm(correct: number, elapsed: number, durationMs = TEST_DURATION_MS) {
   if (!Number.isFinite(elapsed) || elapsed <= 0) return 0
-  return correct / 5 / (Math.min(elapsed, duration) / 60_000)
+  return correct / 5 / (Math.min(elapsed, durationMs) / 60_000)
+}
+
+export function getRawWpm(total: number, elapsed: number, durationMs = TEST_DURATION_MS) {
+  if (!Number.isFinite(elapsed) || elapsed <= 0) return 0
+  return total / 5 / (Math.min(elapsed, durationMs) / 60_000)
 }
 
 export function getAccuracy(correct: number, total: number) {

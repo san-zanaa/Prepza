@@ -7,8 +7,10 @@ import {
 } from "@/data/productivity-extras/passages"
 import {
   getAccuracy,
+  getRawWpm,
   getWpm,
   scoreCharacters,
+  TEST_DURATION_MS,
   validTypingEdit,
 } from "@/lib/productivity-extras/typing"
 import { useTypingClock } from "./useTypingClock"

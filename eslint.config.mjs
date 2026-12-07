@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored qpdf WebAssembly runtime; lint our worker, not generated third-party code.
+    "public/pdf-security/index.js",
+    "public/pdf-security/qpdf.js",
   ]),
 ]);
 

@@ -496,6 +496,12 @@ export const tools: Tool[] = [
     plan: [],
   },
   {
+    id: "semester-planner", href: "/semester-planner", icon: CalendarRange, status: "available",
+    name: { en: translations.en["semesterPlanner.name"], bn: translations.bn["semesterPlanner.name"] },
+    description: { en: translations.en["semesterPlanner.description"], bn: translations.bn["semesterPlanner.description"] },
+    plan: [],
+  },
+  {
     id: "grade-tracker", href: "/grade-tracker", icon: BarChart3, status: "available",
     name: { en: translations.en["gradeTracker.name"], bn: translations.bn["gradeTracker.name"] },
     description: { en: translations.en["gradeTracker.description"], bn: translations.bn["gradeTracker.description"] },

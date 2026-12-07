@@ -8,7 +8,7 @@ import {
   TEST_DURATION_MS,
 } from "@/lib/productivity-extras/typing"
 
-export function useTypingClock(duration = TEST_DURATION_MS) {
+export function useTypingClock(durationMs = TEST_DURATION_MS) {
   const startedAt = useRef<number | null>(null)
   const [elapsed, setElapsed] = useState<number | null>(null)
   const [completed, setCompleted] = useState(false)
@@ -17,15 +17,15 @@ export function useTypingClock(duration = TEST_DURATION_MS) {
       ? "finished"
       : elapsed === null
       ? "idle"
-      : elapsed >= duration
+      : elapsed >= durationMs
         ? "finished"
         : "running"
   const running = phase === "running"
 
   const sync = useCallback(() => {
     if (startedAt.current !== null)
-      setElapsed(getElapsed(startedAt.current, performance.now(), duration))
-  }, [duration])
+      setElapsed(getElapsed(startedAt.current, performance.now(), durationMs))
+  }, [durationMs])
 
   useEffect(() => {
     if (!running || startedAt.current === null) return
@@ -34,7 +34,7 @@ export function useTypingClock(duration = TEST_DURATION_MS) {
     const period = window.setInterval(sync, 200)
     const deadline = window.setTimeout(
       sync,
-      duration - getElapsed(startedAt.current, performance.now(), duration)
+      Math.max(0, durationMs - getElapsed(startedAt.current, performance.now(), durationMs))
     )
     document.addEventListener("visibilitychange", sync)
     window.addEventListener("pageshow", sync)
@@ -44,7 +44,7 @@ export function useTypingClock(duration = TEST_DURATION_MS) {
       document.removeEventListener("visibilitychange", sync)
       window.removeEventListener("pageshow", sync)
     }
-  }, [running, sync, duration])
+  }, [running, sync, durationMs])
 
   function begin(now = performance.now()) {
     if (startedAt.current !== null) return
@@ -59,9 +59,9 @@ export function useTypingClock(duration = TEST_DURATION_MS) {
       begin(now)
       return true
     }
-    const actual = getElapsed(startedAt.current, now, duration)
+    const actual = getElapsed(startedAt.current, now, durationMs)
     setElapsed(actual)
-    return actual < duration
+    return actual < durationMs
   }
 
   function reset() {
@@ -72,7 +72,7 @@ export function useTypingClock(duration = TEST_DURATION_MS) {
 
   function finish() {
     if (startedAt.current !== null) {
-      setElapsed(getElapsed(startedAt.current, performance.now(), duration))
+      setElapsed(getElapsed(startedAt.current, performance.now(), durationMs))
       setCompleted(true)
     }
   }
@@ -80,7 +80,7 @@ export function useTypingClock(duration = TEST_DURATION_MS) {
   return {
     phase,
     elapsed: elapsed ?? 0,
-    remaining: getSecondsRemaining(elapsed ?? 0, duration),
+    remaining: getSecondsRemaining(elapsed ?? 0, durationMs),
     begin,
     acceptInput,
     reset,
