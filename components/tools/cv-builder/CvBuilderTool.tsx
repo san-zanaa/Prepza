@@ -45,6 +45,12 @@ import { cn } from "@/lib/utils"
 
 const tool = getTool("cv-builder")
 type Notice = { key: TranslationKey; error?: boolean }
+type ListResult = {
+  userId: string
+  refresh: number
+  items: CvSummary[]
+  error: TranslationKey | null
+}
 
 const isObjectId = (value: string | null): value is string =>
   typeof value === "string" && /^[a-f\d]{24}$/i.test(value)
@@ -66,15 +72,22 @@ export function CvBuilderTool({
   const [updateVersion, setUpdateVersion] = useState(0)
   const [draft, setDraft] = useState<CvDraft | null>(null)
   const [draftError, setDraftError] = useState(false)
-  const [list, setList] = useState<CvSummary[]>([])
-  const [listError, setListError] = useState<TranslationKey | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [listResult, setListResult] = useState<ListResult | null>(null)
   const [refresh, setRefresh] = useState(0)
   const [busy, setBusy] = useState<"save" | "manage" | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [mode, setMode] = useState<"editor" | "preview">("editor")
   const [previewStatus, setPreviewStatus] = useState<PreviewStatus>("empty")
   const cv = draft?.cv
+  // The saved-CV list is derived from the last result that matches the
+  // signed-in user and refresh counter, so no effect has to reset state.
+  const currentList =
+    listResult && listResult.userId === userId && listResult.refresh === refresh
+      ? listResult
+      : null
+  const list = currentList?.items ?? []
+  const listError = currentList?.error ?? null
+  const loading = userId !== null && currentList === null
 
   useEffect(() => {
     let active = true
@@ -157,21 +170,20 @@ export function CvBuilderTool({
   useEffect(() => {
     if (!userId) return
     const controller = new AbortController()
-    queueMicrotask(() => {
-      if (!controller.signal.aborted) setLoading(true)
-    })
+    const key = { userId, refresh }
     listSavedCvs(controller.signal)
       .then((items) => {
-        if (controller.signal.aborted) return
-        setList(items)
-        setListError(null)
-        setLoading(false)
+        if (!controller.signal.aborted) setListResult({ ...key, items, error: null })
       })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) {
-          setListError(cvApiErrorKey(error, "cv.error.api"))
-          setLoading(false)
-        }
+        if (controller.signal.aborted) return
+        // Keep the previously loaded rows for this user so a failed refresh
+        // does not wipe the list; the error is surfaced next to it.
+        setListResult((previous) => ({
+          ...key,
+          items: previous?.userId === userId ? previous.items : [],
+          error: cvApiErrorKey(error, "cv.error.api"),
+        }))
       })
     return () => controller.abort()
   }, [refresh, userId])
@@ -182,7 +194,6 @@ export function CvBuilderTool({
 
   function reloadList() {
     if (!userId) return
-    setLoading(true)
     setRefresh((value) => value + 1)
   }
 

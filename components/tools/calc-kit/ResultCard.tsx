@@ -61,6 +61,10 @@ function useCountUp(
     }
     frame.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame.current)
+    // formatCount is intentionally read through formatRef: it is often an
+    // inline callback, and putting it here would restart the count-up on
+    // every parent render. Only countValue should drive the animation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [countValue])
 
   return animated

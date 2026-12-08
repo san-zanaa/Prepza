@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local throwaway Playwright check scripts (never committed, not app code).
+    ".tmp-*",
     // Vendored qpdf WebAssembly runtime; lint our worker, not generated third-party code.
     "public/pdf-security/index.js",
     "public/pdf-security/qpdf.js",
