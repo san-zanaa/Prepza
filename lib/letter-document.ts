@@ -7,10 +7,7 @@ import {
   type LetterKind,
 } from "@/lib/letters"
 
-/**
- * Turns a letter into the shared A4 block stream used by the CV engine, so
- * letters paginate, print and export exactly like every other document.
- */
+
 
 const textBlock = (
   kind: CvBlock["kind"],

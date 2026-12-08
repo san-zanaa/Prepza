@@ -5,10 +5,7 @@ import {
   type LetterKind,
 } from "@/lib/letters"
 
-/**
- * Letters are personal documents, so they stay in this browser only: one
- * local draft per letter type, no network calls and no account storage.
- */
+
 const draftKey = (kind: LetterKind) => `prepza.letterDraft.v1.${kind}`
 
 export function readLetterDraft(kind: LetterKind): Letter | null {

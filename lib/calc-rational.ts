@@ -10,7 +10,6 @@ export type FieldState =
   | { status: "invalid" }
   | { status: "ok"; value: Exact }
 
-/** Bengali digits are accepted anywhere a number is typed or pasted. */
 export function normalizeDigits(text: string): string {
   return text.replace(/[০-৯]/g, (digit) =>
     String(digit.charCodeAt(0) - 0x09e6)
@@ -27,7 +26,6 @@ export function parseDecimalField(text: string): FieldState {
   return value ? { status: "ok", value } : { status: "invalid" }
 }
 
-/** Any invalid field wins over empty; empty wins over ok. */
 export function combineFields(
   ...states: FieldState[]
 ):
@@ -59,7 +57,6 @@ export function isNegative(value: Exact): boolean {
   return value.coefficient.n < zero
 }
 
-/** Rounds to `places` decimals (max 10), half away from zero. */
 export function decimalString(value: Exact, places = 10, trim = true): string {
   const { n, d } = value.coefficient
   const count = Math.min(10, Math.max(0, Math.trunc(places)))
@@ -75,18 +72,15 @@ export function decimalString(value: Exact, places = 10, trim = true): string {
   return digits ? `${sign}${whole}.${digits}` : `${sign}${whole}`
 }
 
-/** Unsigned magnitude of a value, e.g. "-25" -> "25". */
 export function magnitudeString(value: Exact): string {
   return decimalString(value).replace(/^-/, "")
 }
 
-/** Plain text for a simplified fraction, e.g. "5/6" or "3". */
 export function rationalText(value: Exact): string {
   const { n, d } = value.coefficient
   return d === one ? n.toString() : `${n}/${d}`
 }
 
-/** Textbook mixed number, e.g. "4 1/4". */
 export function mixedText(value: Exact): string {
   const { n, d } = value.coefficient
   if (d === one || (n > -d && n < d)) return rationalText(value)

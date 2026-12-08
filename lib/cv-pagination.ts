@@ -15,7 +15,6 @@ const sectionTags = {
   signoff: "p",
 } as const
 
-/** Everything the paper chrome needs — shared by CVs, resumes and letters. */
 export type PaperSpec = {
   paperClass: string
   language: Language
@@ -109,7 +108,6 @@ export function paginateDocument(spec: PaperSpec, blocks: CvBlock[]) {
     const node = blockNode(block)
     page.body.append(...leadingNodes, node)
 
-    // Measure with the same typeface, wrapping and margins as the visible page.
     let low = 0
     let high = unicode.length - 1
     while (low < high) {

@@ -1,12 +1,5 @@
-import type { Metadata } from "next"
-
-import { getTool } from "@/data/tools"
-import { ProductivityExtrasTool } from "@/components/tools/productivity-extras/ProductivityExtrasTool"
-
-export const metadata: Metadata = {
-  title: getTool("productivity-extras").name.en,
-}
+import { redirect } from "next/navigation"
 
 export default function ProductivityExtrasPage() {
-  return <ProductivityExtrasTool />
+  redirect("/typing-speed-test")
 }

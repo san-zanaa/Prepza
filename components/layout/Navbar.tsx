@@ -7,14 +7,12 @@ import { useSyncExternalStore, useState } from "react"
 import {
   Check,
   ChevronDown,
-  Contrast,
   Languages,
   Loader2,
   LogOut,
   Menu,
   Moon,
   Sun,
-  Type,
 } from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
@@ -25,26 +23,14 @@ import { tools } from "@/data/tools"
 import { translations, type TranslationKey } from "@/data/translations"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
-import type { Language, SessionUser, ThemePreference } from "@/types"
+import type { Language, SessionUser } from "@/types"
 
 type NavbarProps = {
   user: SessionUser | null
   onOpenMenu: () => void
 }
 
-const themeOptions: { value: ThemePreference; labelKey: TranslationKey }[] = [
-  { value: "light", labelKey: "settings.light" },
-  { value: "dark", labelKey: "settings.dark" },
-  { value: "high-contrast", labelKey: "settings.highContrast" },
-]
-
-const fontSizeOptions: {
-  value: "normal" | "large"
-  labelKey: TranslationKey
-}[] = [
-  { value: "normal", labelKey: "settings.normal" },
-  { value: "large", labelKey: "settings.large" },
-]
+// Theme toggles between light and dark only.
 
 const languageOptions: { value: Language; labelKey: TranslationKey }[] = [
   { value: "en", labelKey: "settings.langEnglish" },
@@ -64,7 +50,7 @@ const getClientMounted = () => true
 const getServerMounted = () => false
 
 export function Navbar({ user, onOpenMenu }: NavbarProps) {
-  const { t, language, setLanguage, fontSize, setFontSize } = usePreferences()
+  const { t, language, setLanguage } = usePreferences()
   const { resolvedTheme, setTheme } = useTheme()
   const pathname = usePathname()
   const search = useSearchParams().toString()
@@ -79,19 +65,8 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
     getServerMounted
   )
 
-  const currentTheme: ThemePreference =
-    resolvedTheme === "dark"
-      ? "dark"
-      : resolvedTheme === "high-contrast"
-        ? "high-contrast"
-        : "light"
-
-  const ThemeIcon =
-    !mounted || currentTheme === "light"
-      ? Sun
-      : currentTheme === "dark"
-        ? Moon
-        : Contrast
+  const isDark = mounted && resolvedTheme === "dark"
+  const ThemeIcon = isDark ? Sun : Moon
 
   const title = getPageTitle(pathname, language)
   const initial = user?.name.trim().charAt(0).toUpperCase() || "U"
@@ -178,69 +153,15 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
         </PopoverMenu>
 
         {/* Theme */}
-        <PopoverMenu
-          trigger={(props) => (
-            <Button
-              variant="ghost"
-              size="icon-lg"
-              aria-label={t("settings.theme")}
-              title={t("settings.theme")}
-              {...props}
-            >
-              <ThemeIcon className="size-4.5" aria-hidden />
-            </Button>
-          )}
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          aria-label={t("settings.theme")}
+          title={t("settings.theme")}
+          onClick={() => setTheme(isDark ? "light" : "dark")}
         >
-          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {t("settings.theme")}
-          </p>
-          {themeOptions.map((option) => (
-            <MenuItem
-              key={option.value}
-              selected={currentTheme === option.value && mounted}
-              onSelect={() => setTheme(option.value)}
-            >
-              {currentTheme === option.value && mounted ? (
-                <Check className="size-4 shrink-0 text-brand" aria-hidden />
-              ) : (
-                <span className="size-4 shrink-0" aria-hidden />
-              )}
-              {t(option.labelKey)}
-            </MenuItem>
-          ))}
-        </PopoverMenu>
-
-        <PopoverMenu
-          trigger={(props) => (
-            <Button
-              variant="ghost"
-              size="icon-lg"
-              aria-label={t("settings.fontSize")}
-              title={t("settings.fontSize")}
-              {...props}
-            >
-              <Type className="size-4.5" aria-hidden />
-            </Button>
-          )}
-        >
-          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {t("settings.fontSize")}
-          </p>
-          {fontSizeOptions.map((option) => (
-            <MenuItem
-              key={option.value}
-              selected={fontSize === option.value}
-              onSelect={() => setFontSize(option.value)}
-            >
-              {fontSize === option.value ? (
-                <Check className="size-4 shrink-0 text-brand" aria-hidden />
-              ) : (
-                <span className="size-4 shrink-0" aria-hidden />
-              )}
-              {t(option.labelKey)}
-            </MenuItem>
-          ))}
-        </PopoverMenu>
+          <ThemeIcon className="size-4.5" aria-hidden />
+        </Button>
 
         {user && (
           <PopoverMenu

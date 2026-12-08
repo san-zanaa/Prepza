@@ -13,7 +13,6 @@ export function getAuthReturnPath(
 
   try {
     const url = new URL(value, base)
-    // Check the normalized and decoded path as well as the parsed origin.
     const path = decodeURIComponent(url.pathname)
     if (
       url.origin !== base ||

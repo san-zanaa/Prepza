@@ -15,6 +15,8 @@ import {
 import { getTool } from "@/data/tools"
 import { imageHub, imageToolGroups } from "@/data/image-tools/catalog"
 import { documentHub, documentTools } from "@/data/document-tools"
+import { textToolsHub, textToolIds } from "@/data/text-tools/catalog"
+import { productivityHub, productivityToolIds } from "@/data/productivity/catalog"
 import type { LocalizedText } from "@/types"
 
 type SubSection = {
@@ -44,9 +46,9 @@ const sectionConfig = [
   {
     id: "personal",
     label: { en: "Personal Productivity", bn: "ব্যক্তিগত প্রোডাক্টিভিটি" },
-    description: { en: "Capture voice notes and handle everyday tasks.", bn: "ভয়েস নোট নিন ও দৈনন্দিন কাজ করুন।" },
+    description: { en: "Tools for everyday tasks.", bn: "দৈনন্দিন কাজের টুল।" },
     icon: ListTodo,
-    toolIds: ["voice-notes", "productivity-extras"],
+    toolIds: [productivityHub.id, ...productivityToolIds],
   },
   {
     id: "calculator",
@@ -132,14 +134,14 @@ const sectionConfig = [
     label: { en: "Job & Career", bn: "জব ও ক্যারিয়ার" },
     description: { en: "Build your CV and prepare for job applications.", bn: "সিভি তৈরি করুন ও চাকরির আবেদনের প্রস্তুতি নিন।" },
     icon: BriefcaseBusiness,
-    toolIds: ["cv-builder", "career-guide", "scam-checker", "email-templates"],
+    toolIds: ["cv-builder", "career-guide", "email-templates"],
   },
   {
     id: "text",
     label: { en: "Text Tools", bn: "টেক্সট টুলস" },
     description: { en: "Count and edit text.", bn: "লেখা গুনুন ও সম্পাদনা করুন।" },
     icon: Type,
-    toolIds: [],
+    toolIds: [textToolsHub.id, ...textToolIds],
   },
   {
     id: "typing",

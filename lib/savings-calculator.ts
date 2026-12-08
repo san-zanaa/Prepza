@@ -1,7 +1,6 @@
 import { exactInteger, parseDecimalField } from "./calc-rational"
 import { exactBinary, exactValue } from "./scientific-exact"
 
-// placeholder no-op to avoid missing module; actual helpers below
 
 export type SavingsFrequency = "monthly" | "yearly"
 

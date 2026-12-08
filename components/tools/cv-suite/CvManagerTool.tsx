@@ -177,7 +177,7 @@ export function CvManagerTool({ userId }: { userId: string | null }) {
             variant="outline"
             className="min-h-10"
             onClick={() => {
-              window.location.href = "/sign-in"
+              router.push("/sign-in")
             }}
           >
             {t("auth.signIn")}

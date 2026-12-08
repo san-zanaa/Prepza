@@ -1,14 +1,12 @@
-import {
+﻿import {
   ArrowLeftRight,
   CaseSensitive,
   Eraser,
   Hash,
-  ListOrdered,
   Pilcrow,
   RemoveFormatting,
   Replace,
   Type,
-  WholeWord,
 } from "lucide-react"
 import type { LocalizedText, Tool } from "@/types"
 
@@ -33,8 +31,6 @@ const defs = [
   ["remove-extra-spaces", Eraser, "Remove Extra Spaces", "অতিরিক্ত স্পেস সরান", "Clean extra spaces, blank lines, and messy spacing.", "অতিরিক্ত স্পেস, ফাঁকা লাইন এবং এলোমেলো ফাঁক পরিষ্কার করুন।"],
   ["remove-duplicate-lines", RemoveFormatting, "Remove Duplicate Lines", "ডুপ্লিকেট লাইন সরান", "Find and remove repeated lines while keeping the order you want.", "পুনরাবৃত্ত লাইন খুঁজে সরান এবং আপনার পছন্দের ক্রম রাখুন।"],
   ["text-compare", ArrowLeftRight, "Text Compare", "টেক্সট তুলনা", "Compare two texts and see what changed.", "দুটি টেক্সট তুলনা করুন এবং কী বদলেছে দেখুন।"],
-  ["text-sorter", ListOrdered, "Text Sorter", "টেক্সট সাজান", "Sort lines alphabetically, numerically, or by length.", "লাইনগুলো বর্ণানুক্রমে, সংখ্যায় বা দৈর্ঘ্য অনুযায়ী সাজান।"],
-  ["reverse-text", WholeWord, "Reverse Text", "টেক্সট উল্টান", "Reverse characters, words, or line order safely.", "অক্ষর, শব্দ বা লাইনের ক্রম নিরাপদে উল্টান।"],
   ["find-and-replace", Replace, "Find & Replace", "খুঁজুন ও বদলান", "Find matches and replace them one by one or all at once.", "মিল খুঁজুন এবং একে একে বা সবগুলো একসাথে বদলান।"],
 ] as const
 

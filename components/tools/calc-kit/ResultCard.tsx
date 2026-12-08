@@ -39,6 +39,9 @@ function useCountUp(
 
   useEffect(() => {
     formatRef.current = formatCount
+  }, [formatCount])
+
+  useEffect(() => {
     if (countValue === undefined) {
       previous.current = null
       return

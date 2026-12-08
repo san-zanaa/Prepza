@@ -1,11 +1,7 @@
 import { translations, type TranslationKey } from "@/data/translations"
 import type { Language } from "@/types"
 
-/**
- * Shared model for every career letter (cover letter, job application,
- * resignation, reference). Letters are stored in the browser only — they never
- * leave the device — and render through the same A4 block engine as CVs.
- */
+
 
 export const letterKinds = [
   "cover",
@@ -27,7 +23,6 @@ export const letterStyles = [
 ] as const
 export type LetterStyle = (typeof letterStyles)[number]
 
-/** Writing styles each letter type actually supports. */
 export const letterStylesFor: Record<LetterKind, readonly LetterStyle[]> = {
   cover: ["formal", "concise", "banglaFormal"],
   "job-application": ["formal", "concise", "banglaFormal"],
@@ -187,7 +182,6 @@ export type Letter = {
   template: LetterTemplate
   style: LetterStyle
   language: Language
-  /** ISO date (YYYY-MM-DD) shown at the top of the letter. */
   date: string
   fields: Partial<Record<LetterField, string>>
   subject: string
@@ -196,7 +190,6 @@ export type Letter = {
   sample: boolean
 }
 
-/** Suffix used for the suggested PDF file name of each letter type. */
 export const letterSuffixes: Record<LetterKind, string> = {
   cover: "Cover_Letter",
   "job-application": "Job_Application_Letter",
@@ -236,7 +229,6 @@ export function formatLetterDate(value: string, language: Language): string {
   }).format(new Date(`${value}T00:00:00Z`))
 }
 
-/** Inline validation messages for letter fields. */
 export function letterFieldError(
   field: LetterField,
   value: string
@@ -256,7 +248,6 @@ export function hasLetterErrors(letter: Letter): boolean {
   )
 }
 
-/** True when the letter holds anything worth confirming before a reset. */
 export function hasLetterContent(letter: Letter): boolean {
   return (
     Object.values(letter.fields).some((value) => Boolean(value?.trim())) ||
@@ -272,13 +263,9 @@ const ensurePeriod = (text: string) => {
   return /[.!?।]$/u.test(trimmed) ? trimmed : `${trimmed}.`
 }
 
-/** Subject lines read better without a trailing full stop. */
 const subjectOf = (text: string) => text.trim().replace(/[.\s]+$/u, "")
 
-/**
- * Builds a first draft from whatever the user supplied. Missing information is
- * filled with an editable `[Field label]` placeholder — never invented facts.
- */
+
 export function generateDraft(letter: Letter): LetterDraft {
   const t = translations[letter.language]
   const bn = letter.language === "bn" || letter.style === "banglaFormal"
@@ -581,7 +568,6 @@ export function generateDraft(letter: Letter): LetterDraft {
   }
 }
 
-/** A letter with no content yet — placeholders are generated from fields. */
 export function blankLetter(kind: LetterKind, language: Language): Letter {
   const letter: Letter = {
     kind,
@@ -639,7 +625,6 @@ export function isLetter(value: unknown): value is Letter {
   })
 }
 
-/** Repairs a stored letter so an older or hand-edited draft still opens. */
 export function normalizeLetter(letter: Letter): Letter {
   const kind = letter.kind
   const style = letterStylesFor[kind].includes(letter.style)

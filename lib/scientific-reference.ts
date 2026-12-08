@@ -1,5 +1,4 @@
-﻿// CODATA 2018 values, NIST ArchiveASCII/allascii_2018.txt.
-// The defining SI constants below are exact.
+﻿
 const h = 6.62607015e-34
 const e = 1.602176634e-19
 const k = 1.380649e-23
@@ -67,8 +66,6 @@ const foot = 12 * inch
 const pound = 0.45359237
 const poundForce = pound * standardGravity
 
-// NIST SP 811 conventions: international foot, conventional mercury,
-// mechanical horsepower, and the thermochemical calorie.
 const unitPairs = [
   ["in", "cm", 2.54],
   ["ft", "m", 0.3048],
@@ -78,7 +75,6 @@ const unitPairs = [
   ["acre", "m²", 4046.8564224],
   ["gal(US)", "L", 231 * inch ** 3 * 1000],
   ["gal(UK)", "L", 4.54609],
-  // IAU Resolution B2 (2012) and B1 (2015), expressed in kilometers.
   ["pc", "km", (648000 / Math.PI) * 149597870.7],
   ["km/h", "m/s", 5 / 18],
   ["oz", "g", (pound * 1000) / 16],

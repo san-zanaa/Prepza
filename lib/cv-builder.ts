@@ -12,10 +12,7 @@ export const cvTemplates = [
 ] as const
 export type CvTemplate = (typeof cvTemplates)[number]
 
-/**
- * Templates that stay plain, single-column and free of background fills so a
- * strict ATS parser can read the extracted text in a predictable order.
- */
+
 export const atsTemplates: readonly CvTemplate[] = [
   "classic",
   "modern",
@@ -24,11 +21,9 @@ export const atsTemplates: readonly CvTemplate[] = [
   "monochrome",
 ]
 
-/** The four document flavours the shared editor can produce. */
 export const docKinds = ["cv", "resume", "student", "fresh"] as const
 export type DocKind = (typeof docKinds)[number]
 
-/** Suffix appended to the suggested PDF file name for each document type. */
 export const docSuffixes: Record<DocKind, string> = {
   cv: "CV",
   resume: "Resume",
@@ -136,10 +131,7 @@ export const cvSections = [...coreSections, ...extraSections] as const
 
 export type ExtraSection = (typeof extraSections)[number]
 
-/**
- * Default active sections (in order) for each document type. Entries outside a
- * preset are never dropped — see `applyDocKind`.
- */
+
 export const docPresets: Record<
   DocKind,
   { sections: readonly CvSection[]; template: CvTemplate }
@@ -219,14 +211,10 @@ export type Cv = {
   title: string
   personal: CvFields
   summary: string
-  /** Resume only: the role this document is targeting. */
   targetPosition: string
   sections: Record<CvSection, CvEntry[]>
-  /** Legacy mirror of `sectionOrder`, kept in sync for older saved documents. */
   extra: ExtraSection[]
-  /** Source of truth for which sections appear and in what order. */
   sectionOrder: CvSection[]
-  /** Optional user overrides for section headings. */
   headings: Partial<Record<CvHeadingKey, string>>
   docKind: DocKind
   template: CvTemplate
@@ -298,7 +286,6 @@ export function newCvEntry(section: CvSection): CvEntry {
   }
 }
 
-/** Keeps `extra` mirroring the optional sections that are currently active. */
 export function sectionOrderChange(
   cv: Cv,
   order: CvSection[]
@@ -334,11 +321,7 @@ export function moveSection(cv: Cv, index: number, offset: number) {
   return sectionOrderChange(cv, order)
 }
 
-/**
- * Retargets a document at another type without dropping content: preset
- * sections come first, and any other section that already holds entries is
- * appended so nothing the user typed disappears.
- */
+
 export function applyDocKind(cv: Cv, docKind: DocKind): Partial<Cv> {
   const preset = docPresets[docKind].sections
   const carried = cvSections.filter(
@@ -347,7 +330,6 @@ export function applyDocKind(cv: Cv, docKind: DocKind): Partial<Cv> {
   return { docKind, ...sectionOrderChange(cv, [...preset, ...carried]) }
 }
 
-/** Restores fields added after a document was saved, without losing data. */
 export function normalizeCv(cv: Cv): Cv {
   const legacyOrder: CvSection[] = [...coreSections, ...cv.extra]
   const source: CvSection[] = Array.isArray(cv.sectionOrder)
@@ -397,7 +379,6 @@ export function orderedEducation(entries: CvEntry[], manual: boolean) {
 
 export const urlFields: readonly CvField[] = ["website", "linkedin", "github"]
 
-/** Sections currently visible on the document, in display order. */
 export function activeSections(cv: Cv): CvSection[] {
   return cv.sectionOrder?.length
     ? cv.sectionOrder

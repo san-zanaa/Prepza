@@ -127,16 +127,12 @@ function parseTerms(texts: readonly string[]):
   return { status: "ok", values }
 }
 
-/** Reduce non-negative decimal terms to the smallest whole-number ratio. */
 export function simplifyRatio(termTexts: readonly string[]): SimplifyOutcome {
   const parsed = parseTerms(termTexts)
   if (parsed.status === "error") return { state: "error", error: parsed.error }
   if (parsed.status === "empty") return { state: "empty" }
   const values = parsed.values
 
-  // Decimal places come from the typed text: coefficients are stored in
-  // lowest terms, so the denominator alone cannot tell how many places were
-  // entered (1.5 is stored as 3/2, not 15/10).
   let maxPlaces = 0
   for (const text of termTexts) {
     const normalized = normalizeDigits(text).trim()
@@ -173,7 +169,6 @@ export function simplifyRatio(termTexts: readonly string[]): SimplifyOutcome {
   }
 }
 
-/** Multiply a ratio by a positive multiplier to find an equivalent ratio. */
 export function equivalentRatio(
   termTexts: readonly string[],
   multiplierText: string
@@ -244,7 +239,6 @@ export function equivalentRatio(
   }
 }
 
-/** Compare two ratios a:b and c:d by cross multiplication. */
 export function compareRatio(
   aText: string,
   bText: string,

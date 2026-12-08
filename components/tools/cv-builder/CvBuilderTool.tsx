@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { ArrowLeft, FileUser, Plus, Printer, Save } from "lucide-react"
 
 import { cvApiErrorKey } from "@/components/tools/cv-suite/api-error"
@@ -56,6 +57,7 @@ export function CvBuilderTool({
   docKind: DocKind
 }) {
   const { language, t } = useTranslations()
+  const router = useRouter()
   const preview = useRef<DocumentPreviewHandle>(null)
   const editorVersion = useRef(0)
   const recoveryFailed = useRef(false)
@@ -153,27 +155,30 @@ export function CvBuilderTool({
   }, [draft?.dirty, draftError])
 
   useEffect(() => {
-    if (!userId) {
-      setList([])
-      setListError(null)
-      setLoading(false)
-      return
-    }
+    if (!userId) return
     const controller = new AbortController()
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) setLoading(true)
+    })
     listSavedCvs(controller.signal)
       .then((items) => {
+        if (controller.signal.aborted) return
         setList(items)
         setListError(null)
+        setLoading(false)
       })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted) {
           setListError(cvApiErrorKey(error, "cv.error.api"))
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false)
+          setLoading(false)
+        }
       })
     return () => controller.abort()
   }, [refresh, userId])
+
+  const visibleList = userId ? list : []
+  const visibleListError = userId ? listError : null
+  const visibleLoading = userId ? loading : false
 
   function reloadList() {
     if (!userId) return
@@ -501,9 +506,9 @@ export function CvBuilderTool({
             >
               {userId ? (
                 <CvLibrary
-                  items={list}
-                  loading={loading}
-                  unavailable={listError}
+                  items={visibleList}
+                  loading={visibleLoading}
+                  unavailable={visibleListError}
                   busy={Boolean(busy)}
                   currentId={draft.source?.id}
                   refresh={reloadList}
@@ -519,7 +524,7 @@ export function CvBuilderTool({
                     variant="outline"
                     className="mt-2 min-h-9"
                     onClick={() => {
-                      window.location.href = "/sign-in"
+                      router.push("/sign-in")
                     }}
                   >
                     {t("auth.signIn")}

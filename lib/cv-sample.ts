@@ -18,15 +18,10 @@ const currentEntry = (id: string, fields: CvFields): CvEntry => ({
   current: true,
 })
 
-/** Builds a sample document whose sections match the document-type preset. */
 function sampleCv(language: Language, docKind: DocKind): Cv {
   return blankCv(language, docKind)
 }
 
-/**
- * Fresher / fresh-graduate sample: SSC → HSC → Honors, one internship and one
- * academic project. Used by the CV Builder and the Fresh Graduate CV Maker.
- */
 export function fresherCv(language: Language, docKind: DocKind = "cv"): Cv {
   const bn = language === "bn"
   const cv = sampleCv(language, docKind)
@@ -309,7 +304,6 @@ export function studentCv(language: Language): Cv {
   }
 }
 
-/** Concise, role-targeted resume sample. */
 export function resumeSample(language: Language): Cv {
   const bn = language === "bn"
   const cv = sampleCv(language, "resume")
@@ -420,7 +414,6 @@ export function resumeSample(language: Language): Cv {
   }
 }
 
-/** Returns the sample that matches the requested document type. */
 export function sampleCvFor(language: Language, docKind: DocKind): Cv {
   if (docKind === "student") return studentCv(language)
   if (docKind === "resume") return resumeSample(language)

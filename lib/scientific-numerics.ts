@@ -1,6 +1,5 @@
 ﻿type Sample = (x: number) => number
 
-// Positive abscissas and weights for the embedded 7/15 Gauss–Kronrod rule.
 const nodes = [
   0.9914553711208126, 0.9491079123427585, 0.8648644233597691,
   0.7415311855993945, 0.5860872354676911, 0.4058451513773972,

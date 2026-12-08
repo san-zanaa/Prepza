@@ -32,7 +32,6 @@ import {
   type CvEntry,
   type CvField,
   type CvFields,
-  type CvHeadingKey,
   type CvSection,
 } from "@/lib/cv-builder"
 import { readCvPhoto } from "@/lib/cv-photo"

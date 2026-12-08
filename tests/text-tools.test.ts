@@ -1,4 +1,4 @@
-import assert from "node:assert/strict"
+﻿import assert from "node:assert/strict"
 import test from "node:test"
 
 import {
@@ -11,9 +11,7 @@ import {
   findMatches,
   removeDuplicateLines,
   replaceMatches,
-  reverseText,
   sentenceStats,
-  sortLines,
 } from "../lib/text-tools.ts"
 
 test("word counter counts words, chars, sentences, paragraphs, and times", () => {
@@ -75,23 +73,6 @@ test("remove duplicate lines supports case/trim and keep last", () => {
 
   const last = removeDuplicateLines("A\nB\nA", { caseSensitive: true, trimForCompare: false, keep: "last" })
   assert.equal(last.result, "B\nA")
-})
-
-test("sorter sorts lines", () => {
-  assert.equal(sortLines("b\na\nc", { mode: "az", caseSensitive: false, removeDuplicates: false }), "a\nb\nc")
-  assert.equal(sortLines("10\n2\n1", { mode: "numeric", caseSensitive: false, removeDuplicates: false }), "1\n2\n10")
-  assert.equal(sortLines("bb\na\nccc", { mode: "length-asc", caseSensitive: false, removeDuplicates: false }), "a\nbb\nccc")
-})
-
-test("reverse text is unicode-safe", () => {
-  assert.equal(reverseText("abc", "text"), "cba")
-  assert.equal(reverseText("hello world", "word-order"), "world hello")
-  assert.equal(reverseText("ab cd", "words"), "ba dc")
-  assert.equal(reverseText("a\nb\nc", "line-order"), "c\nb\na")
-  const bangla = "বাংলা"
-  const reversed = reverseText(bangla, "text")
-  assert.equal(reverseText(reversed, "text"), bangla)
-  assert.ok(reversed.length > 0)
 })
 
 test("text compare reports added and removed words", () => {

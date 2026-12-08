@@ -16,12 +16,10 @@ export type AverageOutcome =
       count: number
     }
 
-/** Validate a single number input field; empty is allowed until all are empty. */
 export function validateAverageField(text: string): "invalid" | null {
   return parseDecimalField(text).status === "invalid" ? "invalid" : null
 }
 
-/** Evaluate arithmetic mean from an array of dynamic input strings. */
 export function evaluateAverageInputs(
   inputs: readonly string[]
 ): AverageOutcome {

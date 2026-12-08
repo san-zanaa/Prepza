@@ -68,7 +68,6 @@ function isCv(value: unknown): value is Cv {
       extraSections.some((option) => option === section)
     ) &&
     new Set(value.extra).size === value.extra.length &&
-    // Fields added after the first release: optional so older saves still load.
     (value.targetPosition === undefined ||
       typeof value.targetPosition === "string") &&
     (value.sectionOrder === undefined || knownSections(value.sectionOrder)) &&

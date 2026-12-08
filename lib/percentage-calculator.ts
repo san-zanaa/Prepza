@@ -46,7 +46,6 @@ function fields(
   return combineFields(...texts.map(parseDecimalField))
 }
 
-/** X% of Y. */
 export function percentOf(xText: string, yText: string): PercentOutcome {
   const parsed = fields(xText, yText)
   if (parsed.status === "invalid") return { state: "error", error: "invalid" }
@@ -65,7 +64,6 @@ export function percentOf(xText: string, yText: string): PercentOutcome {
   }
 }
 
-/** X is what % of Y. */
 export function whatPercent(xText: string, yText: string): PercentOutcome {
   const parsed = fields(xText, yText)
   if (parsed.status === "invalid") return { state: "error", error: "invalid" }
@@ -85,7 +83,6 @@ export function whatPercent(xText: string, yText: string): PercentOutcome {
   }
 }
 
-/** Percent change from A to B. A must not be 0. */
 export function percentChange(aText: string, bText: string): ChangeOutcome {
   const parsed = fields(aText, bText)
   if (parsed.status === "invalid") return { state: "error", error: "invalid" }
@@ -115,7 +112,6 @@ export function percentChange(aText: string, bText: string): ChangeOutcome {
   }
 }
 
-/** Increase or decrease a number by X%. */
 export function adjustPercent(
   valueText: string,
   percentText: string,
@@ -143,7 +139,6 @@ export function adjustPercent(
   }
 }
 
-/** X is P% of what. P must not be 0. */
 export function findBase(xText: string, percentText: string): PercentOutcome {
   const parsed = fields(xText, percentText)
   if (parsed.status === "invalid") return { state: "error", error: "invalid" }

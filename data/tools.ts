@@ -35,19 +35,18 @@ import {
   Scissors,
   Mail,
   Map,
-  Mic,
   Percent,
   PiggyBank,
   Receipt,
   Scale,
-  ShieldAlert,
   Sigma,
   TrendingUp,
-  Zap,
 } from "lucide-react"
 import { translations } from "@/data/translations"
 import { imageHub, imageTools } from "@/data/image-tools/catalog"
 import { documentHub, documentTools } from "@/data/document-tools"
+import { textToolsHub, textTools } from "@/data/text-tools/catalog"
+import { productivityHub, productivityTools } from "@/data/productivity/catalog"
 import type { Tool } from "@/types"
 
 export const tools: Tool[] = [
@@ -79,15 +78,10 @@ export const tools: Tool[] = [
   ...imageTools,
   documentHub,
   ...documentTools,
-  {
-    id: "typing-speed-test",
-    href: "/typing-speed-test",
-    name: { en: "Typing Speed Test", bn: "টাইপিং গতি পরীক্ষা" },
-    description: { en: "Practice typing and measure your speed and accuracy.", bn: "টাইপিং অনুশীলন করুন এবং গতি ও নির্ভুলতা পরিমাপ করুন।" },
-    icon: Keyboard,
-    status: "available",
-    plan: [],
-  },
+  textToolsHub,
+  ...textTools,
+  productivityHub,
+  ...productivityTools,
   {
     id: "add-page-numbers", href: "/add-page-numbers", icon: FileDigit, status: "available",
     name: { en: translations.en["pageNumbers.name"], bn: translations.bn["pageNumbers.name"] },
@@ -430,15 +424,6 @@ export const tools: Tool[] = [
     plan: [],
   },
   {
-    id: "scam-checker",
-    href: "/scam-checker",
-    name: { en: "Job Scam Checker", bn: "Ã Â¦Â¸Ã Â§ÂÃ Â¦â€¢Ã Â§ÂÃ Â¦Â¯Ã Â¦Â¾Ã Â¦Â® Ã Â¦Å¡Ã Â§â€¡Ã Â¦â€¢Ã Â¦Â¾Ã Â¦Â°" },
-    description: { en: "Indicator-based risk assessment for job postings.", bn: "Ã Â¦Å¡Ã Â¦Â¾Ã Â¦â€¢Ã Â¦Â°Ã Â¦Â¿Ã Â¦Â° Ã Â¦Â¬Ã Â¦Â¿Ã Â¦Å“Ã Â§ÂÃ Â¦Å¾Ã Â¦Â¾Ã Â¦ÂªÃ Â¦Â¨Ã Â§â€¡Ã Â¦Â° Ã Â¦ÂÃ Â§ÂÃ Â¦ÂÃ Â¦â€¢Ã Â¦Â¿Ã Â¦Â° Ã Â¦â€¡Ã Â¦â„¢Ã Â§ÂÃ Â¦â€”Ã Â¦Â¿Ã Â¦Â¤-Ã Â¦Â­Ã Â¦Â¿Ã Â¦Â¤Ã Â§ÂÃ Â¦Â¤Ã Â¦Â¿Ã Â¦â€¢ Ã Â¦Â¯Ã Â¦Â¾Ã Â¦Å¡Ã Â¦Â¾Ã Â¦â€¡Ã Â¥Â¤" },
-    icon: ShieldAlert,
-    status: "available",
-    plan: [],
-  },
-  {
     id: "email-templates",
     href: "/email-templates",
     name: { en: "Professional Email Generator", bn: "Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â¦Â«Ã Â§â€¡Ã Â¦Â¶Ã Â¦Â¨Ã Â¦Â¾Ã Â¦Â² Ã Â¦â€¡Ã Â¦Â®Ã Â§â€¡Ã Â¦â€¡Ã Â¦Â² Ã Â¦Å“Ã Â§â€¡Ã Â¦Â¨Ã Â¦Â¾Ã Â¦Â°Ã Â§â€¡Ã Â¦Å¸Ã Â¦Â°" },
@@ -448,32 +433,19 @@ export const tools: Tool[] = [
     plan: [],
   },
   {
-    id: "voice-notes",
-    href: "/voice-notes",
-    name: { en: "Voice Notes & Transcription", bn: "Ã Â¦Â­Ã Â¦Â¯Ã Â¦Â¼Ã Â§â€¡Ã Â¦Â¸ Ã Â¦Â¨Ã Â§â€¹Ã Â¦Å¸ Ã Â¦â€œ Ã Â¦Å¸Ã Â§ÂÃ Â¦Â°Ã Â¦Â¾Ã Â¦Â¨Ã Â§ÂÃ Â¦Â¸Ã Â¦â€¢Ã Â§ÂÃ Â¦Â°Ã Â¦Â¿Ã Â¦ÂªÃ Â¦Â¶Ã Â¦Â¨" },
-    description: { en: "Speak and get text Ã¢â‚¬â€ processed entirely on your device.", bn: "Ã Â¦â€¢Ã Â¦Â¥Ã Â¦Â¾ Ã Â¦Â¬Ã Â¦Â²Ã Â§ÂÃ Â¦Â¨, Ã Â¦Â²Ã Â§â€¡Ã Â¦â€“Ã Â¦Â¾ Ã Â¦ÂªÃ Â¦Â¾Ã Â¦Â¨ Ã¢â‚¬â€ Ã Â¦Â¸Ã Â¦Â®Ã Â§ÂÃ Â¦ÂªÃ Â§â€šÃ Â¦Â°Ã Â§ÂÃ Â¦Â£ Ã Â¦â€ Ã Â¦ÂªÃ Â¦Â¨Ã Â¦Â¾Ã Â¦Â° Ã Â¦Â¡Ã Â¦Â¿Ã Â¦Â­Ã Â¦Â¾Ã Â¦â€¡Ã Â¦Â¸Ã Â§â€¡Ã Â¦â€¡ Ã Â¦ÂªÃ Â§ÂÃ Â¦Â°Ã Â¦Â¸Ã Â§â€¡Ã Â¦Â¸Ã Â¦Â¿Ã Â¦â€šÃ Â¥Â¤" },
-    icon: Mic,
+    id: "typing-speed-test",
     status: "available",
-    plan: [],
-  },
-  {
-    id: "productivity-extras",
-    status: "available",
-    href: "/productivity-extras",
-    name: { en: "Productivity Extras", bn: "প্রোডাক্টিভিটি এক্সট্রা" },
+    href: "/typing-speed-test",
+    name: { en: "Typing Speed Test", bn: "টাইপিং গতি পরীক্ষা" },
     description: {
-      en: "Practice typing and count or transform English and Bangla text.",
-      bn: "টাইপিং অনুশীলন করুন এবং ইংরেজি ও বাংলা লেখা গুনুন বা বদলান।",
+      en: "Practice typing and measure your speed and accuracy.",
+      bn: "টাইপিং অনুশীলন করুন এবং গতি ও নির্ভুলতা পরিমাপ করুন।",
     },
-    icon: Zap,
+    icon: Keyboard,
     plan: [
       {
         en: "60-second typing test with WPM, accuracy, and character counts.",
         bn: "৬০ সেকেন্ডের টাইপিং টেস্ট — WPM, নির্ভুলতা ও অক্ষর গণনা।",
-      },
-      {
-        en: "Word, character, and sentence counter with case conversion.",
-        bn: "শব্দ, অক্ষর ও বাক্য গণনা এবং কেস রূপান্তর।",
       },
     ],
   },

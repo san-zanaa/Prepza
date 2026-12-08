@@ -23,10 +23,6 @@ const titles: Record<LetterKind, { en: string; bn: string }> = {
   reference: { en: "Sample Reference Letter", bn: "নমুনা রেফারেন্স লেটার" },
 }
 
-/**
- * Fictional but realistic sample data for each letter type. Everything here is
- * invented on purpose, flagged as a sample, and meant to be replaced.
- */
 export function sampleLetter(kind: LetterKind, language: Language): Letter {
   const bn = language === "bn"
   const base = blankLetter(kind, language)

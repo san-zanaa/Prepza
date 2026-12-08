@@ -49,7 +49,6 @@ export async function withStudyLock<T>(
   key: string,
   action: () => T | Promise<T>
 ): Promise<T> {
-  // Serializes writes across tabs on browsers that support Web Locks.
   return navigator.locks ? navigator.locks.request(key, action) : action()
 }
 
