@@ -10,6 +10,7 @@ import { zipCreatorEn, zipCreatorBn } from "./zip-creator/translations"
 import { fileTypeDetectorEn, fileTypeDetectorBn } from "./file-type-detector/translations"
 import { fileSizeCheckerEn, fileSizeCheckerBn } from "./file-size-checker/translations"
 import { bulkRenamerEn, bulkRenamerBn } from "./bulk-file-renamer/translations"
+import { duplicateFinderEn, duplicateFinderBn } from "./duplicate-file-finder/translations"
 import type { Language } from "@/types"
 
 
@@ -26,6 +27,7 @@ export const en = {
   ...fileTypeDetectorEn,
   ...fileSizeCheckerEn,
   ...bulkRenamerEn,
+  ...duplicateFinderEn,
   "study.pomodoro.roundsBeforeLongBreak": "Focus rounds before a long break",
   "study.pomodoro.settingsRange": "Enter a whole number from {min} to {max}.",
   "study.pomodoro.settingsLoadError": "Could not load synced settings. Using the settings on this device.",
@@ -1874,6 +1876,7 @@ export const bn: Record<TranslationKey, string> = {
   ...fileTypeDetectorBn,
   ...fileSizeCheckerBn,
   ...bulkRenamerBn,
+  ...duplicateFinderBn,
   "study.pomodoro.roundsBeforeLongBreak": "দীর্ঘ বিরতির আগে পড়ার রাউন্ড",
   "study.pomodoro.settingsRange": "{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা লিখুন।",
   "study.pomodoro.settingsLoadError": "সিঙ্ক করা সেটিংস লোড করা যায়নি। এই ডিভাইসের সেটিংস ব্যবহার হচ্ছে।",

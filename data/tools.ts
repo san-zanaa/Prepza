@@ -44,6 +44,7 @@ import {
   TrendingUp,
   Archive,
   HardDrive,
+  Fingerprint,
 } from "lucide-react"
 import { translations } from "@/data/translations"
 import { imageHub, imageTools } from "@/data/image-tools/catalog"
@@ -522,6 +523,12 @@ export const tools: Tool[] = [
     id: "bulk-file-renamer", href: "/bulk-file-renamer", icon: PenLine, status: "available",
     name: { en: translations.en["bulkRenamer.name"], bn: translations.bn["bulkRenamer.name"] },
     description: { en: translations.en["bulkRenamer.description"], bn: translations.bn["bulkRenamer.description"] },
+    plan: [],
+  },
+  {
+    id: "duplicate-file-finder", href: "/duplicate-file-finder", icon: Fingerprint, status: "available",
+    name: { en: translations.en["duplicateFinder.name"], bn: translations.bn["duplicateFinder.name"] },
+    description: { en: translations.en["duplicateFinder.description"], bn: translations.bn["duplicateFinder.description"] },
     plan: [],
   },
   {
