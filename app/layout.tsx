@@ -1,23 +1,24 @@
 import type { Metadata } from "next"
-import { Inter, Noto_Sans_Bengali } from "next/font/google"
 import Script from "next/script"
 
+import "./fonts.css"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { PreferencesProvider } from "@/contexts/PreferencesContext"
-import { cn } from "@/lib/utils"
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-})
-
-const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ["bengali", "latin"],
-  variable: "--font-bengali",
-  display: "swap",
-})
+/**
+ * Fonts are self-hosted (see `app/fonts.css` and `/public/fonts`).
+ * `next/font/google` downloads its files from fonts.gstatic.com while
+ * compiling, and in Next 16 a single failed download makes Turbopack report
+ * "Module not found: @vercel/turbopack-next/internal/font/google/font",
+ * which 500s every route. Local files keep dev and builds deterministic.
+ * The most used subsets are preloaded so the first paint is not blocked.
+ */
+const fontPreloads = [
+  "/fonts/inter-latin.woff2",
+  "/fonts/noto-sans-bengali-bengali.woff2",
+  "/fonts/noto-sans-bengali-latin.woff2",
+]
 
 export const metadata: Metadata = {
   title: {
@@ -54,12 +55,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", inter.variable, notoSansBengali.variable)}
-    >
+    <html lang="en" suppressHydrationWarning className="antialiased">
       <body>
+        {fontPreloads.map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+            href={href}
+          />
+        ))}
         <Script id="prepza-preferences" strategy="beforeInteractive">
           {preferenceScript}
         </Script>

@@ -61,6 +61,13 @@
 
 /* Light theme (default) */
 :root {
+    /* Self-hosted font stacks — the faces themselves live in app/fonts.css.
+       Noto Sans Bengali is listed before the generic families so Bangla text
+       keeps its own face when one of these stacks is applied on its own. */
+    --font-sans:
+        "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+    --font-bengali:
+        "Noto Sans Bengali", "Inter", ui-sans-serif, system-ui, sans-serif;
     --background: #f7f8fc;
     --foreground: #171b2d;
     --card: #ffffff;

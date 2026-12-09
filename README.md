@@ -72,5 +72,6 @@ one clean dashboard — processed locally in the browser wherever possible.
 | Background removal | `@imgly/background-removal` (client-side, on-device model) |
 | Database   | MongoDB (Atlas)                           |
 | Themes     | next-themes                                |
+| Fonts      | Self-hosted Inter and Noto Sans Bengali (`app/fonts.css`, `/public/fonts`) — no runtime request to Google Fonts |
 | Deployment | Vercel (or any Node host)                  |
 
