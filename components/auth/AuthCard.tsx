@@ -14,17 +14,21 @@ import {
   CardHeader,
 } from "@/components/ui/card"
 import { useTranslations } from "@/contexts/PreferencesContext"
+import { getSocialCallbackErrorKey } from "@/lib/auth-errors"
 
 type AuthCardProps = {
   initialMode: "sign-in" | "sign-up"
   returnPath: string
   socialFailed?: boolean
+  /** `?error=` code Better Auth appended to the social callback URL. */
+  socialError?: string
 }
 
 export function AuthCard({
   initialMode,
   returnPath,
   socialFailed,
+  socialError,
 }: AuthCardProps) {
   const { t } = useTranslations()
   const [mode, setMode] = useState(initialMode)
@@ -45,7 +49,7 @@ export function AuthCard({
             role="alert"
             className="mb-3 rounded-lg bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
           >
-            {t("auth.socialFailed")}
+            {t(getSocialCallbackErrorKey(socialError))}
           </p>
         )}
         {mode === "sign-in" ? (

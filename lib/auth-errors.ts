@@ -32,3 +32,21 @@ export function getAuthErrorMessage(
 
   return fallback
 }
+
+/**
+ * Better Auth appends `?error=<code>` to the `errorCallbackURL` when the
+ * OAuth callback itself fails (see `errorCallbackURL` in SocialAuthOptions).
+ * Turns those machine-readable codes into a message the user can act on.
+ */
+export function getSocialCallbackErrorKey(code?: string | null): TranslationKey {
+  switch (code) {
+    case "account_not_linked":
+      return "auth.error.accountExistsPassword"
+    case "access_denied":
+      return "auth.error.signInCancelled"
+    case "oauth_provider_not_found":
+      return "auth.socialUnavailable"
+    default:
+      return "auth.socialFailed"
+  }
+}

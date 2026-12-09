@@ -13,14 +13,16 @@ export default async function SignInPage({
   searchParams: Promise<{
     next?: string | string[]
     social?: string | string[]
+    error?: string | string[]
   }>
 }) {
-  const { next, social } = await searchParams
+  const { next, social, error } = await searchParams
   return (
     <AuthCard
       initialMode="sign-in"
       returnPath={getAuthReturnPath(next)}
       socialFailed={social === "failed"}
+      socialError={typeof error === "string" ? error : undefined}
     />
   )
 }

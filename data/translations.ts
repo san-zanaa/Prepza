@@ -195,6 +195,9 @@ export const en = {
   "auth.continueGoogle": "Continue with Google",
   "auth.socialUnavailable": "This sign-in provider is currently unavailable. Choose another option.",
   "auth.socialFailed": "Social sign-in could not be completed. Try again.",
+  "auth.error.accountExistsPassword":
+    "An account with this email already exists. Sign in with your email and password instead.",
+  "auth.error.signInCancelled": "Sign-in was cancelled. Try again whenever you're ready.",
   "auth.signUp": "Create account",
   "auth.noAccount": "Don't have an account?",
   "auth.haveAccount": "Already have an account?",
@@ -2044,6 +2047,9 @@ export const bn: Record<TranslationKey, string> = {
   "auth.continueGoogle": "Google দিয়ে চালিয়ে যান",
   "auth.socialUnavailable": "এই সাইন ইন পদ্ধতিটি এখন চালু নেই। অন্য একটি উপায় বেছে নিন।",
   "auth.socialFailed": "সোশ্যাল সাইন ইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।",
+  "auth.error.accountExistsPassword":
+    "এই ইমেইল দিয়ে একটি অ্যাকাউন্ট ইতিমধ্যে আছে। ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করুন।",
+  "auth.error.signInCancelled": "সাইন ইন বাতিল করা হয়েছে। প্রস্তুত হলে আবার চেষ্টা করুন।",
   "auth.signUp": "অ্যাকাউন্ট তৈরি করুন",
   "auth.noAccount": "অ্যাকাউন্ট নেই?",
   "auth.haveAccount": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
