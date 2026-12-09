@@ -43,6 +43,7 @@ import {
   Sigma,
   TrendingUp,
   Archive,
+  HardDrive,
 } from "lucide-react"
 import { translations } from "@/data/translations"
 import { imageHub, imageTools } from "@/data/image-tools/catalog"
@@ -509,6 +510,12 @@ export const tools: Tool[] = [
     id: "file-type-detector", href: "/file-type-detector", icon: FileType2, status: "available",
     name: { en: translations.en["fileTypeDetector.name"], bn: translations.bn["fileTypeDetector.name"] },
     description: { en: translations.en["fileTypeDetector.description"], bn: translations.bn["fileTypeDetector.description"] },
+    plan: [],
+  },
+  {
+    id: "file-size-checker", href: "/file-size-checker", icon: HardDrive, status: "available",
+    name: { en: translations.en["fileSizeChecker.toolName"], bn: translations.bn["fileSizeChecker.toolName"] },
+    description: { en: translations.en["fileSizeChecker.description"], bn: translations.bn["fileSizeChecker.description"] },
     plan: [],
   },
   {
