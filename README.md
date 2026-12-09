@@ -14,7 +14,7 @@ one clean dashboard — processed locally in the browser wherever possible.
 ## Main features
 
 - **Authentication** — Better Auth with email and password, plus optional
-  Google, Apple, and GitHub sign-in through Prepza-Server.
+  Google sign-in through Prepza-Server.
 - **Home** — personalized greeting, global tool search, category
   browsing, recent and favourite tools stored on the device, and tips.
   Home and all tool pages are available to guests.

@@ -10,8 +10,6 @@ import { authClient } from "@/lib/auth-client"
 
 const providers = [
   { id: "google", label: "auth.continueGoogle" },
-  { id: "apple", label: "auth.continueApple" },
-  { id: "github", label: "auth.continueGitHub" },
 ] as const
 
 type SocialAuthOptionsProps = {
