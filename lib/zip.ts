@@ -59,13 +59,9 @@ export function sanitizeZipPath(rawPath: string): string | null {
       segments.pop()
       continue
     }
-    const isDriveLetter =
-      segments.length === 0 &&
-      segment.length === 2 &&
-      segment[1] === ":" &&
-      ((segment[0] >= "a" && segment[0] <= "z") ||
-        (segment[0] >= "A" && segment[0] <= "Z"))
-    if (isDriveLetter) return null
+    if (/[:<>"|?*\u007f]/.test(segment) || /[. ]$/.test(segment)) return null
+    const deviceName = segment.split(".")[0].replace(/[. ]+$/g, "").toUpperCase()
+    if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/.test(deviceName)) return null
     segments.push(segment)
   }
 

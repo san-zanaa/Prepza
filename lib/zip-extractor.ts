@@ -169,9 +169,28 @@ function assignUniquePaths(entries: ArchiveEntry[]): void {
   for (const entry of entries) {
     if (!entry.safePath) continue
     const kind = entry.isDirectory ? "dir" : "file"
-    const owner = owners.get(entry.safePath)
+    const segments = entry.safePath.split("/")
+    const parents: string[] = []
+    let unsafeParent = false
+    for (const segment of segments.slice(0, -1)) {
+      parents.push(segment)
+      const parentPath = parents.join("/")
+      const parentKey = parentPath.toLowerCase()
+      if (owners.get(parentKey) === "file") {
+        unsafeParent = true
+        break
+      }
+      if (!owners.has(parentKey)) owners.set(parentKey, "dir")
+    }
+    if (unsafeParent) {
+      entry.safePath = null
+      continue
+    }
+
+    const pathKey = entry.safePath.toLowerCase()
+    const owner = owners.get(pathKey)
     if (!owner) {
-      owners.set(entry.safePath, kind)
+      owners.set(pathKey, kind)
       continue
     }
     // The same folder listed twice is harmless: it is still one folder.
@@ -194,11 +213,11 @@ function claimUniquePath(
 
   let counter = 2
   let candidate = `${directory}${stem} (${counter})${extension}`
-  while (owners.has(candidate)) {
+  while (owners.has(candidate.toLowerCase())) {
     counter += 1
     candidate = `${directory}${stem} (${counter})${extension}`
   }
-  owners.set(candidate, kind)
+  owners.set(candidate.toLowerCase(), kind)
   return candidate
 }
 

@@ -61,6 +61,9 @@ test("sanitizeZipPath blocks Zip Slip, drive letters and control chars", () => {
   assert.equal(sanitizeZipPath("../../etc/passwd"), null)
   assert.equal(sanitizeZipPath("..\\..\\windows\\system32"), null)
   assert.equal(sanitizeZipPath("C:\\Windows\\evil.dll"), null)
+  assert.equal(sanitizeZipPath("C:relative.txt"), null)
+  assert.equal(sanitizeZipPath("folder/CON.txt"), null)
+  assert.equal(sanitizeZipPath("trailing-dot."), null)
   assert.equal(sanitizeZipPath("docs/../report.pdf"), "report.pdf")
   assert.equal(sanitizeZipPath("./folder/file.txt"), "folder/file.txt")
   assert.equal(sanitizeZipPath("notes/a\u0000.txt"), null)
@@ -155,6 +158,26 @@ test("duplicate paths extract under unique names without losing data", async () 
   const renamed = files.find((file) => file.path === "same (2).txt")
   assert.ok(renamed)
   assert.equal(decoder.decode(renamed.bytes), "second")
+
+  const caseCollisions = await makeRawZip(
+    ["Report.txt", "report.TXT"],
+    ["first case", "second case"]
+  )
+  const caseEntries = await readArchiveEntries(caseCollisions)
+  assert.deepEqual(
+    caseEntries.map((entry) => entry.safePath),
+    ["Report.txt", "report (2).TXT"]
+  )
+})
+
+test("rejects entries whose parent path is already a file", async () => {
+  const zip = await makeRawZip(["folder", "folder/file.txt"], ["file", "child"])
+  const entries = await readArchiveEntries(zip)
+
+  assert.equal(entries[0].safePath, "folder")
+  assert.equal(entries[1].safePath, null)
+  assert.equal(entries[1].extractable, false)
+  assert.equal(buildArchiveTree(entries).skipped.length, 1)
 })
 
 test("entries escaping the archive are skipped and never extracted", async () => {
