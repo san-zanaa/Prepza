@@ -5,6 +5,8 @@ import { cvSuiteEn, cvSuiteBn } from "./cv-suite/translations"
 import { examCountdownEn, examCountdownBn } from "./exam-countdown/translations"
 import { pdfSecurityToolsEn, pdfSecurityToolsBn } from "./pdf-security-tools/translations"
 import { assignmentEn, assignmentBn } from "./assignment-tracker/translations"
+import { zipExtractorEn, zipExtractorBn } from "./zip-extractor/translations"
+import { zipCreatorEn, zipCreatorBn } from "./zip-creator/translations"
 import type { Language } from "@/types"
 
 
@@ -16,6 +18,8 @@ export const en = {
   ...emailGeneratorEn,
   ...productivityExtrasEn,
   ...cvSuiteEn,
+  ...zipExtractorEn,
+  ...zipCreatorEn,
   "study.pomodoro.roundsBeforeLongBreak": "Focus rounds before a long break",
   "study.pomodoro.settingsRange": "Enter a whole number from {min} to {max}.",
   "study.pomodoro.settingsLoadError": "Could not load synced settings. Using the settings on this device.",
@@ -1859,6 +1863,8 @@ export const bn: Record<TranslationKey, string> = {
   ...emailGeneratorBn,
   ...productivityExtrasBn,
   ...cvSuiteBn,
+  ...zipExtractorBn,
+  ...zipCreatorBn,
   "study.pomodoro.roundsBeforeLongBreak": "দীর্ঘ বিরতির আগে পড়ার রাউন্ড",
   "study.pomodoro.settingsRange": "{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা লিখুন।",
   "study.pomodoro.settingsLoadError": "সিঙ্ক করা সেটিংস লোড করা যায়নি। এই ডিভাইসের সেটিংস ব্যবহার হচ্ছে।",

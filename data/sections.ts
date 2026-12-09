@@ -4,7 +4,6 @@ import {
   Coins,
   FileSignature,
   FileText,
-  Folder,
   GraduationCap,
   Image,
   Keyboard,
@@ -41,7 +40,7 @@ const sectionConfig = [
     label: { en: "Student Tools", bn: "ছাত্র টুলস" },
     description: { en: "Tools for everyday student work.", bn: "শিক্ষার্থীদের দৈনন্দিন কাজের টুল।" },
     icon: GraduationCap,
-    toolIds: ["study-planner", "exam-countdown", "assignment-tracker", "timetable-generator", "homework-tracker", "grade-tracker", "semester-planner"],
+    toolIds: ["study-planner", "exam-countdown", "assignment-tracker", "timetable-generator", "homework-tracker", "grade-tracker", "semester-planner", "zip-creator"],
   },
   {
     id: "personal",
@@ -114,13 +113,6 @@ const sectionConfig = [
     icon: Image,
     toolIds: [imageHub.id, "photo-maker"],
     subsections: imageToolGroups,
-  },
-  {
-    id: "file",
-    label: { en: "File & Utility", bn: "ফাইল ও ইউটিলিটি" },
-    description: { en: "Manage files and handle common file tasks.", bn: "ফাইল সাজান ও ফাইলের সাধারণ কাজ করুন।" },
-    icon: Folder,
-    toolIds: [],
   },
   {
     id: "document",

@@ -18,6 +18,7 @@ import {
   FileText,
   Keyboard,
   Files,
+  FileArchive,
   Minimize2,
   RotateCw,
   FileX2,
@@ -41,6 +42,7 @@ import {
   Scale,
   Sigma,
   TrendingUp,
+  Archive,
 } from "lucide-react"
 import { translations } from "@/data/translations"
 import { imageHub, imageTools } from "@/data/image-tools/catalog"
@@ -495,6 +497,18 @@ export const tools: Tool[] = [
     id: "study-planner", href: "/study-planner", icon: CalendarClock, status: "available",
     name: { en: translations.en["studyPlanner.name"], bn: translations.bn["studyPlanner.name"] },
     description: { en: translations.en["studyPlanner.description"], bn: translations.bn["studyPlanner.description"] },
+    plan: [],
+  },
+  {
+    id: "zip-extractor", href: "/zip-extractor", icon: FileArchive, status: "available",
+    name: { en: translations.en["zipExtractor.name"], bn: translations.bn["zipExtractor.name"] },
+    description: { en: translations.en["zipExtractor.description"], bn: translations.bn["zipExtractor.description"] },
+    plan: [],
+  },
+  {
+    id: "zip-creator", href: "/zip-creator", icon: Archive, status: "available",
+    name: { en: translations.en["zipCreator.name"], bn: translations.bn["zipCreator.name"] },
+    description: { en: translations.en["zipCreator.description"], bn: translations.bn["zipCreator.description"] },
     plan: [],
   },
 ]
