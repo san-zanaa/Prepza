@@ -120,7 +120,7 @@ const sectionConfig = [
     label: { en: "File & Utility Tools", bn: "ফাইল ও ইউটিলিটি টুলস" },
     description: { en: "Manage files and handle common file tasks.", bn: "ফাইল সাজান ও ফাইলের সাধারণ কাজ করুন।" },
     icon: Folder,
-    toolIds: ["zip-extractor", "zip-creator", "file-type-detector", "file-size-checker", "bulk-file-renamer", "duplicate-file-finder"],
+    toolIds: ["zip-extractor", "zip-creator", "file-type-detector", "file-size-checker", "bulk-file-renamer", "duplicate-file-finder", "random-number-generator"],
   },
   {
     id: "document",
