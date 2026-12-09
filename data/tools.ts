@@ -519,6 +519,12 @@ export const tools: Tool[] = [
     plan: [],
   },
   {
+    id: "bulk-file-renamer", href: "/bulk-file-renamer", icon: PenLine, status: "available",
+    name: { en: translations.en["bulkRenamer.name"], bn: translations.bn["bulkRenamer.name"] },
+    description: { en: translations.en["bulkRenamer.description"], bn: translations.bn["bulkRenamer.description"] },
+    plan: [],
+  },
+  {
     id: "zip-creator", href: "/zip-creator", icon: Archive, status: "available",
     name: { en: translations.en["zipCreator.name"], bn: translations.bn["zipCreator.name"] },
     description: { en: translations.en["zipCreator.description"], bn: translations.bn["zipCreator.description"] },
