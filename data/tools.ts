@@ -506,6 +506,12 @@ export const tools: Tool[] = [
     plan: [],
   },
   {
+    id: "file-type-detector", href: "/file-type-detector", icon: FileType2, status: "available",
+    name: { en: translations.en["fileTypeDetector.name"], bn: translations.bn["fileTypeDetector.name"] },
+    description: { en: translations.en["fileTypeDetector.description"], bn: translations.bn["fileTypeDetector.description"] },
+    plan: [],
+  },
+  {
     id: "zip-creator", href: "/zip-creator", icon: Archive, status: "available",
     name: { en: translations.en["zipCreator.name"], bn: translations.bn["zipCreator.name"] },
     description: { en: translations.en["zipCreator.description"], bn: translations.bn["zipCreator.description"] },
