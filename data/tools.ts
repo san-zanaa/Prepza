@@ -46,6 +46,7 @@ import {
   HardDrive,
   Fingerprint,
   Dices,
+  Ruler,
 } from "lucide-react"
 import { translations } from "@/data/translations"
 import { imageHub, imageTools } from "@/data/image-tools/catalog"
@@ -536,6 +537,12 @@ export const tools: Tool[] = [
     id: "random-number-generator", href: "/random-number-generator", icon: Dices, status: "available",
     name: { en: translations.en["randomNumber.name"], bn: translations.bn["randomNumber.name"] },
     description: { en: translations.en["randomNumber.description"], bn: translations.bn["randomNumber.description"] },
+    plan: [],
+  },
+  {
+    id: "unit-converter", href: "/unit-converter", icon: Ruler, status: "available",
+    name: { en: translations.en["unitConverter.name"], bn: translations.bn["unitConverter.name"] },
+    description: { en: translations.en["unitConverter.description"], bn: translations.bn["unitConverter.description"] },
     plan: [],
   },
   {
