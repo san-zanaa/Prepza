@@ -115,7 +115,9 @@ export const en = {
   "common.ready": "Ready to use",
 
   "nav.mainNavigation": "Main navigation",
-  "nav.dashboard": "Home",
+  "nav.home": "Home",
+  "nav.dashboard": "Dashboard",
+  "nav.tools": "Tools",
   "nav.focus": "Focus",
   "study.pomodoro.phases": "Pomodoro phases",
   "study.pomodoro.minutes": "Minutes",
@@ -1968,7 +1970,9 @@ export const bn: Record<TranslationKey, string> = {
   "common.ready": "ব্যবহারযোগ্য",
 
   "nav.mainNavigation": "প্রধান নেভিগেশন",
-  "nav.dashboard": "হোম",
+  "nav.home": "হোম",
+  "nav.dashboard": "ড্যাশবোর্ড",
+  "nav.tools": "টুলস",
   "nav.focus": "ফোকাস",
   "study.pomodoro.phases": "পোমোডোরোর পর্ব",
   "study.pomodoro.minutes": "মিনিট",

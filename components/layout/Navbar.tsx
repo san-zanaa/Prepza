@@ -7,6 +7,7 @@ import { useSyncExternalStore, useState } from "react"
 import {
   Check,
   ChevronDown,
+  GraduationCap,
   Languages,
   Loader2,
   LogOut,
@@ -19,8 +20,7 @@ import { ToolSearch } from "@/components/dashboard/ToolSearch"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { MenuItem, PopoverMenu } from "@/components/ui/popover-menu"
 import { usePreferences } from "@/contexts/PreferencesContext"
-import { tools } from "@/data/tools"
-import { translations, type TranslationKey } from "@/data/translations"
+import type { TranslationKey } from "@/data/translations"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 import type { Language, SessionUser } from "@/types"
@@ -30,20 +30,10 @@ type NavbarProps = {
   onOpenMenu: () => void
 }
 
-// Theme toggles between light and dark only.
-
 const languageOptions: { value: Language; labelKey: TranslationKey }[] = [
   { value: "en", labelKey: "settings.langEnglish" },
   { value: "bn", labelKey: "settings.langBangla" },
 ]
-
-function getPageTitle(pathname: string, language: Language): string {
-  if (pathname === "/") return translations[language]["nav.dashboard"]
-  if (pathname === "/focus") return translations[language]["nav.focus"]
-  const tool = tools.find((candidate) => candidate.href === pathname)
-  if (tool) return tool.name[language]
-  return "Prepza"
-}
 
 const emptySubscribe = () => () => {}
 const getClientMounted = () => true
@@ -68,7 +58,6 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
   const isDark = mounted && resolvedTheme === "dark"
   const ThemeIcon = isDark ? Sun : Moon
 
-  const title = getPageTitle(pathname, language)
   const initial = user?.name.trim().charAt(0).toUpperCase() || "U"
   const currentPath = search ? `${pathname}?${search}` : pathname
   const accountQuery =
@@ -93,13 +82,18 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
     }
   }
 
+  const navLinkClass = (active: boolean) =>
+    cn(
+      "inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary",
+      active
+        ? "bg-accent text-accent-foreground"
+        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+    )
+
+  const isHome = pathname === "/"
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-30 flex shrink-0 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur sm:px-5",
-        user ? "h-16" : "min-h-16 flex-wrap py-2 sm:flex-nowrap"
-      )}
-    >
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur sm:gap-3 sm:px-5">
       <button
         type="button"
         onClick={onOpenMenu}
@@ -109,14 +103,39 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
         <Menu className="size-5" aria-hidden />
       </button>
 
-      <h1 className="min-w-0 truncate text-base font-semibold tracking-tight sm:text-lg">
-        {title}
-      </h1>
+      {/* Logo */}
+      <Link
+        href="/"
+        className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+        aria-label="Prepza home"
+      >
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <GraduationCap className="size-5" aria-hidden />
+        </span>
+        <span className="hidden text-lg font-semibold tracking-tight sm:inline">
+          Prepza
+        </span>
+      </Link>
+
+      {/* Home & Dashboard */}
+      <nav aria-label={t("nav.mainNavigation")} className="hidden items-center gap-1 md:flex">
+        <Link href="/" aria-current={isHome ? "page" : undefined} className={navLinkClass(isHome)}>
+          {t("nav.home")}
+        </Link>
+        <Link href="/#all-tools-heading" className={navLinkClass(false)}>
+          {t("nav.dashboard")}
+        </Link>
+      </nav>
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <ToolSearch
-          className={cn("hidden w-56 lg:w-64", user ? "sm:block" : "md:block")}
-        />
+        <Link
+          href="/#all-tools-heading"
+          className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary sm:inline-flex"
+        >
+          {t("nav.tools")}
+        </Link>
+
+        <ToolSearch className="hidden w-52 md:block lg:w-64" />
 
         {/* Language */}
         <PopoverMenu
@@ -152,7 +171,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
           ))}
         </PopoverMenu>
 
-        {/* Theme */}
+        {/* Theme (dark / light) */}
         <Button
           variant="ghost"
           size="icon-lg"
@@ -163,7 +182,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
           <ThemeIcon className="size-4.5" aria-hidden />
         </Button>
 
-        {user && (
+        {user ? (
           <PopoverMenu
             className="min-w-[240px]"
             trigger={(props) => (
@@ -215,21 +234,12 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
               </p>
             ) : null}
           </PopoverMenu>
-        )}
-      </div>
-      {!user && (
-        <div className="flex w-full shrink-0 justify-end gap-2 sm:w-auto">
-          <Link
-            className={buttonVariants({ variant: "outline" })}
-            href={`/sign-in${accountQuery}`}
-          >
+        ) : (
+          <Link className={cn(buttonVariants(), "shrink-0")} href={`/sign-in${accountQuery}`}>
             {t("auth.signIn")}
           </Link>
-          <Link className={buttonVariants()} href={`/sign-up${accountQuery}`}>
-            {t("auth.signUp")}
-          </Link>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   )
 }
