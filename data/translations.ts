@@ -13,6 +13,7 @@ import { bulkRenamerEn, bulkRenamerBn } from "./bulk-file-renamer/translations"
 import { duplicateFinderEn, duplicateFinderBn } from "./duplicate-file-finder/translations"
 import { randomNumberGeneratorEn, randomNumberGeneratorBn } from "./random-number-generator/translations"
 import { unitConverterEn, unitConverterBn } from "./unit-converter/translations"
+import { homeHeroEn, homeHeroBn } from "./home-hero/translations"
 import type { Language } from "@/types"
 
 
@@ -32,6 +33,7 @@ export const en = {
   ...duplicateFinderEn,
   ...randomNumberGeneratorEn,
   ...unitConverterEn,
+  ...homeHeroEn,
   "study.pomodoro.roundsBeforeLongBreak": "Focus rounds before a long break",
   "study.pomodoro.settingsRange": "Enter a whole number from {min} to {max}.",
   "study.pomodoro.settingsLoadError": "Could not load synced settings. Using the settings on this device.",
@@ -1883,6 +1885,7 @@ export const bn: Record<TranslationKey, string> = {
   ...duplicateFinderBn,
   ...randomNumberGeneratorBn,
   ...unitConverterBn,
+  ...homeHeroBn,
   "study.pomodoro.roundsBeforeLongBreak": "দীর্ঘ বিরতির আগে পড়ার রাউন্ড",
   "study.pomodoro.settingsRange": "{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা লিখুন।",
   "study.pomodoro.settingsLoadError": "সিঙ্ক করা সেটিংস লোড করা যায়নি। এই ডিভাইসের সেটিংস ব্যবহার হচ্ছে।",

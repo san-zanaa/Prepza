@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { HomeHeroTransition } from "@/components/dashboard/HomeHeroTransition"
 import { HeroBanner } from "@/components/dashboard/HeroBanner"
 import { FavoriteTools } from "@/components/dashboard/FavoriteTools"
 import { RecentTools } from "@/components/dashboard/RecentTools"
@@ -28,7 +29,7 @@ export default async function DashboardPage({
   const displayName = user?.name.trim().split(/\s+/)[0]
 
   return (
-    <>
+    <HomeHeroTransition isSignedIn={Boolean(user)}>
       <div className="space-y-5">
         <HeroBanner userName={displayName} />
         <ToolSearch className="w-full sm:max-w-lg" />
@@ -40,6 +41,6 @@ export default async function DashboardPage({
       </div>
       <ToolsSection filter={selected} />
       <TipsSection />
-    </>
+    </HomeHeroTransition>
   )
 }
