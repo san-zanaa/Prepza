@@ -4,6 +4,7 @@ import Script from "next/script"
 import "./fonts.css"
 import "./globals.css"
 import { PondBackground } from "@/components/layout/PondBackground"
+import { DownloadProgressManager } from "@/components/shared/DownloadProgressManager"
 import { ThemeProvider } from "@/components/theme-provider"
 import { PreferencesProvider } from "@/contexts/PreferencesContext"
 
@@ -58,6 +59,7 @@ export default function RootLayout({
         <ThemeProvider>
           <PreferencesProvider>
             <PondBackground />
+            <DownloadProgressManager />
             {children}
           </PreferencesProvider>
         </ThemeProvider>

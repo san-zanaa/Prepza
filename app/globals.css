@@ -415,6 +415,57 @@ html {
     }
 }
 
+/* Native download links are already prepared files; indicate only that the
+   browser accepted the click, without claiming download completion. */
+a[download][data-prepza-download-state="loading"]::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 6px);
+    right: 8px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    animation: prepza-download-spin 700ms linear infinite;
+}
+
+a[download][data-prepza-download-state] {
+    position: relative;
+}
+
+a[download][data-prepza-download-state="started"]::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    font-size: 12px;
+    line-height: 1;
+}
+
+a[download][data-prepza-download-state="error"]::after {
+    content: "×";
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    line-height: 1;
+}
+
+@keyframes prepza-download-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a[download][data-prepza-download-state="loading"]::after {
+        animation: none;
+        border-right-color: currentColor;
+        opacity: 0.7;
+    }
+}
+
 /* Gentle scroll reveal used by homepage sections. */
 .reveal {
     opacity: 0;
