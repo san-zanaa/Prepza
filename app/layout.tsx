@@ -3,17 +3,11 @@ import Script from "next/script"
 
 import "./fonts.css"
 import "./globals.css"
+import { PondBackground } from "@/components/layout/PondBackground"
 import { ThemeProvider } from "@/components/theme-provider"
 import { PreferencesProvider } from "@/contexts/PreferencesContext"
 
-/**
- * Fonts are self-hosted (see `app/fonts.css` and `/public/fonts`).
- * `next/font/google` downloads its files from fonts.gstatic.com while
- * compiling, and in Next 16 a single failed download makes Turbopack report
- * "Module not found: @vercel/turbopack-next/internal/font/google/font",
- * which 500s every route. Local files keep dev and builds deterministic.
- * The most used subsets are preloaded so the first paint is not blocked.
- */
+
 const fontPreloads = [
   "/fonts/inter-latin.woff2",
   "/fonts/noto-sans-bengali-bengali.woff2",
@@ -29,10 +23,7 @@ export const metadata: Metadata = {
     "Prepza is a privacy-first preparation platform for students, graduates, and job seekers in Bangladesh — documents, calculators, career guidance, and productivity tools in one place.",
 }
 
-/**
- * Applies persisted language and text-size preferences before hydration
- * so the first paint already matches the user's choice.
- */
+
 const preferenceScript = `
 (function () {
   try {
@@ -71,7 +62,10 @@ export default function RootLayout({
           {preferenceScript}
         </Script>
         <ThemeProvider>
-          <PreferencesProvider>{children}</PreferencesProvider>
+          <PreferencesProvider>
+            <PondBackground />
+            {children}
+          </PreferencesProvider>
         </ThemeProvider>
       </body>
     </html>

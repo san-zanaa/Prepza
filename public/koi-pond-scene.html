@@ -344,6 +344,10 @@ void main() {
 
       let W = 1, H = 1, K = 1, S = 1, u = 1, GW = 1, GH = 1;
       let h, vl, mask, nrm, fish = [], T = 0, night = 0, tn = 0, rocks = [], dock = { w: 1, y0: 0, y1: 0 };
+      /* Scroll-driven camera: the host page sends a normalized progress value
+         (0 = top of page, 1 = bottom). We ease it and drift the scene so the
+         pond feels travelled through rather than static behind content. */
+      let cam = 0, camTarget = 0;
       let ptr = { x: -9e3, y: -9e3, t: -9e9 }, smPtr = { x: -9e3, y: -9e3, on: false };
 
       const sh = (t, s) => {
@@ -582,7 +586,8 @@ void main() {
             tone: R()
           };
         };
-        petals = Array.from({ length: 28 }, () => spawnPetal(true));
+        /* Fewer petals on small screens: the same atmosphere, less overdraw. */
+        petals = Array.from({ length: (innerWidth || 1440) < 768 ? 16 : 28 }, () => spawnPetal(true));
         petals.spawn = spawnPetal;
 
         fish = Array.from({ length: 7 }, (_, i) => {
@@ -877,6 +882,19 @@ void main() {
       });
       document.addEventListener('visibilitychange', syncAnimation);
 
+      /* Graceful fallback for a lost WebGL context (GPU reset, driver
+         switch, battery saver): hide the frozen canvas and make the frame
+         transparent so the stylesheet's themed pond gradient ? painted by
+         the host page behind this iframe ? carries the backdrop instead.
+         The 2D sakura and waterfall layers keep animating on top of it. */
+      let glLost = false;
+      cv.addEventListener('webglcontextlost', (event) => {
+        event.preventDefault();
+        glLost = true;
+        cv.style.opacity = '0';
+        document.body.style.background = 'transparent';
+      });
+
       function drawWaterfall(t) {
         sx.clearRect(0, 0, W, H);
         const yMid = wf.y, hh = wf.h, ww = wf.w, sp = wfSplash, d = night;
@@ -1015,6 +1033,15 @@ void main() {
         pt = now;
         T += dt;
         night += (tn - night) * Math.min(1, dt * 2.5);
+        cam += (camTarget - cam) * Math.min(1, dt * 3.2);
+        /* Hero (cam=0) = exact original pond composition. Scrolling gently
+           travels the camera; scale/overscan grows only with scroll so the
+           waterfall and original hero view stay unchanged at top. */
+        const driftY = cam * H * 0.1;
+        const driftX = Math.sin(cam * Math.PI) * W * 0.03;
+        const s = 1 + cam * 0.22;
+        cv.style.transform = `scale(${s.toFixed(4)}) translate(${(-driftX / K).toFixed(2)}px, ${(-driftY / K).toFixed(2)}px)`;
+        sakuraCv.style.transform = `scale(${(s + cam * 0.04).toFixed(4)}) translate(${(-driftX * 1.2 / K).toFixed(2)}px, ${(-driftY * 1.35 / K).toFixed(2)}px)`;
         wfSplash = Math.max(0, wfSplash - dt * 1.4);
 
         drop -= dt;

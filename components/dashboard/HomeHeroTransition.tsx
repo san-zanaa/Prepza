@@ -7,7 +7,6 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefO
 import { Languages, LogOut, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import { KoiPondScene } from "@/components/dashboard/KoiPondScene"
 import { Button } from "@/components/ui/button"
 import { usePreferences } from "@/contexts/PreferencesContext"
 import { localizeNumber } from "@/data/translations"
@@ -21,12 +20,10 @@ type HomeHeroTransitionProps = {
 
 function useHeroProgress(
   stage: RefObject<HTMLDivElement | null>,
-  sticky: RefObject<HTMLDivElement | null>,
-  onSceneActive: (active: boolean) => void
+  sticky: RefObject<HTMLDivElement | null>
 ) {
   useEffect(() => {
     let frame = 0
-    let previousSceneActive: boolean | null = null
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     function updateProgress() {
@@ -38,11 +35,6 @@ function useHeroProgress(
       const progress = motionPreference.matches
         ? 0
         : Math.min(1, Math.max(0, -stageElement.getBoundingClientRect().top / distance))
-      const sceneActive = !motionPreference.matches && progress < 1
-      if (sceneActive !== previousSceneActive) {
-        onSceneActive(sceneActive)
-        previousSceneActive = sceneActive
-      }
       stageElement.style.setProperty("--hero-clip", `${progress * 100}%`)
       stageElement.style.setProperty("--hero-scale", String(1 - progress * 0.035))
       stageElement.style.setProperty("--hero-copy-opacity", String(Math.max(0, 1 - progress * 1.45)))
@@ -64,7 +56,7 @@ function useHeroProgress(
       motionPreference.removeEventListener("change", scheduleUpdate)
       if (frame !== 0) window.cancelAnimationFrame(frame)
     }
-  }, [onSceneActive, stage, sticky])
+  }, [stage, sticky])
 }
 
 function LandingNavbar({ isSignedIn }: { isSignedIn: boolean }) {
@@ -131,6 +123,8 @@ function LandingNavbar({ isSignedIn }: { isSignedIn: boolean }) {
 
       <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
         <a href="#tools" onClick={browseTools} className="hero-nav-link">{t("homeHero.tools")}</a>
+        <Link href="/tools" className="hero-nav-link">{t("nav.categories")}</Link>
+        <a href="#faq" onClick={(e) => { const el = document.getElementById("faq"); if (!el) return; e.preventDefault(); window.history.pushState(null, "", "#faq"); el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setMenuOpen(false); }} className="hero-nav-link">{t("nav.faq")}</a>
         <Button type="button" variant="ghost" size="sm" onClick={toggleLanguage} aria-label={t("homeHero.language")} className="hero-glass-button">
           <Languages aria-hidden="true" />{language === "en" ? "বাংলা" : "EN"}
         </Button>
@@ -157,6 +151,8 @@ function LandingNavbar({ isSignedIn }: { isSignedIn: boolean }) {
         </Button>
         {menuOpen && <div className="hero-mobile-menu absolute top-[calc(100%-2px)] right-4 left-4 flex flex-col gap-1 rounded-2xl p-2 sm:left-auto sm:w-64">
           <a href="#tools" onClick={browseTools} className="hero-mobile-link">{t("homeHero.tools")}</a>
+          <Link href="/tools" onClick={() => setMenuOpen(false)} className="hero-mobile-link">{t("nav.categories")}</Link>
+          <a href="#faq" onClick={(e) => { const el = document.getElementById("faq"); if (!el) return; e.preventDefault(); window.history.pushState(null, "", "#faq"); el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setMenuOpen(false); }} className="hero-mobile-link">{t("nav.faq")}</a>
           <Link href={isSignedIn ? "#tools" : "/sign-in"} onClick={(event) => { if (isSignedIn) browseTools(event); else setMenuOpen(false) }} className="hero-mobile-link">
             {t(isSignedIn ? "homeHero.dashboard" : "homeHero.signIn")}
           </Link>
@@ -172,30 +168,10 @@ function LandingNavbar({ isSignedIn }: { isSignedIn: boolean }) {
 
 export function HomeHeroTransition({ isSignedIn, children }: HomeHeroTransitionProps) {
   const { t, language } = usePreferences()
-  const { resolvedTheme } = useTheme()
   const stage = useRef<HTMLDivElement>(null)
   const sticky = useRef<HTMLDivElement>(null)
-  const [sceneVisible, setSceneVisible] = useState(true)
-  const [sceneProgressActive, setSceneProgressActive] = useState(true)
-  const [reducedMotion, setReducedMotion] = useState(false)
 
-  useHeroProgress(stage, sticky, setSceneProgressActive)
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const updatePreference = () => setReducedMotion(preference.matches)
-    updatePreference()
-    preference.addEventListener("change", updatePreference)
-    return () => preference.removeEventListener("change", updatePreference)
-  }, [])
-
-  useEffect(() => {
-    const target = sticky.current
-    if (!target || !("IntersectionObserver" in window)) return
-    const observer = new IntersectionObserver(([entry]) => setSceneVisible(Boolean(entry?.isIntersecting)), { threshold: 0 })
-    observer.observe(target)
-    return () => observer.disconnect()
-  }, [])
+  useHeroProgress(stage, sticky)
 
   function browseTools(event: MouseEvent<HTMLAnchorElement>) {
     const section = document.getElementById("tools")
@@ -213,7 +189,6 @@ export function HomeHeroTransition({ isSignedIn, children }: HomeHeroTransitionP
       <div ref={stage} className="home-hero-scroll-stage">
         <div ref={sticky} className="home-hero-sticky">
           <div className="home-hero-scene">
-            <KoiPondScene resolvedTheme={resolvedTheme} visible={sceneVisible && sceneProgressActive && !reducedMotion} />
             <LandingNavbar isSignedIn={isSignedIn} />
             <section className="home-hero-copy" aria-labelledby="home-hero-title">
               <h1 id="home-hero-title" className="home-hero-title">

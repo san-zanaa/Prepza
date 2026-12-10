@@ -7,7 +7,6 @@ import { useSyncExternalStore, useState } from "react"
 import {
   Check,
   ChevronDown,
-  GraduationCap,
   Languages,
   Loader2,
   LogOut,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
+import { PrepzaLogo } from "@/components/layout/PrepzaLogo"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { MenuItem, PopoverMenu } from "@/components/ui/popover-menu"
 import { usePreferences } from "@/contexts/PreferencesContext"
@@ -82,23 +82,13 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
     }
   }
 
-  const navLinkClass = (active: boolean) =>
-    cn(
-      "inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary",
-      active
-        ? "bg-accent text-accent-foreground"
-        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-    )
-
-  const isHome = pathname === "/"
-
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur sm:gap-3 sm:px-5">
+    <header className="pond-navbar sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b px-3 sm:gap-3 sm:px-5">
       <button
         type="button"
         onClick={onOpenMenu}
         aria-label={t("nav.openMenu")}
-        className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
+        className="pond-control flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
       >
         <Menu className="size-5" aria-hidden />
       </button>
@@ -106,36 +96,22 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
       {/* Logo */}
       <Link
         href="/"
-        className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+        className="inline-flex shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
         aria-label="Prepza home"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <GraduationCap className="size-5" aria-hidden />
-        </span>
-        <span className="hidden text-lg font-semibold tracking-tight sm:inline">
-          Prepza
-        </span>
+        <PrepzaLogo className="w-20 rounded-lg bg-emerald-950 min-[360px]:w-24 sm:w-32" />
       </Link>
 
-      {/* Home & Dashboard */}
-      <nav aria-label={t("nav.mainNavigation")} className="hidden items-center gap-1 md:flex">
-        <Link href="/" aria-current={isHome ? "page" : undefined} className={navLinkClass(isHome)}>
-          {t("nav.home")}
-        </Link>
-        <Link href="/#all-tools-heading" className={navLinkClass(false)}>
-          {t("nav.dashboard")}
-        </Link>
-      </nav>
-
-      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+      <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
         <Link
-          href="/#all-tools-heading"
-          className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary sm:inline-flex"
+          href="/tools"
+          aria-current={pathname === "/tools" ? "page" : undefined}
+          className="pond-control hidden rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary sm:inline-flex"
         >
           {t("nav.tools")}
         </Link>
 
-        <ToolSearch className="hidden w-52 md:block lg:w-64" />
+        <ToolSearch className="hidden w-52 min-w-0 md:block lg:w-64" />
 
         {/* Language */}
         <PopoverMenu
@@ -146,6 +122,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
               size="icon-lg"
               aria-label={t("settings.language")}
               title={t("settings.language")}
+              className="pond-control"
               {...props}
             >
               <Languages className="size-4.5" aria-hidden />
@@ -177,6 +154,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
           size="icon-lg"
           aria-label={t("settings.theme")}
           title={t("settings.theme")}
+          className="pond-control"
           onClick={() => setTheme(isDark ? "light" : "dark")}
         >
           <ThemeIcon className="size-4.5" aria-hidden />
@@ -190,7 +168,7 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
                 type="button"
                 aria-label={t("profile.account")}
                 {...props}
-                className="flex items-center gap-1.5 rounded-full py-1 pr-1 pl-1 transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary sm:pl-1.5"
+                className="pond-control flex items-center gap-1.5 rounded-full py-1 pr-1 pl-1 transition-colors focus-visible:outline-2 focus-visible:outline-primary sm:pl-1.5"
               >
                 <span
                   aria-hidden
@@ -235,7 +213,10 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
             ) : null}
           </PopoverMenu>
         ) : (
-          <Link className={cn(buttonVariants(), "shrink-0")} href={`/sign-in${accountQuery}`}>
+          <Link
+            className={cn(buttonVariants(), "shrink-0 rounded-full px-3 sm:px-5")}
+            href={`/sign-in${accountQuery}`}
+          >
             {t("auth.signIn")}
           </Link>
         )}

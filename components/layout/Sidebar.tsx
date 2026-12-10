@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
 import { useId, useState, useSyncExternalStore } from "react"
 
+import { PrepzaLogo } from "@/components/layout/PrepzaLogo"
 import { workspaceGroup } from "@/data/navigation"
 import { sections as toolSections } from "@/data/sections"
 import type { Language, NavItem } from "@/types"
@@ -92,7 +93,7 @@ function SidebarLinks({
                 "focus-visible:outline-2 focus-visible:outline-primary",
                 collapsed && "lg:justify-center lg:px-0",
                 active
-                  ? "bg-accent font-semibold text-accent-foreground"
+                  ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -175,7 +176,7 @@ export function Sidebar({
       <aside
         aria-label={t("nav.mainNavigation")}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[296px] max-w-[calc(100vw-2rem)] flex-col border-r border-border bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:max-w-none lg:translate-x-0 lg:transition-[width]",
+          "fixed inset-y-0 left-0 z-50 flex w-[296px] max-w-[calc(100vw-2rem)] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:max-w-none lg:translate-x-0 lg:transition-[width]",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
           collapsed && "lg:w-[88px]"
         )}
@@ -190,31 +191,10 @@ export function Sidebar({
           <Link
             href="/"
             onClick={onCloseMobile}
-            className="flex min-w-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-primary"
+            aria-label="Prepza home"
+            className="inline-flex shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="size-5"
-                aria-hidden
-              >
-                <path d="M22 10 12 5 2 10l10 5 10-5Z" />
-                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
-              </svg>
-            </span>
-            <span
-              className={cn(
-                "truncate text-lg font-semibold tracking-tight",
-                collapsed && "lg:hidden"
-              )}
-            >
-              Prepza
-            </span>
+            <PrepzaLogo className="rounded-lg bg-emerald-950" compact={iconOnly} />
           </Link>
 
           <button
@@ -281,7 +261,7 @@ export function Sidebar({
                       "focus-visible:outline-2 focus-visible:outline-primary",
                       iconOnly && "justify-center px-0",
                       active
-                        ? "bg-accent font-semibold text-accent-foreground"
+                        ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >

@@ -21,11 +21,49 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
     )
   }, [ready, resolvedTheme, visible])
 
+  /**
+   * Reports scroll progress so the pond scene can drift its camera, giving
+   * the feel of travelling through one continuous environment.
+   */
   useEffect(() => {
     if (!ready) return
-    const target = frame.current?.parentElement
-    if (!target) return
-    const pointerTarget = target
+    let frameId = 0
+
+    function send() {
+      frameId = 0
+      const doc = document.documentElement
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, window.scrollY / max))
+      frame.current?.contentWindow?.postMessage(
+        { type: "prepza-koi-camera", progress },
+        "*"
+      )
+    }
+
+    function schedule() {
+      if (frameId !== 0) return
+      frameId = window.requestAnimationFrame(send)
+    }
+
+    schedule()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      if (frameId !== 0) window.cancelAnimationFrame(frameId)
+    }
+  }, [ready])
+
+  /**
+   * Pointer events are captured on `window` rather than on the layer that
+   * hosts the frame: the layer is `pointer-events: none`, so it never
+   * receives events itself, while every interaction above it still bubbles
+   * up to the window. Coordinates are remapped into the frame's own space
+   * so the koi react to the cursor wherever the user is on the page.
+   */
+  useEffect(() => {
+    if (!ready) return
 
     function sendPointer(kind: "pointermove" | "pointerdown", nx: number, ny: number) {
       frame.current?.contentWindow?.postMessage(
@@ -35,8 +73,8 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
     }
 
     function getNormalizedPoint(event: PointerEvent) {
-      const bounds = pointerTarget.getBoundingClientRect()
-      if (bounds.width === 0 || bounds.height === 0) return null
+      const bounds = frame.current?.getBoundingClientRect()
+      if (!bounds || bounds.width === 0 || bounds.height === 0) return null
       return {
         nx: Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width)),
         ny: Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height)),
@@ -46,10 +84,7 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
     function handlePointerMove(event: PointerEvent) {
       const point = getNormalizedPoint(event)
       if (!point) return
-      latestPointer.current = {
-        kind: "pointermove",
-        ...point,
-      }
+      latestPointer.current = { kind: "pointermove", ...point }
       if (pointerFrame.current !== 0) return
       pointerFrame.current = window.requestAnimationFrame(() => {
         pointerFrame.current = 0
@@ -67,13 +102,13 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
       frame.current?.contentWindow?.postMessage({ type: "prepza-koi-pointer", kind: "pointerleave" }, "*")
     }
 
-    pointerTarget.addEventListener("pointermove", handlePointerMove)
-    pointerTarget.addEventListener("pointerdown", handlePointerDown)
-    pointerTarget.addEventListener("pointerleave", handlePointerLeave)
+    window.addEventListener("pointermove", handlePointerMove, { passive: true })
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true })
+    window.addEventListener("blur", handlePointerLeave)
     return () => {
-      pointerTarget.removeEventListener("pointermove", handlePointerMove)
-      pointerTarget.removeEventListener("pointerdown", handlePointerDown)
-      pointerTarget.removeEventListener("pointerleave", handlePointerLeave)
+      window.removeEventListener("pointermove", handlePointerMove)
+      window.removeEventListener("pointerdown", handlePointerDown)
+      window.removeEventListener("blur", handlePointerLeave)
       if (pointerFrame.current !== 0) window.cancelAnimationFrame(pointerFrame.current)
       pointerFrame.current = 0
     }

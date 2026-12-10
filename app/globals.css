@@ -11,7 +11,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    --font-heading: var(--font-heading);
     --font-sans: var(--font-sans);
     --font-bengali: var(--font-bengali);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -59,95 +59,133 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light theme (default) */
+/* Light theme (day pond) — Pistachio palette */
 :root {
     /* Self-hosted font stacks — the faces themselves live in app/fonts.css.
        Noto Sans Bengali is listed before the generic families so Bangla text
-       keeps its own face when one of these stacks is applied on its own. */
+       keeps its own face when one of these stacks is applied on its own.
+       Fraunces is the editorial display face used for headings. */
     --font-sans:
-        "Inter", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+        "Plus Jakarta Sans", "Inter", "Noto Sans Bengali", ui-sans-serif,
+        system-ui, sans-serif;
     --font-bengali:
-        "Noto Sans Bengali", "Inter", ui-sans-serif, system-ui, sans-serif;
-    --background: #f7f8fc;
-    --foreground: #171b2d;
-    --card: #ffffff;
-    --card-foreground: #171b2d;
-    --popover: #ffffff;
-    --popover-foreground: #171b2d;
-    --primary: #6658e8;
-    --primary-hover: #5547d5;
-    --primary-foreground: #ffffff;
-    --secondary: #eef0f7;
-    --secondary-foreground: #171b2d;
-    --muted: #f1f3f9;
-    --muted-foreground: #59627a;
-    --brand: #5547d5;
-    --accent: #ecebfb;
-    --accent-foreground: #5547d5;
-    --destructive: #b4232e;
+        "Noto Sans Bengali", "Plus Jakarta Sans", "Inter", ui-sans-serif,
+        system-ui, sans-serif;
+    --font-heading:
+        "Fraunces", "Noto Sans Bengali", Georgia, "Times New Roman", serif;
+
+    /* Koi pond environment --------------------------------------------- */
+    /* Fallback water colour painted on <html>: it shows through whenever the
+       WebGL scene is unavailable (no context, context lost, slow load). */
+    --pond-water: #2f6a57;
+    --pond-fallback:
+        radial-gradient(
+            ellipse 120% 90% at 50% 0%,
+            #5f9f84 0%,
+            #2f6a57 55%,
+            #1f4a3d 100%
+        );
+    /* Light floating surfaces — minimal blur, readable and airy. */
+    --glass-blur: blur(6px) saturate(120%);
+    --glass-highlight: rgb(239 253 238 / 0.55);
+    --sheet: rgb(247 255 245 / 0.9);
+
+    /* Palette: #90CF8E Pistachio · #A7DCA5 Celadon · #C6EDC3 Tea green
+       #E4FDE1 Nyanza · #EFFDEE Honeydew */
+    --background: rgb(239 253 238 / 0.74); /* Honeydew */
+    --foreground: #173628;
+    --card: rgb(255 255 255 / 0.88);
+    --card-foreground: #173628;
+    --popover: rgb(239 253 238 / 0.97);
+    --popover-foreground: #173628;
+    --primary: #90CF8E; /* Pistachio */
+    --primary-hover: #7FBE7D;
+    --primary-foreground: #10301e;
+    --secondary: rgb(198 237 195 / 0.66); /* Tea green */
+    --secondary-foreground: #1a3f2f;
+    --muted: rgb(228 253 225 / 0.76); /* Nyanza */
+    --muted-foreground: #3f6654;
+    --brand: #3f8f5f;
+    --accent: rgb(167 220 165 / 0.42); /* Celadon */
+    --accent-foreground: #1f5a40;
+    --destructive: #c2453a;
     --destructive-foreground: #ffffff;
-    --success: #10b981;
-    --positive: #087350;
-    --border: #e7e9f0;
-    --input: #dde1ec;
-    --ring: #6658e8;
-    --chart-1: #6658e8;
-    --chart-2: #10b981;
-    --chart-3: #f59e0b;
-    --chart-4: #3b82f6;
-    --chart-5: #ec4899;
-    --radius: 0.75rem;
-    --sidebar: #ffffff;
-    --sidebar-foreground: #171b2d;
-    --sidebar-primary: #6658e8;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #eef0f7;
-    --sidebar-accent-foreground: #171b2d;
-    --sidebar-border: #e7e9f0;
-    --sidebar-ring: #6658e8;
+    --success: #5ea86a;
+    --positive: #4f9a60;
+    --border: rgb(63 122 83 / 0.18);
+    --input: rgb(63 122 83 / 0.26);
+    --ring: #90CF8E;
+    --chart-1: #90CF8E;
+    --chart-2: #A7DCA5;
+    --chart-3: #5ea86a;
+    --chart-4: #C6EDC3;
+    --chart-5: #3f8f5f;
+    --radius: 0.85rem;
+    --sidebar: rgb(239 253 238 / 0.86);
+    --sidebar-foreground: #173628;
+    --sidebar-primary: #90CF8E;
+    --sidebar-primary-foreground: #10301e;
+    --sidebar-accent: rgb(198 237 195 / 0.58);
+    --sidebar-accent-foreground: #1a3f2f;
+    --sidebar-border: rgb(63 122 83 / 0.18);
+    --sidebar-ring: #90CF8E;
     --shadow-card:
-        0 1px 2px rgb(23 27 45 / 0.05), 0 4px 16px rgb(23 27 45 / 0.04);
+        0 2px 6px rgb(31 74 56 / 0.06), 0 16px 36px rgb(31 74 56 / 0.1);
+    /* Readable ink for text that sits directly on the water. */
+    --pond-ink-shadow: 0 1px 14px rgb(12 40 30 / 0.52);
 }
 
+/* Night pond — deep forest version of the pistachio palette */
 .dark {
-    --background: #11131d;
-    --foreground: #f4f5fa;
-    --card: #191c29;
-    --card-foreground: #f4f5fa;
-    --popover: #191c29;
-    --popover-foreground: #f4f5fa;
-    --primary: #6658e8;
-    --primary-hover: #7c71f0;
-    --primary-foreground: #ffffff;
-    --secondary: #232736;
-    --secondary-foreground: #f4f5fa;
-    --muted: #1f2333;
-    --muted-foreground: #a9b1c7;
-    --brand: #b3aaff;
-    --accent: #262b3d;
-    --accent-foreground: #f4f5fa;
-    --destructive: #ff969a;
+    --pond-water: #163a30;
+    --pond-fallback:
+        radial-gradient(
+            ellipse 120% 90% at 50% 0%,
+            #2a5f4f 0%,
+            #163a30 55%,
+            #0f2922 100%
+        );
+    --background: rgb(14 28 24 / 0.74);
+    --foreground: #EFFDEE; /* Honeydew */
+    --card: rgb(20 40 34 / 0.76);
+    --card-foreground: #EFFDEE;
+    --popover: rgb(16 32 27 / 0.96);
+    --popover-foreground: #EFFDEE;
+    --primary: #90CF8E; /* Pistachio */
+    --primary-hover: #A7DCA5; /* Celadon */
+    --primary-foreground: #102a1d;
+    --secondary: rgb(63 110 90 / 0.62);
+    --secondary-foreground: #E4FDE1; /* Nyanza */
+    --muted: rgb(30 56 47 / 0.74);
+    --muted-foreground: #C6EDC3; /* Tea green */
+    --brand: #A7DCA5;
+    --accent: rgb(167 220 165 / 0.2); /* Celadon tint */
+    --accent-foreground: #E4FDE1;
+    --destructive: #ff9690;
     --destructive-foreground: #ffffff;
-    --success: #34d399;
-    --positive: #6ee7b7;
-    --border: #2b3041;
-    --input: #363c51;
-    --ring: #8b81f5;
-    --chart-1: #8b81f5;
-    --chart-2: #34d399;
-    --chart-3: #fbbf24;
-    --chart-4: #60a5fa;
-    --chart-5: #f472b6;
-    --sidebar: #191c29;
-    --sidebar-foreground: #f4f5fa;
-    --sidebar-primary: #6658e8;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #232736;
-    --sidebar-accent-foreground: #f4f5fa;
-    --sidebar-border: #2b3041;
-    --sidebar-ring: #8b81f5;
+    --success: #90CF8E;
+    --positive: #A7DCA5;
+    --border: rgb(198 237 195 / 0.2);
+    --input: rgb(198 237 195 / 0.28);
+    --ring: #90CF8E;
+    --chart-1: #90CF8E;
+    --chart-2: #A7DCA5;
+    --chart-3: #C6EDC3;
+    --chart-4: #E4FDE1;
+    --chart-5: #EFFDEE;
+    --sidebar: rgb(16 34 28 / 0.84);
+    --sidebar-foreground: #EFFDEE;
+    --sidebar-primary: #90CF8E;
+    --sidebar-primary-foreground: #102a1d;
+    --sidebar-accent: rgb(63 110 90 / 0.72);
+    --sidebar-accent-foreground: #E4FDE1;
+    --sidebar-border: rgb(198 237 195 / 0.2);
+    --sidebar-ring: #90CF8E;
     --shadow-card:
-        0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+        0 1px 2px rgb(0 0 0 / 0.28), 0 12px 32px rgb(0 0 0 / 0.3);
+    --pond-ink-shadow: 0 1px 14px rgb(0 12 8 / 0.72);
+    --glass-highlight: rgb(228 253 225 / 0.2);
+    --sheet: rgb(16 34 28 / 0.8);
 }
 
 /* High contrast theme: maximum legibility, heavy borders. */
@@ -189,6 +227,297 @@
     --sidebar-border: #000000;
     --sidebar-ring: #4338ca;
     --shadow-card: 0 0 0 1px #000000, 0 2px 8px rgb(0 0 0 / 0.2);
+    /* High contrast keeps the pond visible but renders every surface fully
+       opaque and unblurred so legibility is never traded for atmosphere. */
+    --glass-blur: none;
+    --pond-ink-shadow: none;
+    --glass-highlight: transparent;
+    --sheet: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Site-wide koi pond backdrop
+   --------------------------------------------------------------------------
+   One fixed layer lives in the root layout and sits behind every route, so
+   the pond reads as a single continuous environment instead of a per-page
+   background image. Content is raised above it with `position: relative`
+   + `z-index` on the app shell; the layer itself never takes pointer
+   events, so scrolling, forms and navigation are untouched.
+   -------------------------------------------------------------------------- */
+
+/* Fallback water painted on the root: the propagated root background covers
+   the whole canvas and never scrolls, so no `background-attachment: fixed`
+   (which iOS Safari handles poorly). */
+html {
+    background-color: var(--pond-water);
+    background-image: var(--pond-fallback);
+}
+
+/* Design-system classes stay in the components layer so Tailwind utilities
+   (published in the later `utilities` layer) can still override them on a
+   per-element basis — an active category card keeping `bg-accent`, for
+   example. */
+@layer components {
+
+.pond-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--pond-fallback);
+}
+
+.pond-background > iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+/* Sits between the water and the UI. Day mode brightens the pond and lifts
+   the top edge so navigation stays readable; night mode deepens the water
+   and adds a soft moonlit bloom. High contrast flattens it to a sheet. */
+.pond-veil {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse 78% 64% at 50% 38%,
+            rgb(255 255 255 / 0.18) 0%,
+            rgb(255 255 255 / 0) 72%
+        ),
+        linear-gradient(
+            180deg,
+            rgb(6 28 38 / 0.42) 0%,
+            rgb(6 28 38 / 0.08) 20%,
+            rgb(6 28 38 / 0.04) 55%,
+            rgb(6 28 38 / 0.3) 100%
+        );
+}
+
+.dark .pond-veil {
+    background:
+        radial-gradient(
+            ellipse 52% 42% at 72% 16%,
+            rgb(146 197 255 / 0.16) 0%,
+            rgb(146 197 255 / 0) 68%
+        ),
+        linear-gradient(
+            180deg,
+            rgb(2 10 20 / 0.58) 0%,
+            rgb(2 10 20 / 0.3) 28%,
+            rgb(2 10 20 / 0.34) 100%
+        );
+}
+
+.high-contrast .pond-veil {
+    background: rgb(255 255 255 / 0.94);
+}
+
+/* Printing must never lay the pond (or its fallback gradient) over a
+   document — every print path, CV or otherwise, gets clean white paper. */
+@media print {
+    .pond-background,
+    .dashboard-pond::before {
+        display: none !important;
+    }
+
+    html {
+        background: #ffffff !important;
+        background-image: none !important;
+    }
+}
+
+/* Frosted glass for every surface painted with these background utilities.
+   Declared once here so the whole application — navbar, sidebar, menus and
+   all ~200 tool panels — inherits the treatment without touching call
+   sites. `--glass-blur` collapses to `none` in high contrast mode. */
+.bg-surface,
+.bg-sidebar,
+.bg-popover {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* The translucent tray that carries a tool workspace above the water. */
+.pond-sheet {
+    background: var(--sheet);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-card);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* Frosted cards let the pond show through the tint and top highlight. */
+.pond-card {
+    position: relative;
+    background-color: rgb(239 253 238 / 0.52);
+    background-image: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0.38) 0%,
+        rgb(228 253 225 / 0.13) 45%,
+        rgb(198 237 195 / 0.05) 100%
+    );
+    border: 1px solid rgb(167 220 165 / 0.55);
+    border-radius: var(--radius-xl);
+    box-shadow:
+        0 10px 30px rgb(18 52 40 / 0.14),
+        0 1px 2px rgb(18 52 40 / 0.06),
+        inset 0 1px 0 rgb(255 255 255 / 0.7);
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    backdrop-filter: blur(12px) saturate(125%);
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+.dark .pond-card {
+    background-color: rgb(18 44 37 / 0.58);
+    background-image: linear-gradient(
+        180deg,
+        rgb(228 253 225 / 0.1) 0%,
+        rgb(228 253 225 / 0.01) 46%
+    );
+    border-color: rgb(167 220 165 / 0.22);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.24), inset 0 1px 0 rgb(228 253 225 / 0.1);
+}
+
+.high-contrast .pond-card {
+    background: var(--card);
+    border-color: var(--border);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.pond-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    box-shadow:
+        0 2px 4px rgb(6 28 38 / 0.06),
+        0 18px 40px rgb(6 28 38 / 0.16);
+}
+
+.pond-card-interactive:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pond-card,
+    .pond-card-interactive:hover {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Gentle scroll reveal used by homepage sections. */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@keyframes pond-float {
+    0%, 100% { translate: 0 0px; }
+    50% { translate: 0 -8px; }
+}
+
+@keyframes pond-float-soft {
+    0%, 100% { translate: 0 0px; }
+    50% { translate: 0 -5px; }
+}
+
+.pond-float {
+    animation: pond-float 6.5s ease-in-out infinite;
+    will-change: translate;
+}
+
+.pond-float-soft {
+    animation: pond-float-soft 7.5s ease-in-out infinite;
+    will-change: translate;
+}
+
+.pond-float-delay-1 { animation-delay: 0.4s; }
+.pond-float-delay-2 { animation-delay: 0.8s; }
+.pond-float-delay-3 { animation-delay: 1.2s; }
+.pond-float-delay-4 { animation-delay: 1.6s; }
+.pond-float-delay-5 { animation-delay: 2s; }
+
+.pond-card-interactive:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .pond-float,
+    .pond-float-soft {
+        animation: none !important;
+        translate: 0 0 !important;
+    }
+}
+
+
+/* Text that sits directly on the water instead of on a panel. */
+.pond-ink {
+    text-shadow: var(--pond-ink-shadow);
+}
+
+/* Editorial display type: Fraunces with a gentle optical-size + softness
+   setting, matching the reference hero. Bangla falls back to Noto Sans
+   Bengali through --font-heading. */
+.display-type {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 45;
+    letter-spacing: -0.015em;
+}
+
+}
+
+/* Frosted navigation with the same accents as the sidebar. */
+.pond-navbar {
+    background-color: var(--sidebar);
+    background-color: color-mix(in srgb, var(--sidebar) 80%, transparent);
+    border-bottom-color: var(--sidebar-border);
+    color: var(--sidebar-foreground);
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    backdrop-filter: blur(12px) saturate(125%);
+}
+
+.high-contrast .pond-navbar {
+    background-color: var(--sidebar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.pond-navbar .pond-control {
+    color: inherit;
+}
+
+.pond-navbar .pond-control:hover,
+.pond-navbar .pond-control:focus-visible,
+.pond-navbar .pond-control[aria-expanded="true"],
+.pond-navbar .pond-control[aria-current="page"] {
+    background-color: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
 }
 
 /* Full-screen landing scene and its scroll-linked handoff to the dashboard. */
@@ -220,20 +549,12 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: #1b5e68;
+    /* The site-wide pond layer supplies the water behind the hero. */
+    background: transparent;
     clip-path: inset(0 0 var(--hero-clip, 0%) 0 round 0 0 28px 28px);
     transform: scale(var(--hero-scale, 1));
     transform-origin: center top;
     will-change: clip-path, transform;
-}
-
-.home-hero-scene iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    pointer-events: none;
 }
 
 .hero-nav-link {
@@ -311,9 +632,12 @@
     width: 100%;
     margin: 0 0 14px;
     max-width: 90vw;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.06;
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 45;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
 }
 
 .home-hero-title-top,
@@ -423,7 +747,50 @@
     min-height: 100svh;
     margin-top: -100vh;
     margin-top: -100svh;
+}
+
+.dashboard-pond {
+    --sheet: var(--background);
+}
+
+:root:not(.dark, .high-contrast) .dashboard-pond {
+    --sheet: rgb(239 253 238 / 0.55);
+}
+
+:root:not(.dark, .high-contrast) .dashboard-pond #main-content {
+    --card: rgb(239 253 238 / 0.64);
+}
+
+:root:not(.dark, .high-contrast) :is(.dashboard-pond #main-content, .home-dashboard-overlap .pond-card) {
+    --muted-foreground: #243e32;
+    --brand: #1b432e;
+}
+
+/* Share the pond tint between the homepage content and the tool workspace. */
+:is(.home-dashboard-overlap, .dashboard-pond)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgb(239 253 238 / 0.26);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+.home-dashboard-overlap::before {
+    mask-image: linear-gradient(to bottom, transparent, #000 7rem);
+}
+
+.dark :is(.home-dashboard-overlap, .dashboard-pond)::before {
+    background: rgb(6 18 14 / 0.26);
+}
+
+.high-contrast :is(.home-dashboard-overlap, .dashboard-pond)::before {
     background: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    mask-image: none;
 }
 
 @media (max-width: 640px) {
@@ -495,6 +862,15 @@
       var(--font-sans), var(--font-bengali), ui-sans-serif, system-ui,
       sans-serif;
     text-rendering: optimizeLegibility;
+  }
+  /* Editorial page titles: Fraunces carries the display voice of the site,
+     Bangla titles fall back to Noto Sans Bengali via --font-heading. Body
+     copy, navigation and controls stay on Plus Jakarta Sans. */
+  h1 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 45;
+    letter-spacing: -0.015em;
   }
   :focus-visible {
     outline: 2px solid var(--ring);

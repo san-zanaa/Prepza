@@ -41,14 +41,18 @@ export function HeroBanner({ userName }: HeroBannerProps) {
   ]
 
   return (
-    <section className="rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)]">
-      <div className="px-5 py-6 sm:px-8 sm:py-8">
+    <section className="pond-card pond-float-soft overflow-hidden">
+      <div className="relative px-5 py-6 sm:px-8 sm:py-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,rgba(144,207,142,0.18),transparent)]"
+        />
         <p className="text-sm font-medium text-brand" suppressHydrationWarning>
           {userName
             ? `${t(greetingKey)}, ${userName}`
             : t("dashboard.greeting.guest")}
         </p>
-        <h2 className="mt-2 text-2xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl">
+        <h2 className="display-type mt-2 max-w-3xl text-2xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl">
           {t("dashboard.tagline")}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
@@ -56,14 +60,14 @@ export function HeroBanner({ userName }: HeroBannerProps) {
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-b-2xl border-t border-border bg-border sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 border-t border-border/80 px-5 py-5 sm:grid-cols-4 sm:px-8">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="min-w-0 bg-background px-5 py-4 sm:px-8"
+            className="min-w-0 rounded-xl border border-border/70 bg-white/45 px-4 py-3 backdrop-blur-[2px] dark:bg-white/5"
           >
-            <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-            <dd className="mt-1 text-lg font-semibold tracking-tight">
+            <dt className="text-xs font-medium text-muted-foreground">{stat.label}</dt>
+            <dd className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
               {stat.value}
             </dd>
           </div>

@@ -14,6 +14,7 @@ import { duplicateFinderEn, duplicateFinderBn } from "./duplicate-file-finder/tr
 import { randomNumberGeneratorEn, randomNumberGeneratorBn } from "./random-number-generator/translations"
 import { unitConverterEn, unitConverterBn } from "./unit-converter/translations"
 import { homeHeroEn, homeHeroBn } from "./home-hero/translations"
+import { siteEn, siteBn } from "./site/translations"
 import type { Language } from "@/types"
 
 
@@ -34,6 +35,7 @@ export const en = {
   ...randomNumberGeneratorEn,
   ...unitConverterEn,
   ...homeHeroEn,
+  ...siteEn,
   "study.pomodoro.roundsBeforeLongBreak": "Focus rounds before a long break",
   "study.pomodoro.settingsRange": "Enter a whole number from {min} to {max}.",
   "study.pomodoro.settingsLoadError": "Could not load synced settings. Using the settings on this device.",
@@ -164,6 +166,7 @@ export const en = {
   "dashboard.toolCountOne": "1 tool",
   "dashboard.toolCountMany": "{count} tools",
   "dashboard.recentTitle": "Recently used",
+  "dashboard.recentEmpty": "Tools you open will appear here.",
   "dashboard.quickTitle": "Quick access",
   "dashboard.quickSubtitle": "Handy shortcuts to the most-used tools.",
   "dashboard.tipsTitle": "Helpful tips",
@@ -1889,6 +1892,7 @@ export const bn: Record<TranslationKey, string> = {
   ...randomNumberGeneratorBn,
   ...unitConverterBn,
   ...homeHeroBn,
+  ...siteBn,
   "study.pomodoro.roundsBeforeLongBreak": "দীর্ঘ বিরতির আগে পড়ার রাউন্ড",
   "study.pomodoro.settingsRange": "{min} থেকে {max} পর্যন্ত একটি পূর্ণসংখ্যা লিখুন।",
   "study.pomodoro.settingsLoadError": "সিঙ্ক করা সেটিংস লোড করা যায়নি। এই ডিভাইসের সেটিংস ব্যবহার হচ্ছে।",
@@ -2019,6 +2023,7 @@ export const bn: Record<TranslationKey, string> = {
   "dashboard.toolCountOne": "১ টি টুল",
   "dashboard.toolCountMany": "{count} টি টুল",
   "dashboard.recentTitle": "সাম্প্রতিক ব্যবহৃত",
+  "dashboard.recentEmpty": "আপনি যে টুলগুলো খুলবেন, সেগুলো এখানে দেখা যাবে।",
   "dashboard.quickTitle": "কুইক অ্যাকাসেস",
   "dashboard.quickSubtitle": "বেশি ব্যবহৃত টুলের সুবিধাজনক শর্টকাট।",
   "dashboard.tipsTitle": "সহায় টিপস",

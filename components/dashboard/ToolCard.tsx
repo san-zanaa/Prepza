@@ -33,7 +33,7 @@ export function ToolCard({ tool, headingLevel = 3 }: ToolCardProps) {
     <div className="relative">
       <Link
         href={tool.href}
-        className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary"
+        className="pond-card pond-card-interactive pond-float-soft group flex h-full flex-col gap-4 p-5"
       >
         <div className="flex items-start justify-between gap-3">
           <span

@@ -19,7 +19,7 @@ export function TipsSection() {
     <section aria-labelledby="tips-heading" className="flex flex-col gap-4">
       <div className="flex items-center gap-2">
         <Lightbulb className="size-4.5 text-muted-foreground" aria-hidden />
-        <h2 id="tips-heading" className="text-lg font-semibold">
+        <h2 id="tips-heading" className="display-type text-lg font-semibold">
           {t("dashboard.tipsTitle")}
         </h2>
       </div>
@@ -27,7 +27,7 @@ export function TipsSection() {
         {tipKeys.map((key) => (
           <li
             key={key}
-            className="flex items-start gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 text-sm leading-relaxed text-muted-foreground"
+            className="pond-card pond-float-soft flex items-start gap-3 px-4 py-3.5 text-sm leading-relaxed text-muted-foreground"
           >
             <span
               aria-hidden
