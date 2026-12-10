@@ -1,10 +1,10 @@
 import Image from "next/image"
 
-import logo from "@/public/brand/prepza-pond-logo.png"
+import logo from "@/public/assets/logo.png"
 
 export function PrepzaLogo() {
   return (
-    <span className="flex h-9 w-full items-center overflow-hidden rounded-lg bg-emerald-950">
+    <span className="flex h-8 w-full items-center self-center overflow-hidden">
       <Image
         src={logo}
         alt=""

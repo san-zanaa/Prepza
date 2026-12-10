@@ -64,18 +64,18 @@ export function HowItWorks() {
 
       <div className="relative">
         {/* Desktop connecting path */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-[10%] top-[7.5rem] hidden lg:block">
+        <div aria-hidden className="pointer-events-none absolute inset-x-[10%] top-[7.5rem] hidden text-[#245c3d]/45 dark:text-[#b9e6bd]/45 lg:block">
           <svg viewBox="0 0 1000 120" className="h-24 w-full" fill="none">
             <path
               d="M20 70 C 180 10, 320 130, 500 68 S 820 10, 980 62"
-              stroke="rgba(144,207,142,0.45)"
+              stroke="currentColor"
               strokeWidth="2.5"
               strokeDasharray="8 10"
               strokeLinecap="round"
             />
-            <circle cx="20" cy="70" r="5" fill="#90CF8E" />
-            <circle cx="500" cy="68" r="5" fill="#A7DCA5" />
-            <circle cx="980" cy="62" r="5" fill="#90CF8E" />
+            <circle cx="20" cy="70" r="5" fill="currentColor" />
+            <circle cx="500" cy="68" r="5" fill="currentColor" />
+            <circle cx="980" cy="62" r="5" fill="currentColor" />
           </svg>
         </div>
 
@@ -88,16 +88,16 @@ export function HowItWorks() {
                 {index < steps.length - 1 ? (
                   <div
                     aria-hidden
-                    className="absolute top-16 left-8 -z-0 h-[calc(100%+1.5rem)] w-px border-l-2 border-dashed border-primary/30 lg:hidden"
+                    className="absolute top-16 left-8 -z-0 h-[calc(100%+1.5rem)] w-px border-l-2 border-dashed border-[#245c3d]/30 dark:border-[#b9e6bd]/30 lg:hidden"
                   />
                 ) : null}
 
                 <div className="group relative flex h-full flex-col items-start">
                   <div className="mb-4 flex items-center gap-4">
-                    <span className="display-type text-5xl font-semibold leading-none tracking-tight text-primary/35 sm:text-6xl">
+                    <span className="display-type text-5xl font-semibold leading-none tracking-tight text-[#245c3d] dark:text-[#b9e6bd] sm:text-6xl">
                       {step.number}
                     </span>
-                    <span className="flex size-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-brand shadow-[0_8px_20px_rgba(63,122,83,0.12)] transition-transform duration-300 group-hover:-translate-y-1">
+                    <span className="flex size-12 items-center justify-center rounded-2xl border border-[#245c3d]/25 bg-[#245c3d]/12 text-[#245c3d] shadow-[0_8px_20px_rgba(36,92,61,0.16)] transition-transform duration-300 group-hover:-translate-y-1 dark:border-[#b9e6bd]/25 dark:bg-[#b9e6bd]/15 dark:text-[#b9e6bd]">
                       <Icon className="size-5" aria-hidden />
                     </span>
                   </div>
@@ -141,16 +141,16 @@ function StepOneVisual() {
   return (
     <div
       aria-hidden
-      className="relative mx-auto h-40 max-w-[20rem] rounded-2xl border border-primary/15 bg-white/20"
+      className="relative mx-auto h-40 max-w-[20rem] rounded-2xl border border-border/70 bg-card/45"
     >
-      <div className="absolute inset-x-6 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <div className="absolute inset-x-6 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-brand/35 to-transparent" />
       {items.map((item) => {
         const Icon = item.icon
         return (
           <div
             key={item.label}
             className={cn(
-              "absolute flex items-center gap-2 rounded-xl border border-white/50 bg-white/70 px-2.5 py-2 shadow-[0_8px_18px_rgba(31,74,56,0.1)] backdrop-blur-[2px]",
+              "absolute flex items-center gap-2 rounded-xl border border-border/80 bg-card/90 px-2.5 py-2 shadow-md backdrop-blur-[2px]",
               item.x,
               item.y
             )}
@@ -170,9 +170,9 @@ function StepTwoVisual() {
   return (
     <div
       aria-hidden
-      className="mx-auto max-w-[20rem] rounded-2xl border border-primary/15 bg-white/20 p-4"
+      className="mx-auto max-w-[20rem] rounded-2xl border border-border/70 bg-card/45 p-4"
     >
-      <div className="rounded-xl border border-dashed border-primary/35 bg-primary/6 px-4 py-4 text-center">
+      <div className="rounded-xl border border-dashed border-brand/40 bg-background/70 px-4 py-4 text-center">
         <div className="mx-auto flex size-10 items-center justify-center rounded-full bg-primary/12 text-brand">
           <Upload className="size-4.5" />
         </div>
@@ -180,10 +180,10 @@ function StepTwoVisual() {
         <p className="mt-1 text-[11px] text-muted-foreground">or choose an option</p>
       </div>
       <div className="mt-3 space-y-2">
-        <div className="h-2.5 w-full rounded-full bg-white/60" />
-        <div className="h-2.5 w-4/5 rounded-full bg-white/45" />
+        <div className="h-2.5 w-full rounded-full bg-muted" />
+        <div className="h-2.5 w-4/5 rounded-full bg-muted/70" />
         <div className="mt-3 flex gap-2">
-          <div className="h-7 flex-1 rounded-lg border border-primary/20 bg-white/55" />
+          <div className="h-7 flex-1 rounded-lg border border-border bg-card/80" />
           <div className="h-7 w-16 rounded-lg bg-primary/80" />
         </div>
       </div>
@@ -195,9 +195,9 @@ function StepThreeVisual() {
   return (
     <div
       aria-hidden
-      className="mx-auto max-w-[20rem] rounded-2xl border border-primary/15 bg-white/20 p-4"
+      className="mx-auto max-w-[20rem] rounded-2xl border border-border/70 bg-card/45 p-4"
     >
-      <div className="flex items-center justify-between rounded-xl border border-white/40 bg-white/55 px-3 py-3">
+      <div className="flex items-center justify-between rounded-xl border border-border/70 bg-background/75 px-3 py-3">
         <div className="flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-brand">
             <FileText className="size-4.5" />
