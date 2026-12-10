@@ -9,7 +9,7 @@ import { usePreferences } from "@/contexts/PreferencesContext"
 
 export function useT() {
   const { t, language } = usePreferences()
-  const locale = language === "bn" ? "bn-BD" : "en-US"
+  const locale = "en-US"
   const n = (value: number) => new Intl.NumberFormat(locale).format(value)
   return { t, language, locale, n }
 }

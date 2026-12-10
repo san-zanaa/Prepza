@@ -37,8 +37,7 @@ import {
 } from "@/lib/image-tools/image"
 
 export function useImageCopy() {
-  const { language } = usePreferences()
-  return (key: ImageCopyKey) => imageCopy[key][language === "bn" ? 1 : 0]
+  return (key: ImageCopyKey) => imageCopy[key]
 }
 
 export const panel =

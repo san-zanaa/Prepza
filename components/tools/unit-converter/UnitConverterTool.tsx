@@ -20,7 +20,7 @@ import {
 } from "@/lib/unit-converter"
 
 export function UnitConverterTool() {
-  const { t, language } = useTranslations()
+  const { t } = useTranslations()
   const [categoryId, setCategoryId] = useState<UnitCategoryId>("length")
   const [fromId, setFromId] = useState("meter")
   const [toId, setToId] = useState("kilometer")
@@ -51,7 +51,7 @@ export function UnitConverterTool() {
     }
   }, [parsedValue, parsedPrecision, categoryId, fromId, toId])
 
-  const locale = language === "bn" ? "bn-BD" : "en-US"
+  const locale = "en-US"
   const safePrecision = Number.isInteger(parsedPrecision) && parsedPrecision >= 0 && parsedPrecision <= 12 ? parsedPrecision : 4
   const numberFormat = useMemo(
     () => new Intl.NumberFormat(locale, { maximumFractionDigits: safePrecision, useGrouping: true }),

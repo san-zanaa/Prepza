@@ -19,7 +19,6 @@ const ids: Record<DocumentKind, string> = {
 }
 const copy = {
   en: { back: "Document tools", category: "Category", style: "Writing style", generate: "Generate letter", replace: "Replace the current edited letter?", empty: "Enter your details and generate a letter.", copy: "Copy letter", copied: "Copied to clipboard.", failed: "Clipboard access failed.", export: "Print or save as PDF", hint: "Choose Save as PDF in the print dialog.", privacy: "Your document stays in this browser tab.", recommendation: "The recommender must review and approve the final letter before it is used.", declaration: "Check the applicable institutional or legal requirements before submitting." },
-  bn: { back: "ডকুমেন্ট টুলস", category: "ধরন", style: "লেখার ধরন", generate: "চিঠি তৈরি করুন", replace: "সম্পাদিত চিঠিটি প্রতিস্থাপন করবেন?", empty: "তথ্য দিয়ে চিঠি তৈরি করুন।", copy: "চিঠি কপি করুন", copied: "ক্লিপবোর্ডে কপি হয়েছে।", failed: "ক্লিপবোর্ড ব্যবহার করা যায়নি।", export: "প্রিন্ট বা PDF সংরক্ষণ", hint: "প্রিন্ট ডায়ালগে Save as PDF বেছে নিন।", privacy: "নথিটি এই ব্রাউজার ট্যাবেই থাকে।", recommendation: "ব্যবহারের আগে সুপারিশকারীকে চিঠিটি পর্যালোচনা ও অনুমোদন করতে হবে।", declaration: "জমা দেওয়ার আগে প্রযোজ্য প্রতিষ্ঠানের বা আইনগত প্রয়োজন যাচাই করুন।" },
 }
 
 export function DocumentLetterTool({ kind }: { kind: DocumentKind }) {

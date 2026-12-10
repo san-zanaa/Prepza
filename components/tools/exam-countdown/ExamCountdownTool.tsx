@@ -56,14 +56,14 @@ export function ExamCountdownTool() {
     return () => { clearTimeout(timeout); document.removeEventListener("visibilitychange", wake) }
   }, [exams, now])
   const sorted = useMemo(() => {
-    const locale = language === "bn" ? "bn-BD" : "en"
+    const locale = "en"
     return [...exams].sort((a, b) => {
       const difference = (examDeadline(a) ?? 0) - (examDeadline(b) ?? 0)
       if (sort === "name") return a.name.localeCompare(b.name, locale) || difference
       if (sort === "subject") return a.subject.localeCompare(b.subject, locale) || difference
       return sort === "furthest" ? -difference : difference
     })
-  }, [exams, sort, language])
+  }, [exams, sort])
   const upcoming = sorted.filter(exam => (examDeadline(exam) ?? 0) > now)
   const completed = sorted.filter(exam => (examDeadline(exam) ?? 0) <= now)
   const nearest = upcoming.reduce<Exam | null>((best, exam) => !best || (examDeadline(exam) ?? Infinity) < (examDeadline(best) ?? Infinity) ? exam : best, null)

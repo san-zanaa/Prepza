@@ -6,7 +6,7 @@ import { localizeNumber } from "@/data/translations"
 export function useStudyFormat() {
   const { t, language } = useTranslations()
   const formatter = new Intl.DateTimeFormat(
-    language === "bn" ? "bn-BD" : "en-GB",
+    "en-GB",
     {
       dateStyle: "medium",
       timeZone: "Asia/Dhaka",

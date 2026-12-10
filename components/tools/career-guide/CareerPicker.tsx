@@ -19,11 +19,8 @@ export function CareerPicker({
   const matches = careers.filter(({ title, focus, group }) =>
     [
       title.en,
-      title.bn,
       focus.en,
-      focus.bn,
       groups[group].en,
-      groups[group].bn,
     ].some((value) => value.toLocaleLowerCase().includes(search))
   )
   return (

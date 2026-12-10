@@ -35,7 +35,6 @@ import {
 } from "@/lib/letters"
 import { readLetterDraft } from "@/lib/letter-storage"
 import { sampleLetter } from "@/lib/letter-sample"
-import { readLanguage } from "@/lib/storage"
 import { cn } from "@/lib/utils"
 
 const titleKeys: Record<LetterKind, TranslationKey> = {
@@ -75,7 +74,7 @@ export function LetterTool({ kind }: { kind: LetterKind }) {
     let active = true
     queueMicrotask(() => {
       if (!active) return
-      setLetter(blankLetter(kind, readLanguage()))
+      setLetter(blankLetter(kind, "en"))
       setSavedDraft(readLetterDraft(kind))
       setNotice(null)
     })
@@ -172,7 +171,7 @@ export function LetterTool({ kind }: { kind: LetterKind }) {
                 <Button type="button" variant="outline" className="min-h-10" onClick={() => {
                   if (confirmReset()) reset(savedDraft)
                 }}>
-                  {language === "bn" ? "সংরক্ষিত খসড়া খুলুন" : "Open saved draft"}
+                  {"Open saved draft"}
                 </Button>
               )}
               <Button

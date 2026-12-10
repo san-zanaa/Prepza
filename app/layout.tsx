@@ -10,8 +10,6 @@ import { PreferencesProvider } from "@/contexts/PreferencesContext"
 
 const fontPreloads = [
   "/fonts/inter-latin.woff2",
-  "/fonts/noto-sans-bengali-bengali.woff2",
-  "/fonts/noto-sans-bengali-latin.woff2",
 ]
 
 export const metadata: Metadata = {
@@ -27,10 +25,6 @@ export const metadata: Metadata = {
 const preferenceScript = `
 (function () {
   try {
-    var language = localStorage.getItem("prepza.language");
-    if (language === "en" || language === "bn") {
-      document.documentElement.lang = language;
-    }
     if (localStorage.getItem("prepza.fontSize") === "large") {
       document.documentElement.setAttribute("data-font-size", "large");
     }

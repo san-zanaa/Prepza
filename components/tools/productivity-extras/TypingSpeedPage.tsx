@@ -10,11 +10,9 @@ import { TypingPractice } from "./TypingPractice"
 import { TypingHistory } from "./TypingHistory"
 
 export function TypingSpeedPage() {
-  const { t, language } = useTranslations()
+  const { t } = useTranslations()
   const [section, setSection] = useState<"test" | "practice" | "history">("test")
-  const labels = language === "bn"
-    ? { test: "টাইপিং পরীক্ষা", practice: "অনুশীলন", history: "ইতিহাস" }
-    : { test: "Typing test", practice: "Practice", history: "History" }
+  const labels = { test: "Typing test", practice: "Practice", history: "History" }
   return (
     <div
       className={
@@ -27,7 +25,7 @@ export function TypingSpeedPage() {
       <nav aria-label={t("productivityExtras.typing")} className="flex flex-wrap items-center gap-2">
         <Link href="/" className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft aria-hidden className="size-4" />
-          {language === "bn" ? "হোম" : "Home"}
+          {"Home"}
         </Link>
         {(["test", "practice", "history"] as const).map((item) => (
           <Button

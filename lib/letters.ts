@@ -1,4 +1,5 @@
-import { translations, type TranslationKey } from "@/data/translations"
+import { documentLabels } from "@/data/document-language"
+import type { TranslationKey } from "@/data/translations"
 import type { Language } from "@/types"
 
 
@@ -267,7 +268,7 @@ const subjectOf = (text: string) => text.trim().replace(/[.\s]+$/u, "")
 
 
 export function generateDraft(letter: Letter): LetterDraft {
-  const t = translations[letter.language]
+  const t = documentLabels(letter.language)
   const bn = letter.language === "bn" || letter.style === "banglaFormal"
   const short =
     letter.style === "concise" || letter.style === "short"

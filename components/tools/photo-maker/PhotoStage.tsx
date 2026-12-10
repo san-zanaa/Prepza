@@ -41,25 +41,25 @@ const CORNER_HANDLES: {
     id: "nw",
     position: "-top-1.5 -left-1.5",
     cursor: "cursor-nwse-resize",
-    label: { en: "Top-left corner", bn: "বাম উপরের কোণ" },
+    label: { en: "Top-left corner" },
   },
   {
     id: "ne",
     position: "-top-1.5 -right-1.5",
     cursor: "cursor-nesw-resize",
-    label: { en: "Top-right corner", bn: "ডান উপরের কোণ" },
+    label: { en: "Top-right corner" },
   },
   {
     id: "se",
     position: "-bottom-1.5 -right-1.5",
     cursor: "cursor-nwse-resize",
-    label: { en: "Bottom-right corner", bn: "ডান নিচের কোণ" },
+    label: { en: "Bottom-right corner" },
   },
   {
     id: "sw",
     position: "-bottom-1.5 -left-1.5",
     cursor: "cursor-nesw-resize",
-    label: { en: "Bottom-left corner", bn: "বাম নিচের কোণ" },
+    label: { en: "Bottom-left corner" },
   },
 ]
 

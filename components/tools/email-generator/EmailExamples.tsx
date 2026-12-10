@@ -7,19 +7,12 @@ import { generateEmail } from "@/lib/email-generator/templates"
 import { selectClass, useEmailText } from "./shared"
 
 export function EmailExamples({ category }: { category: Category }) {
-  const { label, language } = useEmailText()
+  const { label } = useEmailText()
   const id = useId()
   const [scenario, setScenario] = useState(0)
   const options = examples[category]
   const example = options[scenario]
-  const draft = generateEmail(
-    category,
-    language === "bn" ? "banglaFormal" : example.style,
-    {
-      ...example.values,
-      ...(language === "bn" ? example.banglaValues : undefined),
-    }
-  )
+  const draft = generateEmail(category, example.style, example.values)
   // Show the greeting and first two content paragraphs so examples stay easy to scan.
   const excerpt = draft.body.split("\n\n").slice(0, 3).join("\n\n")
   return (
@@ -48,7 +41,7 @@ export function EmailExamples({ category }: { category: Category }) {
         </select>
       </div>
       <div
-        lang={language}
+        lang={example.style === "banglaFormal" ? "bn" : "en"}
         className="space-y-2 rounded-lg border border-border bg-background p-3 text-sm"
       >
         <p className="font-semibold wrap-break-word">{draft.subject}</p>
@@ -58,7 +51,7 @@ export function EmailExamples({ category }: { category: Category }) {
       </div>
       <p className="text-xs text-muted-foreground">
         {label("recommended")} ·{" "}
-        {label(language === "bn" ? "banglaFormal" : example.style)}.{" "}
+        {label(example.style)}.{" "}
         {label("exampleHint")}
       </p>
     </Card>

@@ -41,7 +41,7 @@ export function AssignmentTrackerTool() {
     document.addEventListener("visibilitychange", wake)
     return () => { clearTimeout(timeout); document.removeEventListener("visibilitychange", wake) }
   }, [assignments, now])
-  const subjects = useMemo(() => [...new Set(assignments.map(item => item.subject))].sort((a, b) => a.localeCompare(b, language === "bn" ? "bn-BD" : "en")), [assignments, language])
+  const subjects = useMemo(() => [...new Set(assignments.map(item => item.subject))].sort((a, b) => a.localeCompare(b, "en")), [assignments])
   const today = localDateKey(now)
   const stats = { total: assignments.length, notStarted: assignments.filter(item => item.status === "notStarted").length, inProgress: assignments.filter(item => item.status === "inProgress").length, completed: assignments.filter(item => item.status === "completed").length, overdue: assignments.filter(item => isOverdue(item, now)).length }
   const filtered = useMemo(() => {

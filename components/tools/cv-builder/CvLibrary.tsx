@@ -26,8 +26,8 @@ export function CvLibrary({
   duplicate: (entry: CvSummary) => void
   remove: (entry: CvSummary) => void
 }) {
-  const { t, language } = useTranslations()
-  const dates = new Intl.DateTimeFormat(language === "bn" ? "bn-BD" : "en-GB", {
+  const { t } = useTranslations()
+  const dates = new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
   })
   return (

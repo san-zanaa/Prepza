@@ -3,16 +3,16 @@ import type { NavGroup } from "@/types"
 
 export const workspaceGroup: NavGroup = {
   id: "workspace",
-  label: { en: "Workspace", bn: "ওয়ার্কস্পেস" },
+  label: { en: "Workspace" },
   items: [
     {
       href: "/",
-      label: { en: "Home", bn: "হোম" },
+      label: { en: "Home" },
       icon: House,
     },
     {
       href: "/focus",
-      label: { en: "Focus", bn: "ফোকাস" },
+      label: { en: "Focus" },
       icon: Timer,
     },
   ],

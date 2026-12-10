@@ -1,9 +1,8 @@
 import { tools } from "@/data/tools"
-import type { FontSizePreference, Language } from "@/types"
+import type { FontSizePreference } from "@/types"
 
 
 
-const LANGUAGE_KEY = "prepza.language"
 const FONT_SIZE_KEY = "prepza.fontSize"
 const RECENT_TOOLS_KEY = "prepza.recentTools"
 const FAVORITE_TOOLS_KEY = "prepza.favoriteTools"
@@ -22,7 +21,6 @@ function emitChange(): void {
 function handleStorageEvent(event: StorageEvent): void {
   if (
     event.key === null ||
-    event.key === LANGUAGE_KEY ||
     event.key === FONT_SIZE_KEY ||
     event.key === RECENT_TOOLS_KEY ||
       event.key === FAVORITE_TOOLS_KEY ||
@@ -60,17 +58,6 @@ function safeWrite(key: string, value: string): boolean {
   } catch {
     return false
   }
-}
-
-
-export function readLanguage(): Language {
-  const raw = safeRead(LANGUAGE_KEY)
-  return raw === "bn" || raw === "en" ? raw : "en"
-}
-
-export function writeLanguage(next: Language): void {
-  safeWrite(LANGUAGE_KEY, next)
-  emitChange()
 }
 
 

@@ -51,9 +51,15 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   useEffect(() => {
     if (!mobileOpen) return
     const previousOverflow = document.body.style.overflow
+    const desktop = window.matchMedia("(min-width: 64rem)")
+    function closeDrawerOnDesktop() {
+      if (desktop.matches) setMobileOpen(false)
+    }
     document.body.style.overflow = "hidden"
+    desktop.addEventListener("change", closeDrawerOnDesktop)
     return () => {
       document.body.style.overflow = previousOverflow
+      desktop.removeEventListener("change", closeDrawerOnDesktop)
     }
   }, [mobileOpen])
 
@@ -62,7 +68,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   }
 
   return (
-    <div className={cn("relative z-10 flex min-h-svh", showWorkspace && "dashboard-pond")}>
+    <div className={cn("relative z-10 flex min-h-svh flex-col", showWorkspace && "dashboard-pond")}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
@@ -70,22 +76,28 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
         {t("common.skipToContent")}
       </a>
 
-      {showWorkspace && <Sidebar
-        collapsed={collapsed}
-        onToggleCollapse={handleToggleCollapse}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-      />}
+      {showWorkspace && (
+        <Navbar user={user} mobileOpen={mobileOpen} onOpenMenu={() => setMobileOpen(true)} />
+      )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        {showWorkspace && <Navbar user={user} onOpenMenu={() => setMobileOpen(true)} />}
-        <main id="main-content" className={immersiveTyping ? "flex min-h-svh flex-1 px-3 py-3 sm:px-5" : homePage ? "min-h-svh w-full flex-1 p-0" : "flex-1 px-4 py-6 sm:px-6 lg:px-8"}>
-          <div className={immersiveTyping ? "flex w-full min-w-0 flex-col" : homePage ? "w-full min-w-0" : "pond-sheet mx-auto flex w-full max-w-6xl flex-col gap-8 px-3 py-4 sm:p-6"}>
-            {children}
-          </div>
-        </main>
-        {/* The typing test is a distraction-free surface: no footer under it. */}
-        {!immersiveTyping && <Footer />}
+      <div className={cn("flex min-w-0 flex-1", showWorkspace && "lg:gap-5 lg:px-8")}>
+        {showWorkspace && (
+          <Sidebar
+            collapsed={collapsed}
+            onToggleCollapse={handleToggleCollapse}
+            mobileOpen={mobileOpen}
+            onCloseMobile={() => setMobileOpen(false)}
+          />
+        )}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <main id="main-content" className={immersiveTyping ? "flex min-h-svh flex-1 px-3 py-3 sm:px-5" : homePage ? "min-h-svh w-full flex-1 p-0" : "flex-1 px-4 py-6 sm:px-6 lg:px-0"}>
+            <div className={immersiveTyping ? "flex w-full min-w-0 flex-col" : homePage ? "w-full min-w-0" : "pond-sheet mx-auto flex w-full max-w-6xl flex-col gap-8 px-3 py-4 sm:p-6"}>
+              {children}
+            </div>
+          </main>
+          {/* The typing test is a distraction-free surface. */}
+          {!immersiveTyping && <Footer />}
+        </div>
       </div>
 
       <ToolVisitTracker />

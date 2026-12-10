@@ -194,7 +194,7 @@ export function WorkingDaysTool() {
     ? `${label}: ${number(result.working)}\n${t("working.total")}: ${number(result.total)}\n${t(mode === "working" ? "working.weekend" : "working.nonBusiness")}: ${number(result.weekend)}`
     : ""
   const weekday = (day: number) =>
-    new Intl.DateTimeFormat(language === "bn" ? "bn-BD" : "en", {
+    new Intl.DateTimeFormat("en", {
       weekday: "short",
       timeZone: "UTC",
     }).format(new Date(Date.UTC(2024, 0, 7 + day)))
@@ -368,7 +368,7 @@ export function WorkingDaysTool() {
                 onClick={() => toggle(day)}
                 className={`rounded-full border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-primary ${selected.includes(day) ? "border-primary bg-primary text-primary-foreground" : "border-border bg-surface"}`}
               >
-                {new Intl.DateTimeFormat(language === "bn" ? "bn-BD" : "en", {
+                {new Intl.DateTimeFormat("en", {
                   weekday: "short",
                   timeZone: "UTC",
                 }).format(new Date(Date.UTC(2024, 0, 7 + day)))}
@@ -521,7 +521,7 @@ export function WorkingDaysTool() {
                         >
                           <th scope="row" className="py-2 text-left">
                             {new Intl.DateTimeFormat(
-                              language === "bn" ? "bn-BD" : "en",
+                              "en",
                               {
                                 month: "short",
                                 year: "numeric",

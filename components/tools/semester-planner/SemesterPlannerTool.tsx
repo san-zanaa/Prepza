@@ -166,10 +166,8 @@ export function SemesterPlannerTool() {
     {id:"events",label:t("semesterPlanner.events")},
     {id:"calendar",label:t("semesterPlanner.calendar")},
   ]
-  const monthNames = language==="bn"
-    ? ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"]
-    : ["January","February","March","April","May","June","July","August","September","October","November","December"]
-  const weekDays = language==="bn" ? ["সোম","মঙ্গল","বুধ","বৃহ","শুক্র","শনি","রবি"] : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+  const weekDays = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
   const cells = monthMatrix(calYear, calMonth)
   const eventsByDate = useMemo(()=>{
     const m = new Map<string, SemesterEvent[]>()
@@ -233,7 +231,7 @@ export function SemesterPlannerTool() {
             <div className="rounded-xl border border-dashed border-border bg-surface p-8 text-center"><CalendarDays className="mx-auto mb-3 size-8 text-muted-foreground" aria-hidden /><p className="font-medium">{t("semesterPlanner.noSemesters")}</p><p className="mt-1 text-sm text-muted-foreground">{t("semesterPlanner.noSemestersHint")}</p></div>
           ) : store.semesters.map(s=>{
             const isActive=s.id===activeId
-            const semStatus = s.endDate < today ? (language==="bn" ? "পূর্ববর্তী" : "Previous") : s.startDate > today ? (language==="bn" ? "আসন্ন" : "Upcoming") : (language==="bn" ? "চলমান" : "Current")
+            const semStatus = s.endDate < today ? ("Previous") : s.startDate > today ? ("Upcoming") : ("Current")
             return (
               <article key={s.id} className={`rounded-xl border bg-surface p-4 shadow-[var(--shadow-card)] ${isActive?"border-primary/50":"border-border"}`}>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

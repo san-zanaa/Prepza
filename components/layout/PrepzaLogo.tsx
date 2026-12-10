@@ -1,33 +1,15 @@
 import Image from "next/image"
 
-import { cn } from "@/lib/utils"
 import logo from "@/public/brand/prepza-pond-logo.png"
 
-export function PrepzaLogo({
-  className,
-  compact = false,
-}: {
-  className?: string
-  compact?: boolean
-}) {
+export function PrepzaLogo() {
   return (
-    <span
-      className={cn(
-        "relative flex h-9 shrink-0 items-center overflow-hidden",
-        compact ? "w-9" : "w-32",
-        className
-      )}
-    >
-      {/* The narrow sidebar shows the green Z from the original wordmark. */}
+    <span className="flex h-9 w-full items-center overflow-hidden rounded-lg bg-emerald-950">
       <Image
         src={logo}
         alt=""
-        sizes={compact ? "11.25rem" : "8rem"}
-        className={
-          compact
-            ? "absolute top-1/2 -left-[6.5625rem] h-auto w-[11.25rem] max-w-none -translate-y-1/2"
-            : "h-auto w-full"
-        }
+        sizes="(min-width: 640px) 8rem, (min-width: 360px) 6rem, 5rem"
+        className="h-auto w-full"
       />
     </span>
   )

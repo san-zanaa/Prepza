@@ -13,10 +13,9 @@ import type { LocalizedText, Tool } from "@/types"
 export const textToolsHub: Tool = {
   id: "text-tools",
   href: "/text-tools",
-  name: { en: "Text Tools", bn: "টেক্সট টুলস" } satisfies LocalizedText,
+  name: { en: "Text Tools" } satisfies LocalizedText,
   description: {
     en: "Count, clean, compare, and transform text right in your browser.",
-    bn: "আপনার ব্রাউজারেই টেক্সট গণনা, পরিষ্কার, তুলনা এবং রূপান্তর করুন।",
   } satisfies LocalizedText,
   icon: Type,
   plan: [],
@@ -24,21 +23,21 @@ export const textToolsHub: Tool = {
 }
 
 const defs = [
-  ["word-counter", Type, "Word Counter", "শব্দ গণনা", "Count words, characters, sentences, and reading time.", "শব্দ, অক্ষর, বাক্য এবং পড়ার সময় গণনা করুন।"],
-  ["character-counter", Hash, "Character Counter", "অক্ষর গণনা", "See character totals, categories, and remaining limit.", "অক্ষরের মোট, ধরন এবং বাকি সীমা দেখুন।"],
-  ["sentence-counter", Pilcrow, "Sentence Counter", "বাক্য গণনা", "Count sentences and see average sentence stats.", "বাক্য গণনা করুন এবং গড় পরিসংখ্যান দেখুন।"],
-  ["text-case-converter", CaseSensitive, "Text Case Converter", "টেক্সট কেস রূপান্তর", "Convert text to upper, lower, title, sentence case and more.", "টেক্সটকে বড় হাতের, ছোট হাতের, টাইটেল কেসসহ নানা রূপে বদলান।"],
-  ["remove-extra-spaces", Eraser, "Remove Extra Spaces", "অতিরিক্ত স্পেস সরান", "Clean extra spaces, blank lines, and messy spacing.", "অতিরিক্ত স্পেস, ফাঁকা লাইন এবং এলোমেলো ফাঁক পরিষ্কার করুন।"],
-  ["remove-duplicate-lines", RemoveFormatting, "Remove Duplicate Lines", "ডুপ্লিকেট লাইন সরান", "Find and remove repeated lines while keeping the order you want.", "পুনরাবৃত্ত লাইন খুঁজে সরান এবং আপনার পছন্দের ক্রম রাখুন।"],
-  ["text-compare", ArrowLeftRight, "Text Compare", "টেক্সট তুলনা", "Compare two texts and see what changed.", "দুটি টেক্সট তুলনা করুন এবং কী বদলেছে দেখুন।"],
-  ["find-and-replace", Replace, "Find & Replace", "খুঁজুন ও বদলান", "Find matches and replace them one by one or all at once.", "মিল খুঁজুন এবং একে একে বা সবগুলো একসাথে বদলান।"],
+  ["word-counter", Type, "Word Counter", "Count words, characters, sentences, and reading time."],
+  ["character-counter", Hash, "Character Counter", "See character totals, categories, and remaining limit."],
+  ["sentence-counter", Pilcrow, "Sentence Counter", "Count sentences and see average sentence stats."],
+  ["text-case-converter", CaseSensitive, "Text Case Converter", "Convert text to upper, lower, title, sentence case and more."],
+  ["remove-extra-spaces", Eraser, "Remove Extra Spaces", "Clean extra spaces, blank lines, and messy spacing."],
+  ["remove-duplicate-lines", RemoveFormatting, "Remove Duplicate Lines", "Find and remove repeated lines while keeping the order you want."],
+  ["text-compare", ArrowLeftRight, "Text Compare", "Compare two texts and see what changed."],
+  ["find-and-replace", Replace, "Find & Replace", "Find matches and replace them one by one or all at once."],
 ] as const
 
-export const textTools: Tool[] = defs.map(([id, icon, en, bn, enDesc, bnDesc]) => ({
+export const textTools: Tool[] = defs.map(([id, icon, en, enDesc]) => ({
   id,
   href: `/${id}`,
-  name: { en, bn },
-  description: { en: enDesc, bn: bnDesc },
+  name: { en },
+  description: { en: enDesc },
   icon,
   plan: [],
   status: "available",

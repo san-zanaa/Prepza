@@ -45,36 +45,35 @@ export interface ExportSize {
 export const photoPresets: PhotoPreset[] = [
   {
     id: "job",
-    label: { en: "Job photo", bn: "চাকরির ছবি" },
-    hint: { en: "300 × 300 px · under 100 KB", bn: "৩০০ × ৩০০ পিক্সেল · ১০০ KB-এর কম" },
+    label: { en: "Job photo" },
+    hint: { en: "300 × 300 px · under 100 KB" },
   },
   {
     id: "signature",
-    label: { en: "Signature", bn: "সিগনেচার" },
-    hint: { en: "300 × 80 px · under 60 KB", bn: "৩০০ × ৮০ পিক্সেল · ৬০ KB-এর কম" },
+    label: { en: "Signature" },
+    hint: { en: "300 × 80 px · under 60 KB" },
   },
   {
     id: "passport",
-    label: { en: "Passport photo", bn: "পাসপোর্ট ছবি" },
-    hint: { en: "413 × 531 px", bn: "৪১৩ × ৫৩১ পিক্সেল" },
+    label: { en: "Passport photo" },
+    hint: { en: "413 × 531 px" },
   },
   {
     id: "custom",
-    label: { en: "Custom size", bn: "নিজের মাপ" },
-    hint: { en: "Choose your own width and height", bn: "নিজের প্রস্থ ও দৈর্ঘ্য দিন" },
+    label: { en: "Custom size" },
+    hint: { en: "Choose your own width and height" },
   },
 ]
 
 export const backgroundOptions: BackgroundOption[] = [
-  { id: "original", label: { en: "Original", bn: "মূল" } },
-  { id: "white", label: { en: "White", bn: "সাদা" } },
-  { id: "sky-blue", label: { en: "Sky blue", bn: "আকাশি নীল" } },
+  { id: "original", label: { en: "Original" } },
+  { id: "white", label: { en: "White" } },
+  { id: "sky-blue", label: { en: "Sky blue" } },
   {
     id: "transparent",
-    label: { en: "Transparent", bn: "স্বচ্ছ" },
+    label: { en: "Transparent" },
     hint: {
       en: "Best after removing the background.",
-      bn: "ব্যাকগ্রাউন্ড সরানোর পর সবচেয়ে ভালো।",
     },
   },
 ]

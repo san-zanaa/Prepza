@@ -39,8 +39,8 @@ type ExportPanelProps = {
 }
 
 const FORMAT_OPTIONS: { id: ExportFormat; label: LocalizedText }[] = [
-  { id: "image/jpeg", label: { en: "JPEG", bn: "JPEG" } },
-  { id: "image/png", label: { en: "PNG", bn: "PNG" } },
+  { id: "image/jpeg", label: { en: "JPEG" } },
+  { id: "image/png", label: { en: "PNG" } },
 ]
 
 function ResultPreview({

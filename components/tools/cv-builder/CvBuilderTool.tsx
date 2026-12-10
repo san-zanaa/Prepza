@@ -40,7 +40,6 @@ import {
   writeCvDraft,
   type CvDraft,
 } from "@/lib/cv-storage"
-import { readLanguage } from "@/lib/storage"
 import { cn } from "@/lib/utils"
 
 const tool = getTool("cv-builder")
@@ -104,7 +103,7 @@ export function CvBuilderTool({
         setDraftError(true)
       }
       const blank: CvDraft = {
-        cv: blankCv(readLanguage(), docKind),
+        cv: blankCv("en", docKind),
         source: null,
         dirty: false,
       }
@@ -114,7 +113,7 @@ export function CvBuilderTool({
       // discard unsaved local edits without asking first.
       if (!userId || !isObjectId(requested) || requestedOpen.current) return
       if (recovered?.dirty) {
-        const message = translations[readLanguage()]["cv.replaceConfirm"]
+        const message = translations.en["cv.replaceConfirm"]
         if (!window.confirm(message)) return
       }
       requestedOpen.current = true

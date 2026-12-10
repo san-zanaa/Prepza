@@ -5,9 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useSyncExternalStore, useState } from "react"
 import {
-  Check,
   ChevronDown,
-  Languages,
   Loader2,
   LogOut,
   Menu,
@@ -20,27 +18,22 @@ import { PrepzaLogo } from "@/components/layout/PrepzaLogo"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { MenuItem, PopoverMenu } from "@/components/ui/popover-menu"
 import { usePreferences } from "@/contexts/PreferencesContext"
-import type { TranslationKey } from "@/data/translations"
 import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
-import type { Language, SessionUser } from "@/types"
+import type { SessionUser } from "@/types"
 
 type NavbarProps = {
   user: SessionUser | null
+  mobileOpen: boolean
   onOpenMenu: () => void
 }
-
-const languageOptions: { value: Language; labelKey: TranslationKey }[] = [
-  { value: "en", labelKey: "settings.langEnglish" },
-  { value: "bn", labelKey: "settings.langBangla" },
-]
 
 const emptySubscribe = () => () => {}
 const getClientMounted = () => true
 const getServerMounted = () => false
 
-export function Navbar({ user, onOpenMenu }: NavbarProps) {
-  const { t, language, setLanguage } = usePreferences()
+export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
+  const { t } = usePreferences()
   const { resolvedTheme, setTheme } = useTheme()
   const pathname = usePathname()
   const search = useSearchParams().toString()
@@ -83,70 +76,28 @@ export function Navbar({ user, onOpenMenu }: NavbarProps) {
   }
 
   return (
-    <header className="pond-navbar sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b px-3 sm:gap-3 sm:px-5">
+    <header className="pond-navbar sticky top-2 z-30 mx-2 mt-2 flex min-h-14 shrink-0 items-center gap-1.5 rounded-2xl border px-2 py-1.5 sm:top-4 sm:mx-6 sm:mt-4 sm:gap-3 sm:px-4 lg:mx-8">
       <button
         type="button"
         onClick={onOpenMenu}
         aria-label={t("nav.openMenu")}
+        aria-expanded={mobileOpen}
+        aria-controls="workspace-navigation"
         className="pond-control flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
       >
         <Menu className="size-5" aria-hidden />
       </button>
 
-      {/* Logo */}
       <Link
         href="/"
-        className="inline-flex shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+        className="inline-flex w-20 min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary min-[360px]:w-24 sm:w-32"
         aria-label="Prepza home"
       >
-        <PrepzaLogo className="w-20 rounded-lg bg-emerald-950 min-[360px]:w-24 sm:w-32" />
+        <PrepzaLogo />
       </Link>
 
       <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
-        <Link
-          href="/tools"
-          aria-current={pathname === "/tools" ? "page" : undefined}
-          className="pond-control hidden rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary sm:inline-flex"
-        >
-          {t("nav.tools")}
-        </Link>
-
         <ToolSearch className="hidden w-52 min-w-0 md:block lg:w-64" />
-
-        {/* Language */}
-        <PopoverMenu
-          className="min-w-[180px]"
-          trigger={(props) => (
-            <Button
-              variant="ghost"
-              size="icon-lg"
-              aria-label={t("settings.language")}
-              title={t("settings.language")}
-              className="pond-control"
-              {...props}
-            >
-              <Languages className="size-4.5" aria-hidden />
-            </Button>
-          )}
-        >
-          <p className="px-3 pt-1.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {t("settings.language")}
-          </p>
-          {languageOptions.map((option) => (
-            <MenuItem
-              key={option.value}
-              selected={language === option.value}
-              onSelect={() => setLanguage(option.value)}
-            >
-              {language === option.value ? (
-                <Check className="size-4 shrink-0 text-brand" aria-hidden />
-              ) : (
-                <span className="size-4 shrink-0" aria-hidden />
-              )}
-              {t(option.labelKey)}
-            </MenuItem>
-          ))}
-        </PopoverMenu>
 
         {/* Theme (dark / light) */}
         <Button

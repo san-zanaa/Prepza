@@ -108,7 +108,7 @@ export function RandomNumberGeneratorTool() {
 
   function displayNumber(value: number) {
     const digits = results?.mode === "decimal" ? results.precision : 0
-    const formatted = new Intl.NumberFormat(language === "bn" ? "bn-BD" : "en-US", {
+    const formatted = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
       useGrouping: false,
@@ -117,7 +117,7 @@ export function RandomNumberGeneratorTool() {
   }
 
   function localizeDigits(value: string) {
-    return language === "bn" ? value.replace(/[0-9]/g, (digit) => String.fromCharCode(0x09e6 + Number(digit))) : value
+    return value
   }
 
   function setPreset(min: number, max: number) {

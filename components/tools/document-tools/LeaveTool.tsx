@@ -26,19 +26,6 @@ const labels = {
     privacy: "Your application stays in this browser tab.", hint: "In the print dialog, choose Save as PDF.",
     types: ["School", "College", "University", "Office", "Sick", "Emergency", "Personal", "Casual"],
   },
-  bn: {
-    title: "ছুটির আবেদনপত্র তৈরি", back: "ডকুমেন্ট টুলস", type: "আবেদনের ধরন",
-    applicant: "আবেদনকারীর নাম", designation: "পদবি, শ্রেণি বা বিভাগ",
-    institution: "প্রতিষ্ঠান বা কোম্পানি", recipient: "প্রাপকের নাম বা পদবি",
-    start: "ছুটির শুরুর তারিখ", end: "ছুটির শেষ তারিখ", reason: "ছুটির কারণ",
-    additional: "অতিরিক্ত তথ্য", style: "লেখার ধরন", formal: "আনুষ্ঠানিক", concise: "সংক্ষিপ্ত",
-    days: "দিনের সংখ্যা", invalid: "শেষের তারিখ শুরুর তারিখের আগে হতে পারবে না।",
-    generate: "আবেদন তৈরি করুন", replace: "সম্পাদিত আবেদনটি প্রতিস্থাপন করবেন?",
-    copy: "আবেদন কপি করুন", copied: "ক্লিপবোর্ডে কপি হয়েছে।", copyError: "ক্লিপবোর্ড ব্যবহার করা যাচ্ছে না।",
-    empty: "তথ্য দিয়ে আবেদন তৈরি করুন।", export: "প্রিন্ট বা PDF হিসেবে সংরক্ষণ",
-    privacy: "আবেদনটি এই ব্রাউজার ট্যাবেই থাকে।", hint: "প্রিন্ট ডায়ালগে Save as PDF বেছে নিন।",
-    types: ["স্কুল", "কলেজ", "বিশ্ববিদ্যালয়", "অফিস", "অসুস্থতা", "জরুরি", "ব্যক্তিগত", "নৈমিত্তিক"],
-  },
 }
 
 const initial: LeaveApplication = { applicant: "", designation: "", institution: "", recipient: "", start: "", end: "", reason: "", additional: "", concise: false }
@@ -82,7 +69,7 @@ export function LeaveTool() {
 
   const fields = ["applicant", "designation", "institution", "recipient", "start", "end", "reason", "additional"] as const
   return <div className="space-y-5">
-    <Link href="/" className="text-sm text-brand">{language === "bn" ? "হোম" : "Home"}</Link>
+    <Link href="/" className="text-sm text-brand">{"Home"}</Link>
     <header><h1 className="text-2xl font-semibold">{text.title}</h1><p className="mt-1 text-sm text-muted-foreground">{text.privacy}</p></header>
     <div className="grid items-start gap-5 xl:grid-cols-2">
       <div className="space-y-4">
@@ -99,7 +86,7 @@ export function LeaveTool() {
                 onChange={(event) => setInput((current) => ({ ...current, [field]: event.target.value }))} />
             </label>)}
           </div>
-          <p className="text-sm">{text.days} · {days === null ? "—" : new Intl.NumberFormat(language === "bn" ? "bn-BD" : "en").format(days)}</p>
+          <p className="text-sm">{text.days} · {days === null ? "—" : new Intl.NumberFormat("en").format(days)}</p>
           {invalid && <p role="alert" className="text-sm text-destructive">{text.invalid}</p>}
           <label className="block space-y-1 text-sm">{text.style}
             <select className="h-11 w-full rounded-lg border border-border bg-background px-3" value={input.concise ? "concise" : "formal"}

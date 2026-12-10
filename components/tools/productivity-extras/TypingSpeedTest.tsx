@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState } from "react"
 import { Clock3, Play, RotateCcw, Shuffle, Target, Zap } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { usePreferences } from "@/contexts/PreferencesContext"
 import { authClient } from "@/lib/auth-client"
 import { saveTypingResult } from "@/lib/typing-history"
 import { difficulties, type Difficulty } from "@/data/productivity-extras/passages"
@@ -15,7 +14,6 @@ const durations = [1, 3, 5] as const
 
 export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; onViewHistory?: () => void }) {
   const { label, number } = useProductivityText()
-  const { language } = usePreferences()
   const { data: session, isPending } = authClient.useSession()
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle")
   const id = useId()
@@ -185,7 +183,7 @@ export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; on
                 {number(Math.round(progress))}%
               </p>
               <span className="sr-only">
-                {language === "bn" ? `অগ্রগতি ${Math.round(progress)} শতাংশ` : `Progress ${Math.round(progress)} percent`}
+                {`Progress ${Math.round(progress)} percent`}
               </span>
             </div>
           </div>
@@ -231,9 +229,7 @@ export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; on
 
           <p className="px-1 text-xs text-muted-foreground sm:text-sm">
             {phase === "idle"
-              ? language === "bn"
-                ? "সময় বেছে নিন, তারপর Start চাপুন বা টাইপ করা শুরু করুন। টাইমার প্রথম অক্ষরে শুরু হবে।"
-                : "Choose a duration, then press Start or begin typing. The timer starts on your first character."
+              ? "Choose a duration, then press Start or begin typing. The timer starts on your first character."
               : label("typingGuard")}
           </p>
         </>
@@ -253,9 +249,9 @@ export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; on
 
           {isPending ? null : !session?.user ? (
             <p className="px-1 text-sm text-muted-foreground">
-              {language === "bn" ? "ফল সংরক্ষণ করতে সাইন ইন করুন। " : "Sign in to save your result. "}
+              {"Sign in to save your result. "}
               <Link href="/sign-in?next=%2Ftyping-speed-test" className="text-brand underline underline-offset-4">
-                {language === "bn" ? "সাইন ইন" : "Sign in"}
+                {"Sign in"}
               </Link>
             </p>
           ) : (
@@ -281,20 +277,14 @@ export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; on
                 }}
               >
                 {saveState === "saving"
-                  ? language === "bn"
-                    ? "সংরক্ষণ হচ্ছে..."
-                    : "Saving..."
+                  ? "Saving..."
                   : saveState === "saved"
-                    ? language === "bn"
-                      ? "সংরক্ষিত"
-                      : "Saved"
-                    : language === "bn"
-                      ? "ফল সংরক্ষণ করুন"
-                      : "Save result"}
+                    ? "Saved"
+                    : "Save result"}
               </Button>
               {saveState === "error" && (
                 <p role="alert" className="text-sm text-destructive">
-                  {language === "bn" ? "ফল সংরক্ষণ করা যায়নি।" : "Could not save the result."}
+                  {"Could not save the result."}
                 </p>
               )}
             </div>

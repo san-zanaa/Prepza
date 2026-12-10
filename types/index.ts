@@ -8,7 +8,6 @@ export type ThemePreference = "light" | "dark" | "high-contrast"
 
 export interface LocalizedText {
   en: string
-  bn: string
 }
 
 /** Whether a tool is usable today or still an honest placeholder page. */

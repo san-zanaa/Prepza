@@ -493,16 +493,16 @@ html {
 
 /* Frosted navigation with the same accents as the sidebar. */
 .pond-navbar {
-    background-color: var(--sidebar);
-    background-color: color-mix(in srgb, var(--sidebar) 80%, transparent);
-    border-bottom-color: var(--sidebar-border);
+    background: transparent;
+    border-color: var(--sidebar-border);
     color: var(--sidebar-foreground);
-    -webkit-backdrop-filter: blur(12px) saturate(125%);
-    backdrop-filter: blur(12px) saturate(125%);
+    box-shadow: 0 10px 28px rgb(6 28 38 / 0.17), inset 0 1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
 }
 
 .high-contrast .pond-navbar {
-    background-color: var(--sidebar);
+    box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
@@ -517,6 +517,30 @@ html {
 .pond-navbar .pond-control[aria-current="page"] {
     background-color: var(--sidebar-accent);
     color: var(--sidebar-accent-foreground);
+}
+
+.workspace-sidebar {
+    background-color: var(--sidebar);
+    background-color: color-mix(in srgb, var(--sidebar) 84%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    backdrop-filter: blur(12px) saturate(120%);
+}
+
+.high-contrast .workspace-sidebar {
+    background-color: var(--sidebar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Hide the tracks while the page and sidebar retain native scrolling. */
+html:has(.dashboard-pond),
+.workspace-sidebar nav {
+    scrollbar-width: none;
+}
+
+html:has(.dashboard-pond)::-webkit-scrollbar,
+.workspace-sidebar nav::-webkit-scrollbar {
+    display: none;
 }
 
 /* Full-screen landing scene and its scroll-linked handoff to the dashboard. */

@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react"
-import { Languages, LogOut, Menu, Moon, Sun, X } from "lucide-react"
+import { LogOut, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -67,26 +67,25 @@ function useHeroProgress(
 }
 
 function LandingNavbar({ isSignedIn }: { isSignedIn: boolean }) {
-  const { t, language, setLanguage } = usePreferences()
+  const { t } = usePreferences()
   const { resolvedTheme, setTheme } = useTheme()
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [signOutError, setSignOutError] = useState(false)
   const [signOutPending, setSignOutPending] = useState(false)
   const isDark = resolvedTheme === "dark"
+  const ThemeIcon = isDark ? Sun : Moon
+  const themeLabel = t("homeHero.theme")
 
-  function browseTools(event: MouseEvent<HTMLAnchorElement>) {
-    const section = document.getElementById("tools")
+  function scrollToSection(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const { hash } = event.currentTarget
+    const section = document.getElementById(hash.slice(1))
     if (!section) return
     event.preventDefault()
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.history.pushState(null, "", "#tools")
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash)
     section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" })
-    setMenuOpen(false)
-  }
-
-  function toggleLanguage() {
-    setLanguage(language === "en" ? "bn" : "en")
     setMenuOpen(false)
   }
 
@@ -129,40 +128,32 @@ function LandingNavbar({ isSignedIn }: { isSignedIn: boolean }) {
       </div>
 
       <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-        <a href="#tools" onClick={browseTools} className="hero-nav-link">{t("homeHero.tools")}</a>
-        <Link href="/tools" className="hero-nav-link">{t("nav.categories")}</Link>
-        <a href="#faq" onClick={(e) => { const el = document.getElementById("faq"); if (!el) return; e.preventDefault(); window.history.pushState(null, "", "#faq"); el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setMenuOpen(false); }} className="hero-nav-link">{t("nav.faq")}</a>
-        <Button type="button" variant="ghost" size="sm" onClick={toggleLanguage} aria-label={t("homeHero.language")} className="hero-glass-button">
-          <Languages aria-hidden="true" />{language === "en" ? "বাংলা" : "EN"}
+        <Link href="/tools" className="hero-nav-link">{t("nav.dashboard")}</Link>
+        <a href="#faq" onClick={scrollToSection} className="hero-nav-link">{t("nav.faq")}</a>
+        <Button type="button" variant="ghost" size="icon-lg" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel} className="hero-glass-button">
+          <ThemeIcon aria-hidden="true" />
         </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={toggleTheme} aria-label={t("homeHero.theme")} className="hero-glass-button">
-          {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}{t(isDark ? "homeHero.day" : "homeHero.night")}
-        </Button>
-        <Link href={isSignedIn ? "#tools" : "/sign-in"} onClick={isSignedIn ? browseTools : undefined} className="hero-nav-link hero-nav-pill">
-          {t(isSignedIn ? "homeHero.dashboard" : "homeHero.signIn")}
-        </Link>
+        {!isSignedIn && <Link href="/sign-in" className="hero-nav-link hero-nav-pill">
+          {t("homeHero.signIn")}
+        </Link>}
         {isSignedIn && <Button type="button" variant="ghost" size="sm" onClick={() => void signOut()} disabled={signOutPending} aria-label={t("homeHero.signOut")} className="hero-glass-button">
           <LogOut aria-hidden="true" />{t("homeHero.signOut")}
         </Button>}
       </nav>
 
       <div className="flex items-center gap-1.5 md:hidden">
-        <Button type="button" variant="ghost" size="icon-lg" onClick={toggleLanguage} aria-label={t("homeHero.language")} className="hero-glass-button">
-          <Languages aria-hidden="true" />
-        </Button>
-        <Button type="button" variant="ghost" size="icon-lg" onClick={toggleTheme} aria-label={t("homeHero.theme")} className="hero-glass-button">
-          {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+        <Button type="button" variant="ghost" size="icon-lg" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel} className="hero-glass-button">
+          <ThemeIcon aria-hidden="true" />
         </Button>
         <Button type="button" variant="ghost" size="icon-lg" onClick={() => setMenuOpen((open) => !open)} aria-label={t(menuOpen ? "homeHero.closeMenu" : "homeHero.openMenu")} aria-expanded={menuOpen} className="hero-glass-button">
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Button>
         {menuOpen && <div className="hero-mobile-menu absolute top-[calc(100%-2px)] right-4 left-4 flex flex-col gap-1 rounded-2xl p-2 sm:left-auto sm:w-64">
-          <a href="#tools" onClick={browseTools} className="hero-mobile-link">{t("homeHero.tools")}</a>
-          <Link href="/tools" onClick={() => setMenuOpen(false)} className="hero-mobile-link">{t("nav.categories")}</Link>
-          <a href="#faq" onClick={(e) => { const el = document.getElementById("faq"); if (!el) return; e.preventDefault(); window.history.pushState(null, "", "#faq"); el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); setMenuOpen(false); }} className="hero-mobile-link">{t("nav.faq")}</a>
-          <Link href={isSignedIn ? "#tools" : "/sign-in"} onClick={(event) => { if (isSignedIn) browseTools(event); else setMenuOpen(false) }} className="hero-mobile-link">
-            {t(isSignedIn ? "homeHero.dashboard" : "homeHero.signIn")}
-          </Link>
+          <Link href="/tools" onClick={() => setMenuOpen(false)} className="hero-mobile-link">{t("nav.dashboard")}</Link>
+          <a href="#faq" onClick={scrollToSection} className="hero-mobile-link">{t("nav.faq")}</a>
+          {!isSignedIn && <Link href="/sign-in" onClick={() => setMenuOpen(false)} className="hero-mobile-link">
+            {t("homeHero.signIn")}
+          </Link>}
           {isSignedIn && <button type="button" onClick={() => void signOut()} disabled={signOutPending} className="hero-mobile-link disabled:opacity-60">
             <LogOut className="mr-2 size-4" aria-hidden="true" />{t("homeHero.signOut")}
           </button>}

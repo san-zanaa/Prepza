@@ -8,7 +8,7 @@ documents, calculators, career guidance, and everyday productivity tools into
 one clean dashboard — processed locally in the browser wherever possible.
 
 > **Project status:** Phase 1 (foundation) is complete — authentication,
-> dashboard shell, bilingual interface, and theming. Phase 2 includes the
+> dashboard shell, English interface, and theming. Phase 2 includes the
 > Photo & Signature Maker and the Assignment & Lab Report Cover Page Maker.
 
 ## Main features
@@ -25,8 +25,7 @@ one clean dashboard — processed locally in the browser wherever possible.
   defaults are 25 minutes of focus, 5-minute short breaks, and a 15-minute
   break after four completed focus rounds. When a phase ends, the next one
   is ready to start. The countdown survives a page reload.
-- **Bilingual interface** — English and বাংলা with a centralized translation
-  system (compile-time parity between languages).
+- **English interface** ? English labels and navigation across the site.
 - **Accessibility** — Light, Dark, and High-contrast themes; Normal/Large
   text sizes; keyboard-accessible controls; visible focus states; skip link.
   Preferences persist in `localStorage` and apply before hydration (no flash).
@@ -34,7 +33,7 @@ one clean dashboard — processed locally in the browser wherever possible.
   and preset-based export (job photo, signature, passport) with measured file
   sizes. Select Signature to upload an image or draw with a mouse, stylus, or
   finger, then download a 300 × 80 px signature under 60 KB.
-- **Image Tools** (`/image-tools`) — 18 bilingual tools for editing, resizing,
+- **Image Tools** (`/image-tools`) — 18 tools for editing, resizing,
   format conversion, PDF and ZIP export, passport photos, signatures, image
   details, and colors. Image files stay in browser memory.
 
@@ -42,11 +41,11 @@ one clean dashboard — processed locally in the browser wherever possible.
   details in English or Bangla, add an optional PNG or JPEG logo, and choose
   from 20 layouts in a visual gallery with a live A4 preview and PDF
   download. Assignment covers and lab reports each have ten dedicated designs.
-- **ATS CV Builder** (`/cv-builder`) — bilingual split-screen editor with
+- **ATS CV Builder** (`/cv-builder`) — split-screen editor with
   Bangladesh-specific education levels, three single-column templates, a
   fictional fresher sample, multi-page A4 preview, and selectable PDF text.
   Signed-in users can create, edit, duplicate, and delete private CVs.
-- **Career Roadmap & Skill Guide** (`/career-guide`) — a bilingual assessment
+- **Career Roadmap & Skill Guide** (`/career-guide`) — an assessment
   builds a six-month plan with 24 weekly checklists, skill recommendations,
   learning resources, and interview practice. Includes 15 dedicated curricula
   and starting plans for additional and custom career goals.

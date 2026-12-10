@@ -1,4 +1,5 @@
-import { localizeNumber, translations } from "@/data/translations"
+import { documentLabels } from "@/data/document-language"
+import { localizeNumber } from "@/data/translations"
 import {
   activeSections,
   cvLink,
@@ -80,7 +81,7 @@ function metadata(value: string): CvBlock[] {
 }
 
 export function cvDocument(cv: Cv): CvBlock[] {
-  const t = translations[cv.language]
+  const t = documentLabels(cv.language)
   const option = (value: string | undefined) =>
     value ? (t[`cv.option.${value as CvOption}`] ?? "") : ""
   const months = new Intl.DateTimeFormat(

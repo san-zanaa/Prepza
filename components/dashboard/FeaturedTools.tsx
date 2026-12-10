@@ -21,9 +21,9 @@ const POPULAR_TOOL_IDS = [
   "cover-page",
 ] as const
 
-function getCategoryLabel(toolId: string, language: "en" | "bn") {
+function getCategoryLabel(toolId: string) {
   const section = sections.find((s) => (s.toolIds as readonly string[]).includes(toolId))
-  return section?.label[language] ?? ""
+  return section?.label.en ?? ""
 }
 
 export function FeaturedTools() {
@@ -65,7 +65,7 @@ export function FeaturedTools() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {featuredTools.map((tool, index) => {
           const Icon = tool.icon
-          const category = getCategoryLabel(tool.id, language)
+          const category = getCategoryLabel(tool.id)
           return (
             <Link
               key={tool.id}

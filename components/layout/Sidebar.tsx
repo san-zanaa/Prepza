@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation"
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
 import { useId, useState, useSyncExternalStore } from "react"
 
-import { PrepzaLogo } from "@/components/layout/PrepzaLogo"
 import { workspaceGroup } from "@/data/navigation"
 import { sections as toolSections } from "@/data/sections"
-import type { Language, NavItem } from "@/types"
+import type { NavItem } from "@/types"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { cn } from "@/lib/utils"
 
@@ -67,13 +66,11 @@ function findActiveSubKey(pathname: string): string | null {
 function SidebarLinks({
   items,
   pathname,
-  language,
   collapsed,
   onCloseMobile,
 }: {
   items: readonly NavItem[]
   pathname: string
-  language: Language
   collapsed: boolean
   onCloseMobile: () => void
 }) {
@@ -87,7 +84,7 @@ function SidebarLinks({
               href={href}
               onClick={onCloseMobile}
               aria-current={active ? "page" : undefined}
-              title={collapsed ? label[language] : undefined}
+              title={collapsed ? label.en : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors",
                 "focus-visible:outline-2 focus-visible:outline-primary",
@@ -102,7 +99,7 @@ function SidebarLinks({
                 aria-hidden
               />
               <span className={cn("min-w-0 leading-snug", collapsed && "lg:hidden")}>
-                {label[language]}
+                {label.en}
               </span>
             </Link>
           </li>
@@ -118,7 +115,7 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
-  const { t, language } = useTranslations()
+  const { t } = useTranslations()
   const pathname = usePathname()
   const panelPrefix = useId()
   const iconOnly =
@@ -174,34 +171,35 @@ export function Sidebar({
       ) : null}
 
       <aside
+        id="workspace-navigation"
         aria-label={t("nav.mainNavigation")}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[296px] max-w-[calc(100vw-2rem)] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-transform duration-200 lg:sticky lg:top-0 lg:h-svh lg:max-w-none lg:translate-x-0 lg:transition-[width]",
-          mobileOpen ? "translate-x-0" : "-translate-x-full",
-          collapsed && "lg:w-[88px]"
+          "workspace-sidebar fixed inset-y-3 left-3 z-50 flex w-64 max-w-[calc(100vw-1.5rem)] shrink-0 flex-col overflow-hidden rounded-2xl border border-sidebar-border text-sidebar-foreground shadow-[var(--shadow-card)] transition-transform duration-200 motion-reduce:transition-none",
+          "lg:visible lg:sticky lg:inset-auto lg:top-24 lg:my-6 lg:h-[calc(100dvh-7.5rem)] lg:max-w-none lg:translate-x-0 lg:self-start lg:transition-[width]",
+          mobileOpen ? "translate-x-0" : "invisible translate-x-[calc(-100%_-_0.75rem)]",
+          collapsed && "lg:w-[76px]"
         )}
       >
-        {/* Brand + controls */}
         <div
           className={cn(
-            "flex h-16 shrink-0 items-center gap-2.5 border-b border-border px-4",
-            collapsed && "lg:justify-center lg:gap-1 lg:px-2"
+            "flex h-16 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border px-4",
+            collapsed && "lg:justify-center"
           )}
         >
-          <Link
-            href="/"
-            onClick={onCloseMobile}
-            aria-label="Prepza home"
-            className="inline-flex shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+          <p
+            className={cn(
+              "text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase",
+              collapsed && "lg:hidden"
+            )}
           >
-            <PrepzaLogo className="rounded-lg bg-emerald-950" compact={iconOnly} />
-          </Link>
+            {workspaceGroup.label.en}
+          </p>
 
           <button
             type="button"
             onClick={onCloseMobile}
             aria-label={t("common.close")}
-            className="ml-auto flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
+            className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
           >
             <X className="size-5" aria-hidden />
           </button>
@@ -211,10 +209,7 @@ export function Sidebar({
             onClick={onToggleCollapse}
             aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}
             title={collapsed ? t("nav.expand") : t("nav.collapse")}
-            className={cn(
-              "hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:flex",
-              collapsed ? "ml-0" : "ml-auto"
-            )}
+            className="hidden size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:flex"
           >
             {collapsed ? (
               <PanelLeftOpen className="size-4.5" aria-hidden />
@@ -224,20 +219,11 @@ export function Sidebar({
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4">
+        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4">
           <div className="mb-5">
-            <p
-              className={cn(
-                "px-2.5 pb-1.5 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase",
-                collapsed && "lg:hidden"
-              )}
-            >
-              {workspaceGroup.label[language]}
-            </p>
             <SidebarLinks
               items={workspaceGroup.items}
               pathname={pathname}
-              language={language}
               collapsed={collapsed}
               onCloseMobile={onCloseMobile}
             />
@@ -252,10 +238,10 @@ export function Sidebar({
                   <button
                     type="button"
                     onClick={() => toggleSection(id)}
-                    aria-label={label[language]}
+                    aria-label={label.en}
                     aria-expanded={expanded}
                     aria-controls={panelId}
-                    title={iconOnly ? label[language] : undefined}
+                    title={iconOnly ? label.en : undefined}
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start text-sm font-medium transition-colors",
                       "focus-visible:outline-2 focus-visible:outline-primary",
@@ -275,7 +261,7 @@ export function Sidebar({
                     <span
                       className={cn("min-w-0 flex-1", iconOnly && "hidden")}
                     >
-                      {label[language]}
+                      {label.en}
                     </span>
                     <ChevronDown
                       className={cn(
@@ -303,7 +289,6 @@ export function Sidebar({
                           <SidebarLinks
                             items={items}
                             pathname={pathname}
-                            language={language}
                             collapsed={false}
                             onCloseMobile={onCloseMobile}
                           />
@@ -324,22 +309,25 @@ export function Sidebar({
                                 aria-expanded={subExpanded}
                                 aria-controls={subPanelId}
                                 className={cn(
-                                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-semibold transition-colors",
-                                  "focus-visible:outline-2 focus-visible:outline-primary",
+                                  "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start text-xs leading-snug font-semibold transition-colors",
+                                  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
                                   subActive
-                                    ? "text-brand"
+                                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
                                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                 )}
                               >
                                 {SubIcon ? (
-                                  <SubIcon className="size-3.5 shrink-0" aria-hidden />
+                                  <SubIcon
+                                    className={cn("size-4.5 shrink-0", subActive && "text-brand")}
+                                    aria-hidden
+                                  />
                                 ) : null}
-                                <span className="min-w-0 flex-1 truncate">
-                                  {subSection.label[language]}
+                                <span className="min-w-0 flex-1">
+                                  {subSection.label.en}
                                 </span>
                                 <ChevronDown
                                   className={cn(
-                                    "size-3.5 shrink-0 transition-transform motion-reduce:transition-none",
+                                    "size-4 shrink-0 transition-transform motion-reduce:transition-none",
                                     subExpanded && "rotate-180"
                                   )}
                                   aria-hidden
@@ -357,11 +345,10 @@ export function Sidebar({
                                 )}
                               >
                                 <div className="min-h-0 overflow-hidden">
-                                  <div className="ms-2.5 border-s border-border py-0.5 ps-2 pe-0">
+                                  <div className="ms-4.5 border-s border-border py-0.5 ps-1.5">
                                     <SidebarLinks
                                       items={subSection.items}
                                       pathname={pathname}
-                                      language={language}
                                       collapsed={false}
                                       onCloseMobile={onCloseMobile}
                                     />
@@ -384,25 +371,6 @@ export function Sidebar({
             })}
           </ul>
         </nav>
-
-        <div className="shrink-0 border-t border-border px-4 py-3.5">
-          <p
-            className={cn(
-              "text-xs leading-relaxed text-muted-foreground",
-              collapsed && "lg:hidden"
-            )}
-          >
-            {t("nav.privacyNote")}
-          </p>
-          <p
-            className={cn(
-              "text-[0.7rem] tracking-wide text-muted-foreground",
-              collapsed && "lg:hidden"
-            )}
-          >
-            Prepza · {t("appVersion")}
-          </p>
-        </div>
       </aside>
     </>
   )

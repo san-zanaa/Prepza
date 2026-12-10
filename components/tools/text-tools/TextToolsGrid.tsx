@@ -15,7 +15,7 @@ export function TextToolsGrid() {
     const q = query.trim().toLowerCase()
     if (!q) return textTools
     return textTools.filter((tool) => {
-      const hay = `${tool.name.en} ${tool.name.bn} ${tool.description.en} ${tool.description.bn}`.toLowerCase()
+      const hay = `${tool.name.en} ${tool.description.en}`.toLowerCase()
       return hay.includes(q)
     })
   }, [query])

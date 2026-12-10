@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Check, Construction, Star } from "lucide-react"
+import { ArrowRight, Construction, Star } from "lucide-react"
 import { useSyncExternalStore } from "react"
 
 import { Badge } from "@/components/ui/badge"
@@ -42,14 +42,12 @@ export function ToolCard({ tool, headingLevel = 3 }: ToolCardProps) {
           >
             <Icon className="size-5" />
           </span>
-          <Badge className="me-8 gap-1.5">
-            {available ? (
-              <Check className="size-3" aria-hidden />
-            ) : (
+          {!available && (
+            <Badge className="me-8 gap-1.5">
               <Construction className="size-3" aria-hidden />
-            )}
-            {available ? t("common.ready") : t("common.comingSoon")}
-          </Badge>
+              {t("common.comingSoon")}
+            </Badge>
+          )}
         </div>
 
         <div className="min-w-0">

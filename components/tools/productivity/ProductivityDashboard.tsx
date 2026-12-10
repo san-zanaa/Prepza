@@ -48,7 +48,7 @@ export function ProductivityDashboard() {
   const filtered = useMemo(()=>{
     const term=q.trim().toLowerCase()
     if(!term) return productivityTools
-    return productivityTools.filter(t=>`${t.name.en} ${t.name.bn} ${t.description.en} ${t.description.bn}`.toLowerCase().includes(term))
+    return productivityTools.filter(t=>`${t.name.en} ${t.description.en}`.toLowerCase().includes(term))
   },[q])
 
   const quick = productivityTools.filter(t=>recentIds.includes(t.id)).slice(0,4)

@@ -18,7 +18,7 @@ import {
   type SavedPlan,
 } from "../lib/career-guide/storage.ts"
 
-test("all 38 predefined careers have bilingual six-month plans; 15 have specialist material", () => {
+test("all 38 predefined careers have English six-month plans; 15 have specialist material", () => {
   assert.equal(careers.length, 38)
   assert.equal(careers.filter((career) => hasCurriculum(career.id)).length, 15)
   const dedicatedStartingPoints = new Set<string>()
@@ -31,12 +31,7 @@ test("all 38 predefined careers have bilingual six-month plans; 15 have speciali
       assert.equal(month.weekly.length, 4)
       assert.equal(month.weekly.at(-1)?.category, "project")
       for (const task of month.weekly) {
-        assert.ok(
-          task.title.en &&
-            task.title.bn &&
-            task.description.en &&
-            task.description.bn
-        )
+        assert.ok(task.title.en && task.description.en)
       }
     }
     assert.ok(roadmap.skills.length >= 12)
@@ -56,7 +51,7 @@ test("all 38 predefined careers have bilingual six-month plans; 15 have speciali
     assert.ok(
       questions.every(
         ({ answer, explanation, title }) =>
-          answer.bn && explanation.bn && title.bn
+          answer.en && explanation.en && title.en
       )
     )
   }
@@ -105,7 +100,7 @@ test("sequence, exercises, workload and resources reflect the assessment", () =>
   })
   assert.equal(bangla.resources[0].language, "bn")
   assert.notEqual(bangla.context.en, baseline.context.en)
-  assert.notEqual(bangla.languagePractice.bn, baseline.languagePractice.bn)
+  assert.notEqual(bangla.languagePractice.en, baseline.languagePractice.en)
   assert.match(bangla.months[0].weekly[0].description.en, /Watch/)
 })
 
@@ -116,7 +111,7 @@ test("custom careers get a highlighted general plan and invalid fields give acti
     customCareer: "Urban Planner",
   }
   const roadmap = buildRoadmap(custom)
-  assert.equal(roadmap.career.title.bn, "Urban Planner")
+  assert.equal(roadmap.career.title.en, "Urban Planner")
   assert.equal(roadmap.dedicated, false)
   assert.equal(
     validation({ ...custom, customCareer: "  " }, "target"),

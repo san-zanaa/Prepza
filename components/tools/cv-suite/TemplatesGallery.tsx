@@ -16,7 +16,6 @@ import {
 import { cvDocument, type CvBlock } from "@/lib/cv-document"
 import { sampleCvFor } from "@/lib/cv-sample"
 import { readCvDraft, writeCvDraft } from "@/lib/cv-storage"
-import { readLanguage } from "@/lib/storage"
 import { cn } from "@/lib/utils"
 import type { Language } from "@/types"
 
@@ -131,7 +130,7 @@ export function TemplatesGallery({ userId }: { userId: string | null }) {
   function selectTemplate(template: CvTemplate) {
     try {
       const draft = readCvDraft(userId ?? "guest") ?? {
-        cv: blankCv(readLanguage(), "cv"),
+        cv: blankCv("en", "cv"),
         source: null,
         dirty: false,
       }

@@ -29,7 +29,7 @@ type Notice = { key: TranslationKey; error?: boolean }
 type Busy = { id: string; action: "edit" | "rename" | "duplicate" | "delete" }
 
 export function CvManagerTool({ userId }: { userId: string | null }) {
-  const { language, t } = useTranslations()
+  const { t } = useTranslations()
   const router = useRouter()
   const [items, setItems] = useState<CvSummary[]>([])
   const [loading, setLoading] = useState(() => Boolean(userId))
@@ -37,7 +37,7 @@ export function CvManagerTool({ userId }: { userId: string | null }) {
   const [busy, setBusy] = useState<Busy | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
-  const dates = new Intl.DateTimeFormat(language === "bn" ? "bn-BD" : "en-GB", {
+  const dates = new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
   })
 

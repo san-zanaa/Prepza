@@ -1,6 +1,5 @@
 import { ChartNoAxesColumnIncreasing, History, RotateCcw, Shuffle } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { usePreferences } from "@/contexts/PreferencesContext"
 import { classifyWpm, performanceLevels } from "@/lib/productivity-extras/typing"
 import { Metrics, useProductivityText } from "./shared"
 
@@ -26,7 +25,6 @@ export function TypingResults({
   onViewHistory?: () => void
 }) {
   const { label, number } = useProductivityText()
-  const { language } = usePreferences()
   const durationMinutes = duration / 60_000
   const durationLabel =
     Number.isInteger(durationMinutes)
@@ -102,7 +100,7 @@ export function TypingResults({
           {onViewHistory && (
             <Button type="button" variant="outline" className="min-h-11 px-5" onClick={onViewHistory}>
               <History aria-hidden />
-              {language === "bn" ? "ইতিহাস" : "View History"}
+              {"View History"}
             </Button>
           )}
         </div>

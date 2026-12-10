@@ -1,4 +1,4 @@
-import { bilingual as b, type Bilingual } from "./catalog.ts"
+import { englishText as b, type CareerText } from "./catalog.ts"
 
 export type Difficulty = "beginner" | "intermediate" | "advanced"
 
@@ -6,18 +6,18 @@ export interface InterviewQuestion {
   id: string
   level: Difficulty
   category: "technical" | "scenario" | "hr"
-  title: Bilingual
-  answer: Bilingual
-  explanation: Bilingual
-  example?: Bilingual
+  title: CareerText
+  answer: CareerText
+  explanation: CareerText
+  example?: CareerText
 }
 
 export interface InterviewCase {
-  topic: Bilingual
-  concept: Bilingual
-  scenario: Bilingual
-  response: Bilingual
-  judgment: Bilingual
+  topic: CareerText
+  concept: CareerText
+  scenario: CareerText
+  response: CareerText
+  judgment: CareerText
 }
 
 export function caseBank(rows: string): InterviewCase[] {
@@ -27,10 +27,7 @@ export function caseBank(rows: string): InterviewCase[] {
     .map((row) => {
       const [topic, concept, scenario, response, judgment] = row
         .split(";")
-        .map((cell) => {
-          const [en, bn] = cell.split("|")
-          return b(en, bn)
-        })
+        .map(b)
       return { topic, concept, scenario, response, judgment }
     })
 }

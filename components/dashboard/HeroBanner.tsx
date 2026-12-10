@@ -31,10 +31,6 @@ export function HeroBanner({ userName }: HeroBannerProps) {
       label: t("dashboard.stats.sections"),
     },
     {
-      value: localizeNumber(2, language),
-      label: t("dashboard.stats.languages"),
-    },
-    {
       value: t("dashboard.stats.localValue"),
       label: t("dashboard.stats.local"),
     },
@@ -60,7 +56,7 @@ export function HeroBanner({ userName }: HeroBannerProps) {
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 border-t border-border/80 px-5 py-5 sm:grid-cols-4 sm:px-8">
+      <dl className="grid grid-cols-2 gap-3 border-t border-border/80 px-5 py-5 sm:grid-cols-3 sm:px-8">
         {stats.map((stat) => (
           <div
             key={stat.label}

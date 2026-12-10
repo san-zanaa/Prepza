@@ -1,7 +1,7 @@
 import {
-  bilingual as b,
+  englishText as b,
   findCareer,
-  type Bilingual,
+  type CareerText,
   type Career,
 } from "../../data/career-guide/catalog.ts"
 import {
@@ -24,104 +24,68 @@ const curricula: Record<string, Milestone[]> = {
 }
 
 const fullStackReview: Milestone = {
-  title: b("Cross-layer reliability", "অ্যাপের সব স্তরে নির্ভরযোগ্যতা"),
+  title: b("Cross-layer reliability"),
   topics: [
-    b("Idempotent booking requests", "আইডেমপোটেন্ট বুকিং রিকোয়েস্ট"),
-    b("Retry and conflict handling", "রিট্রাই ও কনফ্লিক্ট ব্যবস্থাপনা"),
-    b("Booking audit history", "বুকিং অডিট হিস্ট্রি"),
+    b("Idempotent booking requests"),
+    b("Retry and conflict handling"),
+    b("Booking audit history"),
   ],
-  project: b(
-    "Demonstrate a booking retry after a lost response without creating a duplicate",
-    "রেসপন্স হারানোর পর ডুপ্লিকেট ছাড়া বুকিং রিট্রাই দেখান"
-  ),
+  project: b("Demonstrate a booking retry after a lost response without creating a duplicate"),
 }
 
 export const hasCurriculum = (id: string) => Object.hasOwn(curricula, id)
 
 export type TaskCategory = "study" | "practice" | "project" | "reviewTask"
 
-const methodInstructions: Record<Method, (topic: Bilingual) => Bilingual> = {
+const methodInstructions: Record<Method, (topic: CareerText) => CareerText> = {
   video: (topic) =>
-    b(
-      `Watch a lesson on ${topic.en}. Pause and reproduce one example.`,
-      `${topic.bn} নিয়ে একটি পাঠ দেখুন। থামিয়ে একটি উদাহরণ নিজে করুন।`
-    ),
+    b(`Watch a lesson on ${topic.en}. Pause and reproduce one example.`),
   docs: (topic) =>
-    b(
-      `Read a reference on ${topic.en} and annotate one working example.`,
-      `${topic.bn} নিয়ে রেফারেন্স পড়ে একটি কার্যকর উদাহরণে টীকা লিখুন।`
-    ),
+    b(`Read a reference on ${topic.en} and annotate one working example.`),
   projects: (topic) =>
-    b(
-      `Add one use of ${topic.en} to this month’s project and record what changed.`,
-      `এই মাসের প্রকল্পে ${topic.bn} ব্যবহার করে কী বদলেছে লিখুন।`
-    ),
+    b(`Add one use of ${topic.en} to this month’s project and record what changed.`),
   reading: (topic) =>
-    b(
-      `Read about ${topic.en} and summarize two points in your own words.`,
-      `${topic.bn} নিয়ে পড়ে নিজের ভাষায় দুটি মূল কথা লিখুন।`
-    ),
+    b(`Read about ${topic.en} and summarize two points in your own words.`),
   interactive: (topic) =>
-    b(
-      `Solve one exercise about ${topic.en}. Check your result and record a correction.`,
-      `${topic.bn} নিয়ে একটি অনুশীলন করুন। ফল যাচাই করে একটি সংশোধন লিখুন।`
-    ),
+    b(`Solve one exercise about ${topic.en}. Check your result and record a correction.`),
 }
 
 const fallbackPhases = [
   [
-    b("Research the role", "ভূমিকা নিয়ে গবেষণা"),
-    b("Role responsibilities", "ভূমিকার দায়িত্ব"),
-    b("Evidence from role descriptions", "পদের বর্ণনা থেকে প্রমাণ"),
-    b(
-      "Compare three role descriptions and list recurring tasks",
-      "তিনটি পদের বর্ণনা তুলনা করে সাধারণ কাজের তালিকা করুন"
-    ),
+    b("Research the role"),
+    b("Role responsibilities"),
+    b("Evidence from role descriptions"),
+    b("Compare three role descriptions and list recurring tasks"),
   ],
   [
-    b("Learn the foundation", "ভিত্তি শিখুন"),
-    b("Vocabulary and workflow", "পরিভাষা ও ওয়ার্কফ্লো"),
-    b("Worked examples", "সমাধান করা উদাহরণ"),
-    b(
-      "Recreate one small existing example using cleared sample materials",
-      "অনুমোদিত নমুনা দিয়ে একটি ছোট বিদ্যমান উদাহরণ আবার তৈরি করুন"
-    ),
+    b("Learn the foundation"),
+    b("Vocabulary and workflow"),
+    b("Worked examples"),
+    b("Recreate one small existing example using cleared sample materials"),
   ],
   [
-    b("Practice the workflow", "ওয়ার্কফ্লো অনুশীলন"),
-    b("Task breakdown", "কাজ ভাগ করা"),
-    b("Quality checks", "মান যাচাই"),
-    b(
-      "Complete one end-to-end practice task and record its constraints",
-      "শুরু থেকে শেষ পর্যন্ত একটি অনুশীলন করে সীমা লিখুন"
-    ),
+    b("Practice the workflow"),
+    b("Task breakdown"),
+    b("Quality checks"),
+    b("Complete one end-to-end practice task and record its constraints"),
   ],
   [
-    b("Create a project draft", "প্রকল্পের খসড়া বানান"),
-    b("Project scope", "প্রকল্পের পরিসর"),
-    b("Acceptance criteria", "গ্রহণের মানদণ্ড"),
-    b(
-      "Create a first draft and check it against three acceptance criteria",
-      "প্রথম খসড়া বানিয়ে তিনটি মানদণ্ডে যাচাই করুন"
-    ),
+    b("Create a project draft"),
+    b("Project scope"),
+    b("Acceptance criteria"),
+    b("Create a first draft and check it against three acceptance criteria"),
   ],
   [
-    b("Review and refine", "পর্যালোচনা ও উন্নতি"),
-    b("Peer feedback", "সহপাঠীর মতামত"),
-    b("Revision priorities", "সংশোধনের অগ্রাধিকার"),
-    b(
-      "Get one review and document changes and remaining limitations",
-      "একটি পর্যালোচনা নিয়ে পরিবর্তন ও সীমাবদ্ধতা লিখুন"
-    ),
+    b("Review and refine"),
+    b("Peer feedback"),
+    b("Revision priorities"),
+    b("Get one review and document changes and remaining limitations"),
   ],
   [
-    b("Present your work", "কাজ উপস্থাপন করুন"),
-    b("Portfolio walkthrough", "পোর্টফোলিও ব্যাখ্যা"),
-    b("Interview rehearsal", "ইন্টারভিউ অনুশীলন"),
-    b(
-      "Present your work in five minutes and write a next-month plan",
-      "পাঁচ মিনিটে কাজ দেখিয়ে পরের মাসের পরিকল্পনা লিখুন"
-    ),
+    b("Present your work"),
+    b("Portfolio walkthrough"),
+    b("Interview rehearsal"),
+    b("Present your work in five minutes and write a next-month plan"),
   ],
 ]
 
@@ -149,12 +113,9 @@ export function careerFor(profile: Assessment): Career {
     findCareer(profile.career) ?? {
       id: "custom",
       group: "public",
-      title: b(custom, custom),
-      focus: b(custom, custom),
-      artifact: b(
-        "a first role-relevant project",
-        "ভূমিকা অনুযায়ী একটি প্রথম প্রকল্প"
-      ),
+      title: b(custom),
+      focus: b(custom),
+      artifact: b("a first role-relevant project"),
     }
   )
 }
@@ -177,7 +138,7 @@ function taskDifficulty(
 }
 
 function topicActivity(
-  topic: Bilingual,
+  topic: CareerText,
   method: Method,
   applied: boolean,
   weeklyMinutes: number,
@@ -185,79 +146,40 @@ function topicActivity(
 ) {
   if (finalWeek) {
     if (weeklyMinutes < 120)
-      return b(
-        `Mini version. Set aside one study session: ${topic.en}. Save a small draft and note your next step.`,
-        `ছোট সংস্করণ। একটি পড়ার সেশন রাখুন: ${topic.bn}। ছোট খসড়া রেখে পরের পদক্ষেপ লিখুন।`
-      )
+      return b(`Mini version. Set aside one study session: ${topic.en}. Save a small draft and note your next step.`)
     if (applied)
-      return b(
-        `${topic.en}. Test one realistic exception and explain a trade-off in your notes.`,
-        `${topic.bn}। বাস্তব একটি ব্যতিক্রম পরীক্ষা করে নোটে সিদ্ধান্তের যুক্তি লিখুন।`
-      )
-    return b(
-      `${topic.en}. Save evidence of the result and list one improvement.`,
-      `${topic.bn}। ফলের প্রমাণ রাখুন ও একটি উন্নতি লিখুন।`
-    )
+      return b(`${topic.en}. Test one realistic exception and explain a trade-off in your notes.`)
+    return b(`${topic.en}. Save evidence of the result and list one improvement.`)
   }
   if (weeklyMinutes < 60)
-    return b(
-      `Use a short example to recall one idea about ${topic.en}. Write one sentence showing how you would use it.`,
-      `${topic.bn} নিয়ে একটি ছোট উদাহরণ দেখুন। কীভাবে ব্যবহার করবেন এক বাক্যে লিখুন।`
-    )
+    return b(`Use a short example to recall one idea about ${topic.en}. Write one sentence showing how you would use it.`)
   if (applied)
-    return b(
-      `Use this format: ${methods[method].en}. Compare two approaches to ${topic.en} and record the limitation of your choice.`,
-      `এই পদ্ধতি নিন: ${methods[method].bn}। ${topic.bn} নিয়ে দুটি পদ্ধতি তুলনা করে বাছাইয়ের সীমা লিখুন।`
-    )
+    return b(`Use this format: ${methods[method].en}. Compare two approaches to ${topic.en} and record the limitation of your choice.`)
   return methodInstructions[method](topic)
 }
 
-function foundation(profile: Assessment, career: Career): Bilingual {
+function foundation(profile: Assessment, career: Career): CareerText {
   if (profile.education === "ssc" || profile.education === "hsc") {
-    return b(
-      "Use a school or community example. Explain your choices without relying on specialist vocabulary.",
-      "স্কুল বা এলাকার একটি উদাহরণ নিন। কঠিন পরিভাষা ছাড়া সিদ্ধান্ত বুঝিয়ে বলুন।"
-    )
+    return b("Use a school or community example. Explain your choices without relying on specialist vocabulary.")
   }
   if (profile.education === "diploma") {
-    return b(
-      "Connect the exercise to a lab workflow and retain steps someone else can repeat.",
-      "অনুশীলনটি ল্যাবের কাজের সঙ্গে মিলিয়ে অন্য কেউ পুনরাবৃত্তি করতে পারে এমন ধাপ রাখুন।"
-    )
+    return b("Connect the exercise to a lab workflow and retain steps someone else can repeat.")
   }
   if (profile.subject.trim()) {
-    return b(
-      `Use an example from ${profile.subject.trim()} to demonstrate ${career.focus.en}.`,
-      `${profile.subject.trim()} থেকে উদাহরণ নিয়ে ${career.focus.bn} দেখান।`
-    )
+    return b(`Use an example from ${profile.subject.trim()} to demonstrate ${career.focus.en}.`)
   }
   if (profile.education === "graduate" || profile.education === "masters") {
-    return b(
-      "Use prior coursework or research as evidence and record one limitation.",
-      "আগের কোর্স বা গবেষণা প্রমাণ হিসেবে ব্যবহার করে একটি সীমাবদ্ধতা লিখুন।"
-    )
+    return b("Use prior coursework or research as evidence and record one limitation.")
   }
-  return b(
-    "Pick a familiar campus or local example so you can focus on practicing the workflow.",
-    "অনুশীলনে মন দিতে পরিচিত ক্যাম্পাস বা স্থানীয় উদাহরণ বেছে নিন।"
-  )
+  return b("Pick a familiar campus or local example so you can focus on practicing the workflow.")
 }
 
-function languagePractice(profile: Assessment): Bilingual {
+function languagePractice(profile: Assessment): CareerText {
   if (profile.language === "bn")
-    return b(
-      "Keep your notes in Bangla and retain English technical keywords for reference.",
-      "বাংলায় নোট লিখুন এবং রেফারেন্সের জন্য ইংরেজি টেকনিক্যাল শব্দ রাখুন।"
-    )
+    return b("Keep your notes in Bangla and retain English technical keywords for reference.")
   if (profile.language === "en")
-    return b(
-      "Write your recap in English and check unfamiliar terms against the reference.",
-      "ইংরেজিতে সারাংশ লিখুন ও অপরিচিত শব্দ রেফারেন্সে মিলিয়ে দেখুন।"
-    )
-  return b(
-    "Keep a short Bangla explanation and an English glossary for new terms.",
-    "নতুন শব্দের জন্য ছোট বাংলা ব্যাখ্যা ও ইংরেজি শব্দের তালিকা রাখুন।"
-  )
+    return b("Write your recap in English and check unfamiliar terms against the reference.")
+  return b("Keep a short Bangla explanation and an English glossary for new terms.")
 }
 
 export function buildRoadmap(profile: Assessment) {
@@ -279,8 +201,7 @@ export function buildRoadmap(profile: Assessment) {
     ) ||
     base[0].topics.some(
       (topic) =>
-        custom.includes(topic.en.toLocaleLowerCase()) ||
-        custom.includes(topic.bn.toLocaleLowerCase())
+        custom.includes(topic.en.toLocaleLowerCase())
     )
   const firstApplied =
     profile.level === "advanced" ||
@@ -344,10 +265,7 @@ export function buildRoadmap(profile: Assessment) {
           description,
           extra:
             weeklyMinutes - baseMinutes >= 30 && !finalWeek
-              ? b(
-                  `Use a second session to practice another example of ${topic.en} and note where your first result differed.`,
-                  `দ্বিতীয় সেশনে ${topic.bn}-এর আরেকটি উদাহরণ করে প্রথম ফলের সঙ্গে পার্থক্য লিখুন।`
-                )
+              ? b(`Use a second session to practice another example of ${topic.en} and note where your first result differed.`)
               : null,
         }
       }
@@ -359,18 +277,9 @@ export function buildRoadmap(profile: Assessment) {
       weekly,
       criteria:
         weeklyMinutes < 120
-          ? b(
-              "Finish the weekly exercises and keep a small project draft with a next step.",
-              "সাপ্তাহিক অনুশীলন শেষ করে পরবর্তী পদক্ষেপসহ ছোট প্রকল্পের খসড়া রাখুন।"
-            )
-          : b(
-              "Complete all four weeks and keep a working project result with a written quality check.",
-              "চার সপ্তাহ শেষ করে লিখিত মান যাচাইসহ প্রকল্পের কার্যকর ফল রেখে দিন।"
-            ),
-      outcome: b(
-        `A piece of work you can explain using ${milestone.topics[0].en} and ${milestone.topics[1].en}.`,
-        `${milestone.topics[0].bn} ও ${milestone.topics[1].bn} ব্যবহার করে ব্যাখ্যা করা যায় এমন কাজ।`
-      ),
+          ? b("Finish the weekly exercises and keep a small project draft with a next step.")
+          : b("Complete all four weeks and keep a working project result with a written quality check."),
+      outcome: b(`A piece of work you can explain using ${milestone.topics[0].en} and ${milestone.topics[1].en}.`),
     }
   })
   const seen = new Set<string>()

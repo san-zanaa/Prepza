@@ -7,16 +7,13 @@ type Label =
     ? Name
     : never
 
-const formats = {
-  en: new Intl.NumberFormat("en", { maximumFractionDigits: 1 }),
-  bn: new Intl.NumberFormat("bn-BD", { maximumFractionDigits: 1 }),
-}
+const numberFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 1 })
 
 export function useProductivityText() {
-  const { t, language } = useTranslations()
+  const { t } = useTranslations()
   return {
     label: (key: Label) => t(`productivityExtras.${key}`),
-    number: (value: number) => formats[language].format(value),
+    number: (value: number) => numberFormat.format(value),
   }
 }
 

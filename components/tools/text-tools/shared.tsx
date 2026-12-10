@@ -5,14 +5,13 @@ import { Copy, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { usePreferences } from "@/contexts/PreferencesContext"
-import { textToolsBn, textToolsEn, type TextToolsKey } from "@/data/text-tools/translations"
+import { textToolsEn, type TextToolsKey } from "@/data/text-tools/translations"
 
 export function useTextToolsText() {
   const { language } = usePreferences()
-  const dict = language === "bn" ? textToolsBn : textToolsEn
-  const t = (key: TextToolsKey) => dict[key]
+  const t = (key: TextToolsKey) => textToolsEn[key]
   const number = (value: number, digits = 0) =>
-    new Intl.NumberFormat(language === "bn" ? "bn-BD" : "en-US", {
+    new Intl.NumberFormat("en-US", {
       maximumFractionDigits: digits,
       minimumFractionDigits: digits,
     }).format(value)

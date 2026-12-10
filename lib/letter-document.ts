@@ -1,4 +1,4 @@
-import { translations } from "@/data/translations"
+import { documentLabels } from "@/data/document-language"
 import type { CvBlock } from "@/lib/cv-document"
 import {
   formatLetterDate,
@@ -45,7 +45,7 @@ function detailBlocks(...values: (string | undefined)[]): CvBlock[] {
 }
 
 export function letterDocument(letter: Letter): CvBlock[] {
-  const t = translations[letter.language]
+  const t = documentLabels(letter.language)
   const value = (field: LetterField) => letter.fields[field]?.trim() ?? ""
   const blocks: CvBlock[] = []
 

@@ -15,7 +15,7 @@ import { listSavedCvs, openSavedCv } from "@/lib/cv-storage"
 type Notice = { key: TranslationKey; error?: boolean }
 
 export function CvExportTool({ userId }: { userId: string | null }) {
-  const { language, t } = useTranslations()
+  const { t } = useTranslations()
   const router = useRouter()
   const [items, setItems] = useState<CvSummary[]>([])
   const [loading, setLoading] = useState(() => Boolean(userId))
@@ -23,7 +23,7 @@ export function CvExportTool({ userId }: { userId: string | null }) {
   const [busyId, setBusyId] = useState<string | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
-  const dates = new Intl.DateTimeFormat(language === "bn" ? "bn-BD" : "en-GB", {
+  const dates = new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
   })
 

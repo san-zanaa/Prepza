@@ -9,7 +9,6 @@ import { Metrics, editorClass, useProductivityText } from "./shared"
 
 const words = {
   en: { title: "Typing Practice", description: "Practice at your own pace. The clock starts when you begin typing.", category: "Category", difficulty: "Difficulty", passage: "Practice passage", input: "Type the passage here", progress: "Progress", time: "Time taken", wpm: "Net WPM", accuracy: "Accuracy", correct: "Correct characters", incorrect: "Incorrect characters", finish: "Practice complete", retry: "Try again", next: "Next passage", change: "Change category", seconds: "seconds", privacy: "Practice text stays in this tab." },
-  bn: { title: "টাইপিং অনুশীলন", description: "নিজের গতিতে অনুশীলন করুন। টাইপ শুরু করলে সময় গণনা শুরু হবে।", category: "বিভাগ", difficulty: "কঠিনতার স্তর", passage: "অনুশীলনের লেখা", input: "লেখাটি এখানে টাইপ করুন", progress: "অগ্রগতি", time: "ব্যয়িত সময়", wpm: "নেট WPM", accuracy: "নির্ভুলতা", correct: "সঠিক অক্ষর", incorrect: "ভুল অক্ষর", finish: "অনুশীলন শেষ", retry: "আবার চেষ্টা করুন", next: "পরের লেখা", change: "বিভাগ বদলান", seconds: "সেকেন্ড", privacy: "অনুশীলনের লেখা এই ট্যাবেই থাকে।" },
 }
 
 export function TypingPractice() {

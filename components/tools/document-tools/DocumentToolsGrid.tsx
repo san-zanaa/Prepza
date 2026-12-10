@@ -10,7 +10,7 @@ import { documentHub, documentTools } from "@/data/document-tools"
 export function DocumentToolsGrid() {
   const { language } = usePreferences()
   const [query, setQuery] = useState("")
-  const search = language === "bn" ? "ডকুমেন্ট টুল খুঁজুন" : "Search document tools"
+  const search = "Search document tools"
   const term = query.trim().normalize("NFC").toLowerCase()
   const visible = documentTools.filter((tool) => [tool.id, ...Object.values(tool.name), ...Object.values(tool.description)]
     .some((text) => text.normalize("NFC").toLowerCase().includes(term)))
@@ -21,6 +21,6 @@ export function DocumentToolsGrid() {
       <Input type="search" className="pl-9" value={query} placeholder={search} onChange={(event) => setQuery(event.target.value)} />
     </label>
     {visible.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{visible.map((tool) => <ToolCard key={tool.id} tool={tool} />)}</div> :
-      <p role="status" className="rounded-xl border border-dashed border-border bg-surface p-6 text-sm text-muted-foreground">{language === "bn" ? "কোনো টুল পাওয়া যায়নি।" : "No document tools match your search."}</p>}
+      <p role="status" className="rounded-xl border border-dashed border-border bg-surface p-6 text-sm text-muted-foreground">{"No document tools match your search."}</p>}
   </div>
 }

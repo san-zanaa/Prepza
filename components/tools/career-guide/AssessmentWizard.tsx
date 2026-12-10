@@ -13,7 +13,7 @@ import {
   sampleAssessment,
   type Assessment,
 } from "@/data/career-guide/assessment"
-import type { Bilingual } from "@/data/career-guide/catalog"
+import type { CareerText } from "@/data/career-guide/catalog"
 import { careerFor } from "@/lib/career-guide/roadmap"
 import { steps, validation, type Draft } from "@/lib/career-guide/storage"
 import { CareerPicker } from "./CareerPicker"
@@ -29,7 +29,7 @@ import {
 } from "./shared"
 
 type OptionProps<T extends string> = {
-  options: Record<T, Bilingual>
+  options: Record<T, CareerText>
   multiple?: boolean
   value: T[]
   onChange: (value: T) => void
