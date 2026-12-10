@@ -28,7 +28,7 @@ export default async function DashboardPage() {
         </div>
       </Destination>
 
-      <Destination id="featured" align="left" size="lg" spacious>
+      <Destination id="featured" align="center" size="full" spacious>
         <FeaturedTools />
       </Destination>
 
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
         <HowItWorks />
       </Destination>
 
-      <Destination id="faq" align="right" size="lg" spacious>
+      <Destination id="faq" align="center" size="lg" spacious>
         <FaqSection />
       </Destination>
     </HomeHeroTransition>

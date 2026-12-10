@@ -62,7 +62,7 @@ export function FeaturedTools() {
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
         {featuredTools.map((tool, index) => {
           const Icon = tool.icon
           const category = getCategoryLabel(tool.id)
@@ -70,34 +70,35 @@ export function FeaturedTools() {
             <Link
               key={tool.id}
               href={tool.href}
-              className={`pond-card pond-card-interactive pond-float-soft group flex h-full flex-col p-5 pond-float-delay-${(index % 5) + 1}`}
+              className={`pond-card pond-card-interactive pond-float-soft group relative flex h-full min-h-60 flex-col overflow-hidden p-5 sm:p-6 pond-float-delay-${(index % 5) + 1}`}
             >
-              <div className="flex items-start justify-between gap-3">
+              <span aria-hidden className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full bg-primary/12 blur-2xl transition-transform duration-500 group-hover:scale-150" />
+              <div className="relative flex items-start justify-between gap-3">
                 <span
                   aria-hidden
-                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-brand transition-all duration-200 group-hover:-translate-y-0.5 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-[0_8px_20px_rgba(63,122,83,0.22)]"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-brand shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-lg"
                 >
                   <Icon className="size-5" />
                 </span>
                 {category ? (
-                  <span className="rounded-full border border-primary/15 bg-white/45 px-2.5 py-1 text-[11px] font-medium text-muted-foreground dark:bg-white/8">
+                  <span className="line-clamp-1 rounded-full border border-border/80 bg-background/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-sm">
                     {category}
                   </span>
                 ) : null}
               </div>
 
-              <h3 className="mt-5 text-lg leading-snug font-semibold text-foreground">
+              <h3 className="relative mt-5 min-h-12 text-lg leading-snug font-semibold text-foreground sm:text-xl">
                 {tool.name[language]}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="relative mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {tool.description[language]}
               </p>
 
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand">
+              <span className="relative mt-5 inline-flex items-center gap-2 self-start text-sm font-semibold text-brand">
                 {t("featured.cta")}
                 <span
                   aria-hidden
-                  className="flex size-7 items-center justify-center rounded-full border border-primary/20 bg-primary/10 transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-primary/35 group-hover:bg-primary/15"
+                  className="flex size-7 items-center justify-center rounded-full border border-primary/20 bg-primary/10 transition-all duration-300 group-hover:translate-x-1 group-hover:border-primary/35 group-hover:bg-primary group-hover:text-primary-foreground"
                 >
                   <ArrowUpRight className="size-3.5" />
                 </span>

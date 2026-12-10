@@ -21,16 +21,16 @@ export function Footer() {
     "text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary rounded-sm"
 
   return (
-    <footer className="pond-sheet mx-auto mt-5 mb-6 w-full max-w-6xl px-6 py-7 sm:px-8">
+    <footer className="pond-card mx-auto mt-5 mb-6 w-full max-w-6xl px-6 py-7 sm:px-8">
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:gap-10">
         <div className="max-w-sm">
           <Link href="/" className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-primary" aria-label="Prepza home">
             <Image
-              src="/brand/prepza-pond-logo.png"
+              src="/assets/logo.png"
               alt="Prepza"
               width={1536}
               height={514}
-              className="h-8 w-auto object-contain dark:brightness-110"
+              className="h-8 w-auto object-contain"
             />
           </Link>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">

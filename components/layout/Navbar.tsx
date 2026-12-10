@@ -4,14 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useSyncExternalStore, useState } from "react"
-import {
-  ChevronDown,
-  Loader2,
-  LogOut,
-  Menu,
-  Moon,
-  Sun,
-} from "lucide-react"
+import { ChevronDown, Loader2, LogOut, Menu, Moon, Sun } from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
 import { PrepzaLogo } from "@/components/layout/PrepzaLogo"
@@ -47,7 +40,6 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
     getClientMounted,
     getServerMounted
   )
-
   const isDark = mounted && resolvedTheme === "dark"
   const ThemeIcon = isDark ? Sun : Moon
 
@@ -76,7 +68,7 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
   }
 
   return (
-    <header className="pond-navbar sticky top-2 z-30 mx-2 mt-2 flex min-h-14 shrink-0 items-center gap-1.5 rounded-2xl border px-2 py-1.5 sm:top-4 sm:mx-6 sm:mt-4 sm:gap-3 sm:px-4 lg:mx-8">
+    <header className="pond-navbar sticky top-2 z-30 mx-2 mt-2 flex min-h-12 shrink-0 items-center gap-1.5 rounded-2xl border px-2 py-1 sm:top-4 sm:mx-6 sm:mt-4 sm:gap-3 sm:px-4 lg:mx-8">
       <button
         type="button"
         onClick={onOpenMenu}
@@ -90,14 +82,20 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
 
       <Link
         href="/"
-        className="inline-flex w-20 min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary min-[360px]:w-24 sm:w-32"
+        className="inline-flex w-[4.25rem] min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary min-[360px]:w-20 sm:w-32"
         aria-label="Prepza home"
       >
         <PrepzaLogo />
       </Link>
 
-      <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
-        <ToolSearch className="hidden w-52 min-w-0 md:block lg:w-64" />
+      <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+        <Link
+          href="/"
+          className="pond-control flex h-9 shrink-0 items-center rounded-lg px-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary min-[360px]:px-2 sm:px-3 sm:text-sm"
+        >
+          Home
+        </Link>
+        <ToolSearch expandable className="shrink-0" />
 
         {/* Theme (dark / light) */}
         <Button
@@ -165,7 +163,10 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
           </PopoverMenu>
         ) : (
           <Link
-            className={cn(buttonVariants(), "shrink-0 rounded-full px-3 sm:px-5")}
+            className={cn(
+              buttonVariants(),
+              "shrink-0 rounded-full px-2 text-xs sm:px-5 sm:text-sm"
+            )}
             href={`/sign-in${accountQuery}`}
           >
             {t("auth.signIn")}
