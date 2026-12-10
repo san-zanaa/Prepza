@@ -29,9 +29,21 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
   }, [resolvedTheme, visible])
 
   useEffect(() => {
-    const pointerTarget = frame.current?.parentElement
-    if (!pointerTarget) return
-    const target = pointerTarget
+    const frameElement = frame.current
+    const pointerTarget = frameElement?.parentElement
+    if (!frameElement || !pointerTarget) return
+    const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const handledPointerEvents = new WeakSet<PointerEvent>()
+
+    function claimPointerEvent(event: PointerEvent) {
+      if (handledPointerEvents.has(event)) return false
+      handledPointerEvents.add(event)
+      return true
+    }
+
+    function canSendPointer() {
+      return latestState.current.visible && !document.hidden && !reducedMotionPreference.matches
+    }
 
     function sendCameraProgress() {
       const doc = document.documentElement
@@ -75,15 +87,16 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
     }
 
     function getNormalizedPoint(event: PointerEvent) {
-      const bounds = target.getBoundingClientRect()
-      if (bounds.width === 0 || bounds.height === 0) return null
+      if (window.innerWidth === 0 || window.innerHeight === 0) return null
       return {
-        nx: Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width)),
-        ny: Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height)),
+        nx: Math.min(1, Math.max(0, event.clientX / window.innerWidth)),
+        ny: Math.min(1, Math.max(0, event.clientY / window.innerHeight)),
       }
     }
 
     function handlePointerMove(event: PointerEvent) {
+      if (!claimPointerEvent(event)) return
+      if (!canSendPointer()) return
       const point = getNormalizedPoint(event)
       if (!point) return
       latestPointer.current = { kind: "pointermove", ...point }
@@ -91,34 +104,45 @@ export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
       pointerFrame.current = window.requestAnimationFrame(() => {
         pointerFrame.current = 0
         const pointer = latestPointer.current
-        if (pointer) sendPointer(pointer.kind, pointer.nx, pointer.ny)
+        if (pointer && canSendPointer()) sendPointer(pointer.kind, pointer.nx, pointer.ny)
       })
     }
 
     function handlePointerDown(event: PointerEvent) {
+      if (!claimPointerEvent(event)) return
+      if (!canSendPointer()) return
       const point = getNormalizedPoint(event)
       if (point) sendPointer("pointerdown", point.nx, point.ny)
     }
 
     function handlePointerLeave() {
+      if (!canSendPointer()) return
       frame.current?.contentWindow?.postMessage(
         { type: "prepza-koi-pointer", kind: "pointerleave" },
         "*"
       )
     }
 
-    target.addEventListener("pointermove", handlePointerMove)
-    target.addEventListener("pointerdown", handlePointerDown)
-    target.addEventListener("pointerleave", handlePointerLeave)
+    pointerTarget.addEventListener("pointermove", handlePointerMove, { passive: true })
+    pointerTarget.addEventListener("pointerdown", handlePointerDown, { passive: true })
+    pointerTarget.addEventListener("pointerleave", handlePointerLeave)
+    window.addEventListener("pointermove", handlePointerMove, { passive: true })
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true })
+    window.addEventListener("blur", handlePointerLeave)
+    document.documentElement.addEventListener("mouseleave", handlePointerLeave)
     window.addEventListener("message", handleReady)
     window.addEventListener("scroll", scheduleCameraProgress, { passive: true })
     window.addEventListener("resize", scheduleCameraProgress, { passive: true })
     scheduleCameraProgress()
 
     return () => {
-      target.removeEventListener("pointermove", handlePointerMove)
-      target.removeEventListener("pointerdown", handlePointerDown)
-      target.removeEventListener("pointerleave", handlePointerLeave)
+      pointerTarget.removeEventListener("pointermove", handlePointerMove)
+      pointerTarget.removeEventListener("pointerdown", handlePointerDown)
+      pointerTarget.removeEventListener("pointerleave", handlePointerLeave)
+      window.removeEventListener("pointermove", handlePointerMove)
+      window.removeEventListener("pointerdown", handlePointerDown)
+      window.removeEventListener("blur", handlePointerLeave)
+      document.documentElement.removeEventListener("mouseleave", handlePointerLeave)
       window.removeEventListener("message", handleReady)
       window.removeEventListener("scroll", scheduleCameraProgress)
       window.removeEventListener("resize", scheduleCameraProgress)

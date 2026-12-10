@@ -32,9 +32,15 @@ function useHeroProgress(
       const stickyElement = sticky.current
       if (!stageElement || !stickyElement) return
       const distance = Math.max(1, stageElement.offsetHeight - stickyElement.offsetHeight)
-      const progress = motionPreference.matches
-        ? 0
-        : Math.min(1, Math.max(0, -stageElement.getBoundingClientRect().top / distance))
+      const scrollProgress = Math.min(
+        1,
+        Math.max(0, -stageElement.getBoundingClientRect().top / distance)
+      )
+      const progress = motionPreference.matches ? 0 : scrollProgress
+      document.documentElement.style.setProperty(
+        "--pond-veil-opacity",
+        String(scrollProgress)
+      )
       stageElement.style.setProperty("--hero-clip", `${progress * 100}%`)
       stageElement.style.setProperty("--hero-scale", String(1 - progress * 0.035))
       stageElement.style.setProperty("--hero-copy-opacity", String(Math.max(0, 1 - progress * 1.45)))
@@ -46,7 +52,7 @@ function useHeroProgress(
       if (frame === 0) frame = window.requestAnimationFrame(updateProgress)
     }
 
-    scheduleUpdate()
+    updateProgress()
     window.addEventListener("scroll", scheduleUpdate, { passive: true })
     window.addEventListener("resize", scheduleUpdate, { passive: true })
     motionPreference.addEventListener("change", scheduleUpdate)
@@ -54,6 +60,7 @@ function useHeroProgress(
       window.removeEventListener("scroll", scheduleUpdate)
       window.removeEventListener("resize", scheduleUpdate)
       motionPreference.removeEventListener("change", scheduleUpdate)
+      document.documentElement.style.removeProperty("--pond-veil-opacity")
       if (frame !== 0) window.cancelAnimationFrame(frame)
     }
   }, [stage, sticky])
