@@ -863,7 +863,10 @@ void main() {
           if (message.kind === 'pointerleave') {
             window.dispatchEvent(new PointerEvent('pointerleave'));
           } else if (message.kind === 'pointermove' || message.kind === 'pointerdown') {
-            window.dispatchEvent(new PointerEvent(message.kind, { clientX: message.x, clientY: message.y }));
+            const hasNormalizedCoordinates = Number.isFinite(message.nx) && Number.isFinite(message.ny);
+            const clientX = hasNormalizedCoordinates ? message.nx * innerWidth : message.x;
+            const clientY = hasNormalizedCoordinates ? message.ny * innerHeight : message.y;
+            window.dispatchEvent(new PointerEvent(message.kind, { clientX, clientY }));
           }
           return;
         }

@@ -213,8 +213,7 @@ export function HomeHeroTransition({ isSignedIn, children }: HomeHeroTransitionP
       <div ref={stage} className="home-hero-scroll-stage">
         <div ref={sticky} className="home-hero-sticky">
           <div className="home-hero-scene">
-            <KoiPondScene dark={resolvedTheme === "dark"} visible={sceneVisible && sceneProgressActive && !reducedMotion} />
-            <div className="home-hero-scrim" aria-hidden="true" />
+            <KoiPondScene resolvedTheme={resolvedTheme} visible={sceneVisible && sceneProgressActive && !reducedMotion} />
             <LandingNavbar isSignedIn={isSignedIn} />
             <section className="home-hero-copy" aria-labelledby="home-hero-title">
               <h1 id="home-hero-title" className="home-hero-title">

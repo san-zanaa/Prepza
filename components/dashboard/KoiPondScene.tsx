@@ -3,23 +3,23 @@
 import { useEffect, useRef, useState } from "react"
 
 type KoiPondSceneProps = {
-  dark: boolean
+  resolvedTheme: string | undefined
   visible: boolean
 }
 
-export function KoiPondScene({ dark, visible }: KoiPondSceneProps) {
+export function KoiPondScene({ resolvedTheme, visible }: KoiPondSceneProps) {
   const frame = useRef<HTMLIFrameElement>(null)
   const pointerFrame = useRef(0)
-  const latestPointer = useRef<{ kind: "pointermove" | "pointerdown"; x: number; y: number } | null>(null)
+  const latestPointer = useRef<{ kind: "pointermove" | "pointerdown"; nx: number; ny: number } | null>(null)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    if (!ready) return
+    if (!ready || resolvedTheme === undefined) return
     frame.current?.contentWindow?.postMessage(
-      { type: "prepza-koi-state", dark, visible },
+      { type: "prepza-koi-state", dark: resolvedTheme === "dark", visible },
       "*"
     )
-  }, [dark, ready, visible])
+  }, [ready, resolvedTheme, visible])
 
   useEffect(() => {
     if (!ready) return
@@ -27,39 +27,40 @@ export function KoiPondScene({ dark, visible }: KoiPondSceneProps) {
     if (!target) return
     const pointerTarget = target
 
-    function sendPointer(kind: "pointermove" | "pointerdown", x: number, y: number) {
+    function sendPointer(kind: "pointermove" | "pointerdown", nx: number, ny: number) {
       frame.current?.contentWindow?.postMessage(
-        { type: "prepza-koi-pointer", kind, x, y },
+        { type: "prepza-koi-pointer", kind, nx, ny },
         "*"
       )
     }
 
-    function handlePointerMove(event: PointerEvent) {
+    function getNormalizedPoint(event: PointerEvent) {
       const bounds = pointerTarget.getBoundingClientRect()
-      const view = frame.current?.contentWindow
-      if (!view || bounds.width === 0 || bounds.height === 0) return
+      if (bounds.width === 0 || bounds.height === 0) return null
+      return {
+        nx: Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width)),
+        ny: Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height)),
+      }
+    }
+
+    function handlePointerMove(event: PointerEvent) {
+      const point = getNormalizedPoint(event)
+      if (!point) return
       latestPointer.current = {
         kind: "pointermove",
-        x: (event.clientX - bounds.left) * view.innerWidth / bounds.width,
-        y: (event.clientY - bounds.top) * view.innerHeight / bounds.height,
+        ...point,
       }
       if (pointerFrame.current !== 0) return
       pointerFrame.current = window.requestAnimationFrame(() => {
         pointerFrame.current = 0
         const pointer = latestPointer.current
-        if (pointer) sendPointer(pointer.kind, pointer.x, pointer.y)
+        if (pointer) sendPointer(pointer.kind, pointer.nx, pointer.ny)
       })
     }
 
     function handlePointerDown(event: PointerEvent) {
-      const bounds = pointerTarget.getBoundingClientRect()
-      const view = frame.current?.contentWindow
-      if (!view || bounds.width === 0 || bounds.height === 0) return
-      sendPointer(
-        "pointerdown",
-        (event.clientX - bounds.left) * view.innerWidth / bounds.width,
-        (event.clientY - bounds.top) * view.innerHeight / bounds.height
-      )
+      const point = getNormalizedPoint(event)
+      if (point) sendPointer("pointerdown", point.nx, point.ny)
     }
 
     function handlePointerLeave() {
