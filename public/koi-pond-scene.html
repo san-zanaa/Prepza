@@ -1083,6 +1083,7 @@ void main() {
       addEventListener('resize', resize);
       resize();
         animationFrame = animationActive ? requestAnimationFrame(frame) : 0;
+      parent.postMessage({ type: 'prepza-koi-ready' }, '*');
     })();
   </script>
 
