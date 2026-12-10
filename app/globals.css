@@ -400,9 +400,31 @@ html {
             0 18px 40px rgb(6 28 38 / 0.16);
     }
 
-/* Native download links are already prepared files; indicate only that the
-   browser accepted the click, without claiming download completion. */
-a[download][data-prepza-download-state="loading"]::after {
+/* Port of MetalForge's pressed, progress, and finish states while keeping
+   each existing download control's geometry and colors intact. */
+a[download][data-prepza-download-state],
+button[data-prepza-download-state] {
+    position: relative;
+}
+
+a[download][data-prepza-download-state="loading"]::before,
+button[data-prepza-download-state="loading"]::before {
+    content: "";
+    position: absolute;
+    right: 5px;
+    bottom: 2px;
+    left: 5px;
+    height: 2px;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.5;
+    transform: scaleX(0.35);
+    transform-origin: left center;
+    animation: prepza-progress-sweep 800ms cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+
+a[download][data-prepza-download-state="loading"]::after,
+button[data-prepza-download-state="loading"]::after {
     content: "";
     position: absolute;
     top: calc(50% - 6px);
@@ -415,12 +437,9 @@ a[download][data-prepza-download-state="loading"]::after {
     animation: prepza-download-spin 700ms linear infinite;
 }
 
-a[download][data-prepza-download-state] {
-    position: relative;
-}
-
-a[download][data-prepza-download-state="started"]::after {
-    content: "✓";
+a[download][data-prepza-download-state="started"]::after,
+button[data-prepza-download-state="started"]::after {
+    content: "\2713";
     position: absolute;
     top: 50%;
     right: 8px;
@@ -429,8 +448,9 @@ a[download][data-prepza-download-state="started"]::after {
     line-height: 1;
 }
 
-a[download][data-prepza-download-state="error"]::after {
-    content: "×";
+a[download][data-prepza-download-state="error"]::after,
+button[data-prepza-download-state="error"]::after {
+    content: "\00D7";
     position: absolute;
     top: 50%;
     right: 8px;
@@ -443,10 +463,16 @@ a[download][data-prepza-download-state="error"]::after {
     to { transform: rotate(360deg); }
 }
 
+@keyframes prepza-progress-sweep {
+    to { transform: scaleX(0.85); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    a[download][data-prepza-download-state="loading"]::after {
+    a[download][data-prepza-download-state="loading"]::after,
+    button[data-prepza-download-state="loading"]::after,
+    a[download][data-prepza-download-state="loading"]::before,
+    button[data-prepza-download-state="loading"]::before {
         animation: none;
-        border-right-color: currentColor;
         opacity: 0.7;
     }
 }

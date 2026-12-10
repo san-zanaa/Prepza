@@ -43,11 +43,15 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  render,
+  nativeButton = true,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
       data-slot="button"
+      render={render}
+      nativeButton={render ? false : nativeButton}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

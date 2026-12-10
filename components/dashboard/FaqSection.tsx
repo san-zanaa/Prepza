@@ -96,10 +96,11 @@ export function FaqSection() {
               >
                 <div className="overflow-hidden">
                   <p
-                    className={cn(
-                      "translate-y-[-6px] px-5 pb-5 text-sm leading-relaxed text-muted-foreground opacity-0 blur-[6px] transition-[opacity,filter,transform] duration-200 ease-out",
-                      open && (reduceMotion || revealedIndex === index) && "translate-y-0 opacity-100 blur-0"
-                    )}
+                    className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground transition-[opacity,transform] duration-200 ease-out"
+                    style={{
+                      opacity: open && (reduceMotion || revealedIndex === index) ? 1 : 0,
+                      transform: open && (reduceMotion || revealedIndex === index) ? "translateY(0)" : "translateY(-6px)",
+                    }}
                   >
                     {t(item.answer)}
                   </p>

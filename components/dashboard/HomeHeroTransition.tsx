@@ -295,7 +295,7 @@ export function HomeHeroTransition({
 
   const description = t("homeHero.description").replace(
     "{count}",
-    localizeNumber(tools.length, language)
+    localizeNumber(Math.min(tools.length, 100), language)
   )
 
   return (
