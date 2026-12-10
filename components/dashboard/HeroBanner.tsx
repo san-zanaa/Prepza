@@ -1,9 +1,12 @@
 "use client"
 
+import { useEffect, useState } from "react"
+
 import { usePreferences } from "@/contexts/PreferencesContext"
 import { sectionsWithTools } from "@/data/sections"
 import { tools } from "@/data/tools"
 import { localizeNumber, type TranslationKey } from "@/data/translations"
+import { MetalForgeSweep } from "@/components/dashboard/MetalForgeSweep"
 
 type HeroBannerProps = {
   userName?: string
@@ -18,21 +21,52 @@ function getGreetingKey(): TranslationKey {
 
 export function HeroBanner({ userName }: HeroBannerProps) {
   const { t, language } = usePreferences()
+  const [counts, setCounts] = useState({ tools: 0, sections: 0 })
+  const [statsRow, setStatsRow] = useState<HTMLDListElement | null>(null)
+
+  useEffect(() => {
+    if (!statsRow) return
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setCounts({ tools: tools.length, sections: sectionsWithTools.length })
+        return
+      }
+      const start = performance.now()
+      const animate = (now: number) => {
+        const progress = Math.min(1, (now - start) / 1100)
+        const eased = 1 - (1 - progress) ** 3
+        setCounts({ tools: Math.round(tools.length * eased), sections: Math.round(sectionsWithTools.length * eased) })
+        if (progress < 1) frame = requestAnimationFrame(animate)
+      }
+      frame = requestAnimationFrame(animate)
+    }, { threshold: 0.25 })
+    observer.observe(statsRow)
+    return () => {
+      observer.disconnect()
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [statsRow])
 
   const greetingKey = getGreetingKey()
 
   const stats = [
     {
-      value: localizeNumber(tools.length, language),
+      value: localizeNumber(counts.tools, language),
+      numeric: true,
       label: t("dashboard.stats.tools"),
     },
     {
-      value: localizeNumber(sectionsWithTools.length, language),
+      value: localizeNumber(counts.sections, language),
+      numeric: true,
       label: t("dashboard.stats.sections"),
     },
     {
       value: t("dashboard.stats.localValue"),
       label: t("dashboard.stats.local"),
+      numeric: false,
     },
   ]
 
@@ -56,18 +90,20 @@ export function HeroBanner({ userName }: HeroBannerProps) {
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 border-t border-border/80 px-5 py-5 sm:grid-cols-3 sm:px-8">
+      <dl ref={setStatsRow} className="relative isolate grid grid-cols-1 divide-y divide-border/60 overflow-hidden px-5 py-3 sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:px-8 sm:py-4">
+        <MetalForgeSweep />
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="min-w-0 rounded-xl border border-border/70 bg-white/45 px-4 py-3 backdrop-blur-[2px] dark:bg-white/5"
+            className="relative z-10 flex min-w-0 items-center justify-between gap-4 py-3 first:pt-2 last:pb-2 sm:flex-col sm:items-start sm:justify-center sm:px-6 sm:py-2 sm:first:pl-0 sm:last:pr-0"
           >
-            <dt className="text-xs font-medium text-muted-foreground">{stat.label}</dt>
-            <dd className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
+            <dt className="text-sm font-medium text-white/75">{stat.label}</dt>
+            <dd className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               {stat.value}
             </dd>
           </div>
         ))}
+        <a href="https://metalforge.xyz" target="_blank" rel="noreferrer" className="absolute right-2 bottom-1 z-20 text-[9px] text-white/70 hover:text-white">Made with MetalForge</a>
       </dl>
     </section>
   )
