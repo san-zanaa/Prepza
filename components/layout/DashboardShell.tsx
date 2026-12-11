@@ -108,7 +108,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
         <div className="flex min-w-0 flex-1 flex-col">
           <main id="main-content" className={immersiveTyping ? "flex min-h-svh flex-1 px-3 py-3 sm:px-5" : homePage ? "min-h-svh w-full flex-1 p-0" : "flex-1 px-4 py-6 sm:px-6 lg:px-0"}>
             <div className={immersiveTyping ? "flex w-full min-w-0 flex-col" : homePage ? "w-full min-w-0" : "pond-sheet mx-auto flex w-full max-w-6xl flex-col gap-8 px-3 py-4 sm:p-6"}>
-              {currentTool && (
+              {showWorkspace && currentTool && (
                 <div className="-mb-6 flex justify-end">
                   <ToolFavoriteButton tool={currentTool} />
                 </div>

@@ -5,9 +5,13 @@ import Link from "next/link"
 import { ArrowLeft, BookOpenCheck, History, Keyboard } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
+import { ToolFavoriteButton } from "@/components/dashboard/ToolFavoriteButton"
+import { getTool } from "@/data/tools"
 import { TypingSpeedTest } from "./TypingSpeedTest"
 import { TypingPractice } from "./TypingPractice"
 import { TypingHistory } from "./TypingHistory"
+
+const typingSpeedTool = getTool("typing-speed-test")
 
 export function TypingSpeedPage() {
   const { t } = useTranslations()
@@ -36,10 +40,14 @@ export function TypingSpeedPage() {
     <div
       className={
         section === "test"
-          ? "typing-page-glass mx-auto flex min-h-[calc(100svh-1.5rem)] w-full max-w-7xl min-w-0 flex-col gap-4 rounded-3xl border border-white/45 bg-white/20 p-3 shadow-[0_16px_48px_rgba(18,52,38,0.12)] backdrop-blur-md sm:p-5 dark:border-white/15 dark:bg-black/15"
-          : "typing-page-glass mx-auto grid w-full max-w-7xl min-w-0 gap-5 rounded-3xl border border-white/45 bg-white/20 p-3 shadow-[0_16px_48px_rgba(18,52,38,0.12)] backdrop-blur-md sm:p-5 dark:border-white/15 dark:bg-black/15"
+          ? "typing-page-glass relative mx-auto flex min-h-[calc(100svh-1.5rem)] w-full max-w-7xl min-w-0 flex-col gap-4 rounded-3xl border border-white/45 bg-white/20 p-3 shadow-[0_16px_48px_rgba(18,52,38,0.12)] backdrop-blur-md sm:p-5 dark:border-white/15 dark:bg-black/15"
+          : "typing-page-glass relative mx-auto grid w-full max-w-7xl min-w-0 gap-5 rounded-3xl border border-white/45 bg-white/20 p-3 shadow-[0_16px_48px_rgba(18,52,38,0.12)] backdrop-blur-md sm:p-5 dark:border-white/15 dark:bg-black/15"
       }
     >
+      <ToolFavoriteButton
+        tool={typingSpeedTool}
+        className="absolute end-3 top-3 z-10 sm:end-5 sm:top-5"
+      />
       <h1 className="sr-only">{t("productivityExtras.typing")}</h1>
       <div className="flex flex-col gap-3">
         <Link
