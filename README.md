@@ -15,6 +15,9 @@ one clean dashboard — processed locally in the browser wherever possible.
 
 - **Authentication** — Better Auth with email and password, plus optional
   Google sign-in through Prepza-Server.
+- **My Profile** (`/profile`) — keep personal details, a profile photo, and
+  uploaded files in a browser-only vault scoped to the signed-in account. These
+  profile items do not upload or sync between devices.
 - **Home** — personalized greeting, global tool search, category
   browsing, recent and favourite tools stored on the device, and tips.
   Home and all tool pages are available to guests.
