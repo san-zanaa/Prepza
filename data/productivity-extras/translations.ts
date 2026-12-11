@@ -10,6 +10,8 @@ export const productivityExtrasEn = {
   "productivityExtras.typingPracticeTabDescription": "Build your typing skills",
   "productivityExtras.typingHistoryTab": "Typing History",
   "productivityExtras.typingHistoryTabDescription": "Review your past results",
+  "productivityExtras.saveResultNotice": "Sign in to save your typing result and review it later.",
+  "productivityExtras.signIn": "Sign in",
   "productivityExtras.typingDescription":
     "Test your typing speed, accuracy, and performance with a 60-second challenge.",
   "productivityExtras.typingAction": "Start Typing Test",

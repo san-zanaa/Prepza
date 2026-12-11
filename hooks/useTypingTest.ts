@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import {
   nextPassage,
   type Difficulty,
@@ -13,8 +13,39 @@ import {
 } from "@/lib/productivity-extras/typing"
 import { useTypingClock } from "./useTypingClock"
 
+const PASSAGE_STORAGE_PREFIX = "prepza-typing-last-passage-"
+
+function getLastPassageId(difficulty: Difficulty): string | null {
+  try {
+    return window.localStorage.getItem(`${PASSAGE_STORAGE_PREFIX}${difficulty}`)
+  } catch {
+    return null
+  }
+}
+
+function rememberPassage(difficulty: Difficulty, passageId: string) {
+  try {
+    window.localStorage.setItem(`${PASSAGE_STORAGE_PREFIX}${difficulty}`, passageId)
+  } catch {
+    // The test still works when browser storage is unavailable.
+  }
+}
+
 export function useTypingTest(duration = 60_000) {
   const [selectedPassage, setPassage] = useState(() => nextPassage("beginner"))
+  const initialPassageId = useRef(selectedPassage.id)
+  const initializedForVisit = useRef(false)
+  useEffect(() => {
+    if (initializedForVisit.current) return
+    initializedForVisit.current = true
+    const passage = nextPassage(
+      "beginner",
+      getLastPassageId("beginner") ?? initialPassageId.current
+    )
+    setPassage(passage)
+    rememberPassage("beginner", passage.id)
+  }, [])
+
   const passage = useMemo(() => ({
     ...selectedPassage,
     text: Array.from({ length: Math.ceil(duration / 60_000) }, () => selectedPassage.text).join(" "),
@@ -42,7 +73,9 @@ export function useTypingTest(duration = 60_000) {
   function restart(difficulty: Difficulty = passage.difficulty) {
     clock.reset()
     setTyped("")
-    setPassage(nextPassage(difficulty, passage.id))
+    const next = nextPassage(difficulty, passage.id)
+    setPassage(next)
+    rememberPassage(difficulty, next.id)
   }
 
   return {

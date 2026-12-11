@@ -78,7 +78,6 @@ export function TypingResults({
           items={results}
           label={label("result")}
           className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
-          lastItemClassName="col-span-2 lg:col-start-2"
         />
 
         <details className="rounded-xl border border-border bg-background px-4 py-3 text-sm">

@@ -36,8 +36,8 @@ export function TypingSpeedPage() {
     <div
       className={
         section === "test"
-          ? "mx-auto flex min-h-[calc(100svh-1.5rem)] w-full max-w-7xl min-w-0 flex-col gap-4"
-          : "mx-auto grid w-full max-w-6xl min-w-0 gap-5"
+          ? "typing-page-glass mx-auto flex min-h-[calc(100svh-1.5rem)] w-full max-w-7xl min-w-0 flex-col gap-4 rounded-3xl border border-white/45 bg-white/20 p-3 shadow-[0_16px_48px_rgba(18,52,38,0.12)] backdrop-blur-md sm:p-5 dark:border-white/15 dark:bg-black/15"
+          : "typing-page-glass mx-auto grid w-full max-w-7xl min-w-0 gap-5 rounded-3xl border border-white/45 bg-white/20 p-3 shadow-[0_16px_48px_rgba(18,52,38,0.12)] backdrop-blur-md sm:p-5 dark:border-white/15 dark:bg-black/15"
       }
     >
       <h1 className="sr-only">{t("productivityExtras.typing")}</h1>

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react"
-import { Clock3, Play, RotateCcw, Shuffle, Target, Zap } from "lucide-react"
+import { ArrowRight, Clock3, Play, RotateCcw, Save, Shuffle, Target, Zap } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
@@ -248,12 +248,21 @@ export function TypingSpeedTest({ active, onViewHistory }: { active: boolean; on
           />
 
           {isPending ? null : !session?.user ? (
-            <p className="px-1 text-sm text-muted-foreground">
-              {"Sign in to save your result. "}
-              <Link href="/sign-in?next=%2Ftyping-speed-test" className="text-brand underline underline-offset-4">
-                {"Sign in"}
+            <div className="flex flex-col gap-3 rounded-2xl border border-primary/35 bg-surface/90 p-4 shadow-[0_8px_24px_rgba(31,74,56,0.12)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-brand">
+                <Save className="size-5" aria-hidden="true" />
+              </span>
+              <p className="min-w-0 flex-1 text-sm font-medium leading-relaxed text-foreground sm:text-base">
+                {label("saveResultNotice")}
+              </p>
+              <Link
+                href="/sign-in?next=%2Ftyping-speed-test"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {label("signIn")}
+                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-            </p>
+            </div>
           ) : (
             <div className="flex flex-wrap items-center gap-3 px-1">
               <Button

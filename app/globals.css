@@ -1168,6 +1168,14 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     animation: tools-page-turn 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
+.high-contrast .typing-page-glass {
+    border-color: var(--border);
+    background: var(--background);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
 @keyframes tools-page-turn {
     from {
         opacity: 0;
