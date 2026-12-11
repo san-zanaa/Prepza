@@ -53,13 +53,6 @@ export function FeaturedTools() {
             {t("featured.subtitle")}
           </p>
         </div>
-        <Link
-          href="/tools"
-          className="group inline-flex items-center gap-2 self-start rounded-full border border-primary/25 bg-white/35 px-4 py-2 text-sm font-medium text-brand backdrop-blur-[2px] transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary dark:bg-white/5"
-        >
-          {t("featured.viewAll")}
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-        </Link>
       </div>
 
       <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">

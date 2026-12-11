@@ -4,10 +4,10 @@ import {
   useEffect,
   useRef,
   useState,
-  type MouseEvent,
   type ReactNode,
   type RefObject,
 } from "react"
+import Link from "next/link"
 
 import { Navbar } from "@/components/layout/Navbar"
 import { usePreferences } from "@/contexts/PreferencesContext"
@@ -98,20 +98,6 @@ export function HomeHeroTransition({
 
   useHeroProgress(stage, sticky, setNavbarFloating)
 
-  function browseTools(event: MouseEvent<HTMLAnchorElement>) {
-    const section = document.getElementById("tools")
-    if (!section) return
-    event.preventDefault()
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-    window.history.pushState(null, "", "#tools")
-    section.scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "start",
-    })
-  }
-
   const description = t("homeHero.description").replace(
     "{count}",
     localizeNumber(Math.min(tools.length, 100), language)
@@ -144,9 +130,9 @@ export function HomeHeroTransition({
                 </span>
               </h1>
               <p>{description}</p>
-              <a href="#tools" onClick={browseTools} className="home-hero-cta">
+              <Link href="/tools" className="home-hero-cta">
                 {t("homeHero.browse")}
-              </a>
+              </Link>
             </section>
             <div className="home-hero-scroll-hint" aria-hidden="true">
               <span>{t("homeHero.scroll")}</span>
