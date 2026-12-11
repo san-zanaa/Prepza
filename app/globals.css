@@ -1270,3 +1270,14 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
         scroll-behavior: auto !important;
     }
 }
+
+.legend-inside {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 0.75rem;
+}
+
+.legend-inside + * {
+    clear: both;
+}

@@ -277,8 +277,8 @@ export function CoverPageTool() {
             )}
           >
             <legend className="sr-only">{t("cover.edit")}</legend>
-            <fieldset className="min-w-0 rounded-xl border border-border bg-surface px-4 pb-4 sm:px-5">
-              <legend className="px-1.5 text-sm font-semibold">
+            <fieldset className="min-w-0 rounded-xl border border-border bg-surface px-4 pb-4 pt-4 sm:px-5">
+              <legend className="legend-inside text-sm font-semibold">
                 {t("cover.documentType")}
               </legend>
               <div className="grid gap-2 pt-2 sm:grid-cols-2">

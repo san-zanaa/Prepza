@@ -154,8 +154,8 @@ export function PhotoMakerTool() {
         </div>
       </div>
 
-      <fieldset disabled={busy} className="rounded-xl border border-border bg-surface px-4 pb-4 sm:px-5">
-        <legend className="px-1 text-sm font-semibold">{t("photoMaker.presetTitle")}</legend>
+      <fieldset disabled={busy} className="rounded-xl border border-border bg-surface px-4 pb-4 pt-4 sm:px-5">
+        <legend className="legend-inside text-sm font-semibold">{t("photoMaker.presetTitle")}</legend>
         <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
           {photoPresets.map((preset) => (
             <label key={preset.id} className="relative min-w-0">

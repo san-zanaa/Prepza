@@ -715,8 +715,8 @@ function RatioPair({
   onChangeSecond,
 }: RatioPairProps) {
   return (
-    <fieldset className="min-w-0 space-y-3 rounded-xl border border-border p-3">
-      <legend className="px-1 text-sm font-semibold">{legend}</legend>
+    <fieldset className="min-w-0 rounded-xl border border-border p-3">
+      <legend className="legend-inside text-sm font-semibold">{legend}</legend>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <NumberField
           label={firstLabel}

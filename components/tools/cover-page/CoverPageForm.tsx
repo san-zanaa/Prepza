@@ -42,9 +42,9 @@ export function CoverPageForm({
   return formSections.map(({ id, fields }) => (
     <fieldset
       key={id}
-      className="min-w-0 rounded-xl border border-border bg-surface px-4 pb-4 sm:px-5"
+      className="min-w-0 rounded-xl border border-border bg-surface px-4 pb-4 pt-4 sm:px-5"
     >
-      <legend className="px-1.5 text-sm font-semibold">
+      <legend className="legend-inside text-sm font-semibold">
         {t(`cover.section.${id}`)}
       </legend>
       <div className="grid gap-3 pt-2 sm:grid-cols-2">
