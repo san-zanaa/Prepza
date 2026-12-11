@@ -84,11 +84,29 @@ export function FeaturedTools() {
                   backgroundImage: `radial-gradient(ellipse at 100% 0%, color-mix(in srgb, ${accent} 18%, transparent), transparent 58%)`,
                 }}
               />
-              <span
+              <svg
                 aria-hidden="true"
-                className="absolute inset-x-4 top-0 h-0.5 rounded-full opacity-70 transition-all duration-300 group-hover:inset-x-0 group-hover:opacity-100"
-                style={{ backgroundColor: accent }}
-              />
+                viewBox="0 0 400 14"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-x-0 top-0 h-4 w-full opacity-60 transition-opacity duration-300 group-hover:opacity-90"
+              >
+                <defs>
+                  <linearGradient
+                    id={`popular-tool-accent-${tool.id}`}
+                    x1="0"
+                    x2="1"
+                  >
+                    <stop offset="0%" stopColor={accent} stopOpacity="0" />
+                    <stop offset="28%" stopColor={accent} stopOpacity="0.48" />
+                    <stop offset="68%" stopColor={accent} stopOpacity="0.28" />
+                    <stop offset="100%" stopColor={accent} stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 0h400v3c-48 4-69 1-105 3-52 3-73 7-123 4C112 8 65 5 0 12V0Z"
+                  fill={`url(#popular-tool-accent-${tool.id})`}
+                />
+              </svg>
               <div className="relative flex items-center justify-between gap-3">
                 <span
                   aria-hidden
