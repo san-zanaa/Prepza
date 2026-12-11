@@ -1,16 +1,10 @@
 import Link from "next/link"
-import { ArrowRight, Construction, Star } from "lucide-react"
-import { useSyncExternalStore } from "react"
+import { ArrowRight, Construction } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { ToolFavoriteButton } from "@/components/dashboard/ToolFavoriteButton"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { isToolAvailable } from "@/data/tools"
-import {
-  readFavoriteTools,
-  subscribePreferences,
-  toggleFavoriteTool,
-} from "@/lib/storage"
 import type { Tool } from "@/types"
 
 type ToolCardProps = {
@@ -23,11 +17,6 @@ export function ToolCard({ tool, headingLevel = 3 }: ToolCardProps) {
   const Heading = headingLevel === 4 ? "h4" : "h3"
   const Icon = tool.icon
   const available = isToolAvailable(tool)
-  const favorite = useSyncExternalStore(
-    subscribePreferences,
-    () => readFavoriteTools().includes(tool.id),
-    () => false
-  )
 
   return (
     <div className="relative">
@@ -67,20 +56,10 @@ export function ToolCard({ tool, headingLevel = 3 }: ToolCardProps) {
           />
         </span>
       </Link>
-      <Button
-        type="button"
-        size="icon"
-        variant="ghost"
-        className="absolute end-3 top-3 text-brand"
-        aria-label={t("dashboard.favoriteToggle").replace(
-          "{tool}",
-          tool.name[language]
-        )}
-        aria-pressed={favorite}
-        onClick={() => toggleFavoriteTool(tool.id)}
-      >
-        <Star aria-hidden className={favorite ? "fill-current" : undefined} />
-      </Button>
+      <ToolFavoriteButton
+        tool={tool}
+        className="absolute end-3 top-3 z-10 border-transparent bg-transparent shadow-none backdrop-blur-none hover:bg-accent"
+      />
     </div>
   )
 }

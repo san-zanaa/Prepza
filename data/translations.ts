@@ -11,7 +11,6 @@ import { fileTypeDetectorEn } from "./file-type-detector/translations"
 import { fileSizeCheckerEn } from "./file-size-checker/translations"
 import { bulkRenamerEn } from "./bulk-file-renamer/translations"
 import { duplicateFinderEn } from "./duplicate-file-finder/translations"
-import { randomNumberGeneratorEn } from "./random-number-generator/translations"
 import { unitConverterEn } from "./unit-converter/translations"
 import { homeHeroEn } from "./home-hero/translations"
 import { siteEn } from "./site/translations"
@@ -32,7 +31,6 @@ export const en = {
   ...fileSizeCheckerEn,
   ...bulkRenamerEn,
   ...duplicateFinderEn,
-  ...randomNumberGeneratorEn,
   ...unitConverterEn,
   ...homeHeroEn,
   ...siteEn,

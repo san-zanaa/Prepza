@@ -45,7 +45,6 @@ import {
   Archive,
   HardDrive,
   Fingerprint,
-  Dices,
   Ruler,
 } from "lucide-react"
 import { translations } from "@/data/translations"
@@ -528,12 +527,6 @@ export const tools: Tool[] = [
     id: "duplicate-file-finder", href: "/duplicate-file-finder", icon: Fingerprint, status: "available",
     name: { en: translations.en["duplicateFinder.name"] },
     description: { en: translations.en["duplicateFinder.description"] },
-    plan: [],
-  },
-  {
-    id: "random-number-generator", href: "/random-number-generator", icon: Dices, status: "available",
-    name: { en: translations.en["randomNumber.name"] },
-    description: { en: translations.en["randomNumber.description"] },
     plan: [],
   },
   {

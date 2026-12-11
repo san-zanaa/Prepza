@@ -123,7 +123,7 @@ const sectionConfig = [
     label: { en: "File & Utility Tools" },
     description: { en: "Manage files and handle common file tasks." },
     icon: Folder,
-    toolIds: ["zip-extractor", "zip-creator", "file-type-detector", "file-size-checker", "bulk-file-renamer", "duplicate-file-finder", "random-number-generator", "unit-converter"],
+    toolIds: ["zip-extractor", "zip-creator", "file-type-detector", "file-size-checker", "bulk-file-renamer", "duplicate-file-finder", "unit-converter"],
   },
   {
     id: "document",
