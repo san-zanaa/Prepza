@@ -1,13 +1,21 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
-import { useSyncExternalStore, useState } from "react"
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent as ReactMouseEvent,
+} from "react"
 import { ChevronDown, Loader2, LogOut, Menu, Moon, Sun } from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
-import { PrepzaLogo } from "@/components/layout/PrepzaLogo"
+import { LiquidGlass } from "@/components/ui/LiquidGlass"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { MenuItem, PopoverMenu } from "@/components/ui/popover-menu"
 import { usePreferences } from "@/contexts/PreferencesContext"
@@ -17,31 +25,254 @@ import type { SessionUser } from "@/types"
 
 type NavbarProps = {
   user: SessionUser | null
+  mode?: "home" | "dashboard"
   mobileOpen: boolean
   onOpenMenu: () => void
+  onCloseMenu?: () => void
+  floating?: boolean
+  compact?: boolean
 }
 
-const emptySubscribe = () => () => {}
+type SectionKey = "home" | "dashboard"
+type EdgeSpring = {
+  value: number
+  velocity: number
+  target: number
+  damping: number
+  bounce: number
+}
+
+const SPRING = {
+  morph: { damping: 0.4, bounce: 0.36 },
+  snap: { damping: 0.38, bounce: 0.25 },
+} as const
+
 const getClientMounted = () => true
 const getServerMounted = () => false
+const noSubscribe = () => () => {}
 
-export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
+function makeSpring(value: number): EdgeSpring {
+  return { value, velocity: 0, target: value, ...SPRING.morph }
+}
+
+function aimSpring(
+  spring: EdgeSpring,
+  target: number,
+  preset: keyof typeof SPRING
+) {
+  spring.target = target
+  Object.assign(spring, SPRING[preset])
+}
+
+function stepSpring(spring: EdgeSpring, elapsed: number) {
+  const stiffness = (2 * Math.PI / spring.damping) ** 2
+  const friction = 4 * Math.PI * (1 - spring.bounce) / spring.damping
+  const steps = Math.max(1, Math.ceil(elapsed * 480))
+  const step = elapsed / steps
+
+  for (let index = 0; index < steps; index++) {
+    const acceleration =
+      -stiffness * (spring.value - spring.target) - friction * spring.velocity
+    spring.velocity += acceleration * step
+    spring.value += spring.velocity * step
+  }
+
+  if (
+    Math.abs(spring.value - spring.target) < 0.01 &&
+    Math.abs(spring.velocity) < 0.05
+  ) {
+    spring.value = spring.target
+    spring.velocity = 0
+  }
+
+  return spring.value !== spring.target || spring.velocity !== 0
+}
+
+export function Navbar({
+  user,
+  mode = "dashboard",
+  mobileOpen,
+  onOpenMenu,
+  onCloseMenu,
+  floating = false,
+  compact = false,
+}: NavbarProps) {
   const { t } = usePreferences()
   const { resolvedTheme, setTheme } = useTheme()
   const pathname = usePathname()
   const search = useSearchParams().toString()
   const router = useRouter()
-
+  const homeLink = useRef<HTMLAnchorElement>(null)
+  const dashboardLink = useRef<HTMLAnchorElement>(null)
+  const sectionNav = useRef<HTMLElement>(null)
+  const indicator = useRef<HTMLSpanElement>(null)
+  const leftEdge = useRef(makeSpring(0))
+  const rightEdge = useRef(makeSpring(0))
+  const animationFrame = useRef<number | null>(null)
+  const settleTimer = useRef<number | null>(null)
+  const routeTimer = useRef<number | null>(null)
+  const selectedRef = useRef<SectionKey | null>(null)
+  const initialized = useRef(false)
   const [signOutPending, setSignOutPending] = useState(false)
   const [signOutError, setSignOutError] = useState(false)
 
+  const activeSection: SectionKey = pathname === "/" ? "home" : "dashboard"
   const mounted = useSyncExternalStore(
-    emptySubscribe,
+    noSubscribe,
     getClientMounted,
     getServerMounted
   )
   const isDark = mounted && resolvedTheme === "dark"
   const ThemeIcon = isDark ? Sun : Moon
+
+  const getBounds = useCallback((section: SectionKey) => {
+    const nav = sectionNav.current
+    const link = section === "home" ? homeLink.current : dashboardLink.current
+    if (!nav || !link) return null
+    return { left: link.offsetLeft, right: link.offsetLeft + link.offsetWidth }
+  }, [])
+
+  const paintIndicator = useCallback(() => {
+    const element = indicator.current
+    if (!element) return
+    element.style.transform = `translate3d(${leftEdge.current.value.toFixed(2)}px, 0, 0)`
+    element.style.width = `${Math.max(0, rightEdge.current.value - leftEdge.current.value).toFixed(2)}px`
+  }, [])
+
+  const jumpIndicator = useCallback(
+    (section: SectionKey) => {
+      const bounds = getBounds(section)
+      if (!bounds) return
+      if (animationFrame.current !== null) {
+        window.cancelAnimationFrame(animationFrame.current)
+        animationFrame.current = null
+      }
+      if (settleTimer.current !== null) {
+        window.clearTimeout(settleTimer.current)
+        settleTimer.current = null
+      }
+      leftEdge.current.value = leftEdge.current.target = bounds.left
+      leftEdge.current.velocity = 0
+      rightEdge.current.value = rightEdge.current.target = bounds.right
+      rightEdge.current.velocity = 0
+      selectedRef.current = section
+      paintIndicator()
+    },
+    [getBounds, paintIndicator]
+  )
+
+  const animateIndicator = useCallback(
+    (section: SectionKey) => {
+      const bounds = getBounds(section)
+      if (!bounds) return
+      const previous = selectedRef.current
+      if (previous === null || previous === section) {
+        jumpIndicator(section)
+        return
+      }
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        jumpIndicator(section)
+        return
+      }
+
+      if (settleTimer.current !== null) {
+        window.clearTimeout(settleTimer.current)
+        settleTimer.current = null
+      }
+
+      const movingRight = previous === "home" && section === "dashboard"
+      if (movingRight) {
+        aimSpring(rightEdge.current, bounds.right, "snap")
+        settleTimer.current = window.setTimeout(() => {
+          aimSpring(leftEdge.current, bounds.left, "morph")
+          settleTimer.current = null
+        }, 55)
+      } else {
+        aimSpring(leftEdge.current, bounds.left, "snap")
+        settleTimer.current = window.setTimeout(() => {
+          aimSpring(rightEdge.current, bounds.right, "morph")
+          settleTimer.current = null
+        }, 55)
+      }
+      selectedRef.current = section
+
+      let previousTime = performance.now()
+      const tick = (time: number) => {
+        const elapsed = Math.min(0.05, Math.max(0.001, (time - previousTime) / 1000))
+        previousTime = time
+        const leftMoving = stepSpring(leftEdge.current, elapsed)
+        const rightMoving = stepSpring(rightEdge.current, elapsed)
+        paintIndicator()
+        if (leftMoving || rightMoving || settleTimer.current !== null) {
+          animationFrame.current = window.requestAnimationFrame(tick)
+        } else {
+          animationFrame.current = null
+        }
+      }
+
+      if (animationFrame.current !== null) {
+        window.cancelAnimationFrame(animationFrame.current)
+      }
+      animationFrame.current = window.requestAnimationFrame(tick)
+    },
+    [getBounds, jumpIndicator, paintIndicator]
+  )
+
+  useLayoutEffect(() => {
+    if (!initialized.current) {
+      jumpIndicator(activeSection)
+      initialized.current = true
+    } else if (selectedRef.current !== activeSection) {
+      animateIndicator(activeSection)
+    }
+
+    const nav = sectionNav.current
+    if (!nav || typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(() => {
+      const selected = selectedRef.current ?? activeSection
+      jumpIndicator(selected)
+    })
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [activeSection, animateIndicator, compact, floating, jumpIndicator, mode])
+
+  useLayoutEffect(
+    () => () => {
+      if (animationFrame.current !== null) {
+        window.cancelAnimationFrame(animationFrame.current)
+      }
+      if (settleTimer.current !== null) window.clearTimeout(settleTimer.current)
+      if (routeTimer.current !== null) window.clearTimeout(routeTimer.current)
+    },
+    []
+  )
+
+  function handleSectionNavigation(
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    section: SectionKey,
+    href: "/" | "/tools"
+  ) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      activeSection === section
+    ) {
+      return
+    }
+
+    event.preventDefault()
+    animateIndicator(section)
+    if (routeTimer.current !== null) window.clearTimeout(routeTimer.current)
+    routeTimer.current = window.setTimeout(() => {
+      routeTimer.current = null
+      router.push(href)
+    }, 240)
+  }
 
   const initial = user?.name.trim().charAt(0).toUpperCase() || "U"
   const currentPath = search ? `${pathname}?${search}` : pathname
@@ -59,6 +290,7 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
         setSignOutError(true)
         return
       }
+      onCloseMenu?.()
       router.refresh()
     } catch {
       setSignOutError(true)
@@ -67,37 +299,68 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
     }
   }
 
-  return (
-    <header className="pond-navbar sticky top-2 z-30 mx-2 mt-2 flex min-h-12 shrink-0 items-center gap-1.5 rounded-2xl border px-2 py-1 sm:top-4 sm:mx-6 sm:mt-4 sm:gap-3 sm:px-4 lg:mx-8">
-      <button
-        type="button"
-        onClick={onOpenMenu}
-        aria-label={t("nav.openMenu")}
-        aria-expanded={mobileOpen}
-        aria-controls="workspace-navigation"
-        className="pond-control flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
+  const sectionLinks = (
+    <nav
+      ref={sectionNav}
+      aria-label="Primary navigation"
+      className="navbar-section-nav"
+    >
+      <span
+        ref={indicator}
+        className="navbar-section-indicator"
+        aria-hidden="true"
+      />
+      <Link
+        ref={homeLink}
+        href="/"
+        aria-current={activeSection === "home" ? "page" : undefined}
+        className="navbar-section-link"
+        onClick={(event) => handleSectionNavigation(event, "home", "/")}
       >
-        <Menu className="size-5" aria-hidden />
-      </button>
+        {t("nav.home")}
+      </Link>
+      <Link
+        ref={dashboardLink}
+        href="/tools"
+        aria-current={activeSection === "dashboard" ? "page" : undefined}
+        className="navbar-section-link"
+        onClick={(event) =>
+          handleSectionNavigation(event, "dashboard", "/tools")
+        }
+      >
+        {t("nav.dashboard")}
+      </Link>
+    </nav>
+  )
 
+  return (
+    <LiquidGlass
+      as="header"
+      className={cn(
+        "navbar pond-navbar home-landing-navbar flex min-h-0 items-center border px-4 py-3",
+        mode === "home" && floating && "home-navbar-floating",
+        mode === "home" && compact && "home-navbar-compact"
+      )}
+    >
       <Link
         href="/"
-        className="inline-flex w-[4.25rem] min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-primary min-[360px]:w-20 sm:w-32"
+        className="navbar-brand inline-flex h-10 w-16 shrink-0 items-center justify-start sm:w-32"
         aria-label="Prepza home"
       >
-        <PrepzaLogo />
+        <Image
+          src="/assets/logo.png"
+          alt="Prepza"
+          width={1536}
+          height={514}
+          priority
+          className="h-8 w-auto max-w-full object-contain sm:h-10"
+        />
       </Link>
 
-      <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
-        <Link
-          href="/"
-          className="pond-control flex h-9 shrink-0 items-center rounded-lg px-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary min-[360px]:px-2 sm:px-3 sm:text-sm"
-        >
-          Home
-        </Link>
-        <ToolSearch expandable className="shrink-0" />
+      <div className="navbar-actions ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+        {sectionLinks}
+        <ToolSearch expandable className="home-search shrink-0" />
 
-        {/* Theme (dark / light) */}
         <Button
           variant="ghost"
           size="icon-lg"
@@ -172,7 +435,63 @@ export function Navbar({ user, mobileOpen, onOpenMenu }: NavbarProps) {
             {t("auth.signIn")}
           </Link>
         )}
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-lg"
+          onClick={onOpenMenu}
+          aria-label={t(mobileOpen ? "homeHero.closeMenu" : "nav.openMenu")}
+          aria-expanded={mobileOpen}
+          aria-controls={mode === "dashboard" ? "workspace-navigation" : undefined}
+          className={cn(
+            "pond-control shrink-0",
+            mode === "home" ? "md:hidden" : "lg:hidden"
+          )}
+        >
+          <Menu className="size-5" aria-hidden />
+        </Button>
       </div>
-    </header>
+
+      {mode === "home" && mobileOpen ? (
+        <div
+          id="home-mobile-navigation"
+          className="hero-mobile-menu absolute top-[calc(100%-2px)] right-4 left-4 flex flex-col gap-1 rounded-2xl p-2 sm:left-auto sm:w-64 md:hidden"
+        >
+          <Link
+            href="/"
+            aria-current={activeSection === "home" ? "page" : undefined}
+            onClick={(event) => {
+              onCloseMenu?.()
+              handleSectionNavigation(event, "home", "/")
+            }}
+            className="hero-mobile-link"
+          >
+            {t("nav.home")}
+          </Link>
+          <Link
+            href="/tools"
+            aria-current={activeSection === "dashboard" ? "page" : undefined}
+            onClick={(event) => {
+              onCloseMenu?.()
+              handleSectionNavigation(event, "dashboard", "/tools")
+            }}
+            className="hero-mobile-link"
+          >
+            {t("nav.dashboard")}
+          </Link>
+        </div>
+      ) : null}
+
+      <a
+        className="sr-only"
+        href="https://metalforge.xyz/?ref=made-with"
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+      >
+        Made with MetalForge
+      </a>
+    </LiquidGlass>
   )
 }

@@ -1,8 +1,5 @@
 "use client"
 
-import Image from "next/image"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
 import {
   useEffect,
   useRef,
@@ -11,20 +8,16 @@ import {
   type ReactNode,
   type RefObject,
 } from "react"
-import { LogOut, Menu, Moon, Sun, X } from "lucide-react"
-import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button"
-import { ToolSearch } from "@/components/dashboard/ToolSearch"
+import { Navbar } from "@/components/layout/Navbar"
 import { usePreferences } from "@/contexts/PreferencesContext"
 import { localizeNumber } from "@/data/translations"
 import { tools } from "@/data/tools"
-import { authClient } from "@/lib/auth-client"
-import { cn } from "@/lib/utils"
 import { useScrollDirectionCompact } from "@/hooks/useScrollDirection"
+import type { SessionUser } from "@/types"
 
 type HomeHeroTransitionProps = {
-  isSignedIn: boolean
+  user: SessionUser | null
   children: ReactNode
 }
 
@@ -92,189 +85,15 @@ function useHeroProgress(
   }, [stage, sticky, setNavbarFloating])
 }
 
-function LandingNavbar({
-  isSignedIn,
-  floating,
-  compact,
-}: {
-  isSignedIn: boolean
-  floating: boolean
-  compact: boolean
-}) {
-  const { t } = usePreferences()
-  const { resolvedTheme, setTheme } = useTheme()
-  const router = useRouter()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [signOutError, setSignOutError] = useState(false)
-  const [signOutPending, setSignOutPending] = useState(false)
-  const isDark = resolvedTheme === "dark"
-  const ThemeIcon = isDark ? Sun : Moon
-  const themeLabel = t("homeHero.theme")
-
-  function toggleTheme() {
-    setTheme(isDark ? "light" : "dark")
-  }
-
-  async function signOut() {
-    if (signOutPending) return
-    setSignOutPending(true)
-    setSignOutError(false)
-    try {
-      const { error } = await authClient.signOut()
-      if (error) {
-        setSignOutError(true)
-        return
-      }
-      setMenuOpen(false)
-      router.refresh()
-    } catch {
-      setSignOutError(true)
-    } finally {
-      setSignOutPending(false)
-    }
-  }
-
-  return (
-    <header
-      className={cn(
-        "navbar home-landing-navbar flex items-center justify-between bg-transparent",
-        floating && "home-navbar-floating pond-navbar",
-        compact && "home-navbar-compact"
-      )}
-    >
-      <div className="flex h-10 flex-none items-center self-center">
-        <Link
-          href="/"
-          aria-label="Prepza home"
-          className="relative z-10 inline-flex h-10 w-auto items-center justify-start"
-        >
-          <Image
-            src="/assets/logo.png"
-            alt="Prepza"
-            width={1536}
-            height={514}
-            priority
-            className="h-8 w-auto max-w-full object-contain object-center sm:h-10"
-          />
-        </Link>
-      </div>
-
-      <nav
-        aria-label="Primary"
-        className={`hidden h-10 items-center md:flex ${compact ? "gap-0.5" : "gap-1"}`}
-      >
-        <Link href="/tools" className="hero-nav-link">
-          {t("nav.dashboard")}
-        </Link>
-        <ToolSearch expandable className="home-search shrink-0" />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-lg"
-          onClick={toggleTheme}
-          aria-label={themeLabel}
-          title={themeLabel}
-          className="hero-glass-button"
-        >
-          <ThemeIcon aria-hidden="true" />
-        </Button>
-        {!isSignedIn && (
-          <Link href="/sign-in" className="hero-nav-link hero-nav-pill">
-            {t("homeHero.signIn")}
-          </Link>
-        )}
-        {isSignedIn && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => void signOut()}
-            disabled={signOutPending}
-            aria-label={t("homeHero.signOut")}
-            className="hero-glass-button"
-          >
-            <LogOut aria-hidden="true" />
-            {t("homeHero.signOut")}
-          </Button>
-        )}
-      </nav>
-
-      <div className="flex h-10 items-center gap-1.5 self-center md:hidden">
-        <ToolSearch expandable className="home-search shrink-0" />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-lg"
-          onClick={toggleTheme}
-          aria-label={themeLabel}
-          title={themeLabel}
-          className="hero-glass-button"
-        >
-          <ThemeIcon aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-lg"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-label={t(menuOpen ? "homeHero.closeMenu" : "homeHero.openMenu")}
-          aria-expanded={menuOpen}
-          className="hero-glass-button"
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </Button>
-        {menuOpen && (
-          <div className="hero-mobile-menu absolute top-[calc(100%-2px)] right-4 left-4 flex flex-col gap-1 rounded-2xl p-2 sm:left-auto sm:w-64">
-            <Link
-              href="/tools"
-              onClick={() => setMenuOpen(false)}
-              className="hero-mobile-link"
-            >
-              {t("nav.dashboard")}
-            </Link>
-            {!isSignedIn && (
-              <Link
-                href="/sign-in"
-                onClick={() => setMenuOpen(false)}
-                className="hero-mobile-link"
-              >
-                {t("homeHero.signIn")}
-              </Link>
-            )}
-            {isSignedIn && (
-              <button
-                type="button"
-                onClick={() => void signOut()}
-                disabled={signOutPending}
-                className="hero-mobile-link disabled:opacity-60"
-              >
-                <LogOut className="mr-2 size-4" aria-hidden="true" />
-                {t("homeHero.signOut")}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-      {signOutError && (
-        <p
-          role="alert"
-          className="absolute top-full right-4 rounded-lg border border-white/30 bg-slate-950/80 px-3 py-2 text-sm text-white shadow-lg"
-        >
-          {t("homeHero.signOutError")}
-        </p>
-      )}
-    </header>
-  )
-}
-
 export function HomeHeroTransition({
-  isSignedIn,
+  user,
   children,
 }: HomeHeroTransitionProps) {
   const { t, language } = usePreferences()
   const stage = useRef<HTMLDivElement>(null)
   const sticky = useRef<HTMLDivElement>(null)
   const [navbarFloating, setNavbarFloating] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const compact = useScrollDirectionCompact()
 
   useHeroProgress(stage, sticky, setNavbarFloating)
@@ -300,8 +119,12 @@ export function HomeHeroTransition({
 
   return (
     <div className="home-experience">
-      <LandingNavbar
-        isSignedIn={isSignedIn}
+      <Navbar
+        user={user}
+        mode="home"
+        mobileOpen={mobileMenuOpen}
+        onOpenMenu={() => setMobileMenuOpen((open) => !open)}
+        onCloseMenu={() => setMobileMenuOpen(false)}
         floating={navbarFloating}
         compact={compact}
       />

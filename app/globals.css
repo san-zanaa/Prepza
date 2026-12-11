@@ -678,6 +678,55 @@ button[data-prepza-download-state="error"]::after {
     color: var(--sidebar-accent-foreground);
 }
 
+.navbar-section-nav {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    height: 40px;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+}
+
+.navbar-section-indicator {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    border-radius: 9999px;
+    background: var(--sidebar-accent);
+    pointer-events: none;
+}
+
+.navbar-section-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    min-width: 0;
+    height: 36px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding-inline: 0.75rem;
+    color: var(--sidebar-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 150ms ease;
+}
+
+.navbar-section-link:hover,
+.navbar-section-link:focus-visible {
+    color: var(--sidebar-accent-foreground);
+}
+
+.navbar-section-link[aria-current="page"] {
+    color: var(--sidebar-accent-foreground);
+}
+
 /* The open field grows in its navbar slot, leaving adjacent links unobscured. */
 .navbar-tool-search[data-search-expanded="true"] {
     position: relative;
@@ -1280,4 +1329,28 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
 
 .legend-inside + * {
     clear: both;
+}
+
+@media (max-width: 639px) {
+    .home-landing-navbar {
+        gap: 4px;
+        padding-inline: 8px;
+    }
+
+    .home-landing-navbar .navbar-brand {
+        width: 48px;
+    }
+
+    .home-landing-navbar .navbar-actions {
+        gap: 2px;
+    }
+
+    .navbar-section-nav {
+        gap: 0;
+    }
+
+    .navbar-section-link {
+        padding-inline: 4px;
+        font-size: 0.65rem;
+    }
 }

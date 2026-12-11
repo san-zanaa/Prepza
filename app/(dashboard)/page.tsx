@@ -20,7 +20,7 @@ export default async function DashboardPage() {
   const displayName = user?.name.trim().split(/\s+/)[0]
 
   return (
-    <HomeHeroTransition isSignedIn={Boolean(user)}>
+    <HomeHeroTransition user={user}>
       <Destination id="overview" align="center" size="xl" spacious>
         <div className="space-y-6">
           <HeroBanner userName={displayName} />

@@ -77,8 +77,14 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
       </a>
 
       {showWorkspace && (
-        <Navbar user={user} mobileOpen={mobileOpen} onOpenMenu={() => setMobileOpen(true)} />
+        <Navbar
+          user={user}
+          mode="dashboard"
+          mobileOpen={mobileOpen}
+          onOpenMenu={() => setMobileOpen(true)}
+        />
       )}
+      {showWorkspace && <div aria-hidden className="h-[66px] shrink-0" />}
 
       <div className={cn("flex min-w-0 flex-1", showWorkspace && "lg:gap-5 lg:px-8")}>
         {showWorkspace && (
