@@ -36,7 +36,7 @@ export function TypingSpeedPage() {
     <div
       className={
         section === "test"
-          ? "flex h-[calc(100svh-1.5rem)] min-h-[26rem] w-full min-w-0 flex-col gap-3"
+          ? "mx-auto flex min-h-[calc(100svh-1.5rem)] w-full max-w-7xl min-w-0 flex-col gap-4"
           : "mx-auto grid w-full max-w-6xl min-w-0 gap-5"
       }
     >

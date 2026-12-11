@@ -44,6 +44,7 @@ export const productivityExtrasEn = {
   "productivityExtras.netWpm": "Net WPM",
   "productivityExtras.rawWpm": "Raw WPM",
   "productivityExtras.minutes": "minutes",
+  "productivityExtras.minute": "minute",
   "productivityExtras.accuracy": "Accuracy",
   "productivityExtras.correct": "Correct characters",
   "productivityExtras.incorrect": "Incorrect characters",

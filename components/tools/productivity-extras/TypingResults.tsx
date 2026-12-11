@@ -28,7 +28,9 @@ export function TypingResults({
   const durationMinutes = duration / 60_000
   const durationLabel =
     Number.isInteger(durationMinutes)
-      ? `${number(durationMinutes)} ${label("minutes")}`
+      ? `${number(durationMinutes)} ${label(
+          durationMinutes === 1 ? "minute" : "minutes"
+        )}`
       : `${number(duration / 1000)} ${label("seconds")}`
 
   const results = [
@@ -42,9 +44,9 @@ export function TypingResults({
   ]
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col justify-center rounded-2xl border border-border bg-surface px-4 py-6 sm:px-8 sm:py-10">
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section className="w-full rounded-2xl border border-border bg-surface px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 sm:gap-6">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/12 text-brand">
               <ChartNoAxesColumnIncreasing aria-hidden className="size-6" />
@@ -72,7 +74,12 @@ export function TypingResults({
           </div>
         </header>
 
-        <Metrics items={results} label={label("result")} />
+        <Metrics
+          items={results}
+          label={label("result")}
+          className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
+          lastItemClassName="col-span-2 lg:col-start-2"
+        />
 
         <details className="rounded-xl border border-border bg-background px-4 py-3 text-sm">
           <summary className="w-fit cursor-pointer font-medium text-foreground">
