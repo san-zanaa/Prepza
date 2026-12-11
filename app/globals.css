@@ -1176,6 +1176,87 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     backdrop-filter: none;
 }
 
+.not-found-card-enter {
+    animation: not-found-enter 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.not-found-orbit {
+    animation: not-found-orbit 36s linear infinite;
+}
+
+.not-found-float {
+    animation: not-found-float 5.5s ease-in-out 700ms infinite;
+}
+
+.not-found-badge {
+    animation: not-found-badge 3.6s ease-in-out 1.2s infinite;
+}
+
+.not-found-glow-one {
+    animation: not-found-glow-drift 10s ease-in-out infinite alternate;
+}
+
+.not-found-glow-two {
+    animation: not-found-glow-drift 12s ease-in-out -3s infinite alternate-reverse;
+}
+
+@keyframes not-found-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes not-found-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes not-found-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes not-found-badge {
+    0%,
+    100% {
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    }
+    50% {
+        box-shadow: 0 4px 16px rgb(63 122 83 / 0.2);
+    }
+}
+
+@keyframes not-found-glow-drift {
+    from {
+        transform: translate3d(-8px, 4px, 0) scale(0.96);
+    }
+    to {
+        transform: translate3d(10px, -8px, 0) scale(1.04);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .not-found-card-enter,
+    .not-found-orbit,
+    .not-found-float,
+    .not-found-badge,
+    .not-found-glow-one,
+    .not-found-glow-two {
+        animation: none;
+    }
+}
+
 @keyframes tools-page-turn {
     from {
         opacity: 0;

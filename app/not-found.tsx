@@ -7,23 +7,23 @@ export default function NotFound() {
       aria-labelledby="not-found-title"
       className="relative z-10 grid min-h-svh place-items-center px-4 py-10 sm:px-6"
     >
-      <section className="pond-card relative w-full max-w-4xl overflow-hidden rounded-3xl p-6 shadow-[0_24px_80px_rgba(8,36,28,0.22)] backdrop-blur-xl sm:p-10 lg:p-12">
+      <section className="not-found-card-enter pond-card relative w-full max-w-4xl overflow-hidden rounded-3xl p-6 shadow-[0_24px_80px_rgba(8,36,28,0.22)] backdrop-blur-xl sm:p-10 lg:p-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -right-20 size-80 rounded-full bg-primary/20 blur-3xl"
+          className="not-found-glow-one pointer-events-none absolute -top-28 -right-20 size-80 rounded-full bg-primary/20 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-36 -left-24 size-80 rounded-full bg-accent/45 blur-3xl"
+          className="not-found-glow-two pointer-events-none absolute -bottom-36 -left-24 size-80 rounded-full bg-accent/45 blur-3xl"
         />
 
         <div className="relative grid items-center gap-8 md:grid-cols-[minmax(12rem,0.8fr)_1.2fr] md:gap-12">
           <div className="relative mx-auto grid aspect-square w-full max-w-56 place-items-center rounded-full border border-border/70 bg-background/45 shadow-inner backdrop-blur-md sm:max-w-64">
-            <span className="absolute inset-3 rounded-full border border-dashed border-primary/30" />
-            <div className="grid size-24 place-items-center rounded-[2rem] border border-primary/25 bg-primary/15 text-brand shadow-lg sm:size-28">
+            <span className="not-found-orbit absolute inset-3 rounded-full border border-dashed border-primary/30" />
+            <div className="not-found-float grid size-24 place-items-center rounded-[2rem] border border-primary/25 bg-primary/15 text-brand shadow-lg sm:size-28">
               <SearchX className="size-12 sm:size-14" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <span className="absolute bottom-2 rounded-full border border-border/70 bg-surface/90 px-4 py-1.5 text-sm font-semibold tracking-[0.22em] text-muted-foreground shadow-sm">
+            <span className="not-found-badge absolute bottom-2 rounded-full border border-border/70 bg-surface/90 px-4 py-1.5 text-sm font-semibold tracking-[0.22em] text-muted-foreground shadow-sm">
               404
             </span>
           </div>
