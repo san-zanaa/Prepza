@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { ToolCard } from "@/components/dashboard/ToolCard"
 import { usePreferences } from "@/contexts/PreferencesContext"
@@ -73,43 +74,59 @@ export function SectionShortcuts({ filter }: { filter: Filter }) {
 
 export function ToolsSection({ filter }: { filter: Filter }) {
   const { t, language, formatToolCount } = usePreferences()
-  const visibleSections =
-    filter === "all"
-      ? sectionsWithTools
-      : sectionsWithTools.filter((section) => section.id === filter)
-  const toolCount = visibleSections.reduce((total, section) => total + section.tools.length, 0)
+  const activeIndex = Math.max(
+    0,
+    sectionsWithTools.findIndex((section) => section.id === filter)
+  )
+  const activeSection = sectionsWithTools[activeIndex]
+  const previousSection =
+    sectionsWithTools[(activeIndex - 1 + sectionsWithTools.length) % sectionsWithTools.length]
+  const nextSection = sectionsWithTools[(activeIndex + 1) % sectionsWithTools.length]
+
+  if (!activeSection) return null
+  const ActiveIcon = activeSection.icon
+
   return (
     <section
       aria-labelledby="all-tools-heading"
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-5 sm:gap-6"
     >
-      <div className="pond-card flex flex-col gap-5 p-5 sm:p-6">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand uppercase">
-              {t("dashboard.allToolsTitle")}
-            </p>
-            <h2 id="all-tools-heading" className="display-type mt-1 text-2xl font-semibold tracking-tight text-foreground">
-              {t("dashboard.allToolsSubtitle")}
-            </h2>
+      <div className="pond-card relative overflow-hidden rounded-3xl p-5 sm:p-7">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-primary/15 blur-3xl"
+        />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-primary/12 text-brand shadow-sm sm:size-14">
+              <ActiveIcon className="size-6" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.18em] text-brand uppercase">
+                {t("dashboard.allToolsTitle")}
+              </p>
+              <h2 id="all-tools-heading" className="display-type mt-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {activeSection.label[language]}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {activeSection.description[language]}
+              </p>
+            </div>
           </div>
-          <p className="text-sm text-muted-foreground">
-            {formatToolCount(toolCount)}
+          <p className="relative rounded-full border border-border/70 bg-background/65 px-4 py-2 text-sm font-medium text-foreground backdrop-blur-sm sm:shrink-0">
+            {formatToolCount(activeSection.tools.length)}
           </p>
         </div>
 
         <div
           role="group"
-          aria-label={t("dashboard.allToolsTitle")}
-          className="flex flex-wrap gap-2"
+          aria-label={t("nav.categories")}
+          className="relative mt-6 flex flex-wrap gap-2 border-t border-border/60 pt-5"
         >
-          <FilterChip active={filter === "all"} href={sectionHref("all")}>
-            {t("dashboard.filterAll")}
-          </FilterChip>
           {sectionsWithTools.map((section) => (
             <FilterChip
               key={section.id}
-              active={filter === section.id}
+              active={activeSection.id === section.id}
               href={sectionHref(section.id)}
             >
               {section.label[language]}
@@ -118,24 +135,36 @@ export function ToolsSection({ filter }: { filter: Filter }) {
         </div>
       </div>
 
-      <div className="space-y-8">
-        {visibleSections.map((section) => (
-          <section
-            key={section.id}
-            aria-labelledby={`tools-section-${section.id}`}
-            className="space-y-4"
+      <section
+        key={activeSection.id}
+        aria-labelledby="all-tools-heading"
+        className="tools-category-page space-y-5"
+      >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {activeSection.tools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} headingLevel={3} />
+          ))}
+        </div>
+        <nav aria-label={t("nav.categories")} className="flex items-center justify-between border-t border-border/60 pt-4">
+          <Link
+            href={sectionHref(previousSection.id)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border/80 bg-background/55 px-4 text-sm font-medium text-foreground transition hover:-translate-x-0.5 hover:border-primary/40 hover:bg-background/80 focus-visible:outline-2 focus-visible:outline-primary"
           >
-          <h3 id={`tools-section-${section.id}`} className="display-type text-base font-semibold">
-            {section.label[language]}
-          </h3>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {section.tools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} headingLevel={4} />
-            ))}
-          </div>
-        </section>
-        ))}
-      </div>
+            <ChevronLeft className="size-4" aria-hidden="true" />
+            {t("cv.previousPage")}
+          </Link>
+          <span className="text-xs font-medium text-muted-foreground">
+            {t("cv.page").replace("{current}", String(activeIndex + 1)).replace("{total}", String(sectionsWithTools.length))}
+          </span>
+          <Link
+            href={sectionHref(nextSection.id)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-primary/30 bg-primary/15 px-4 text-sm font-semibold text-brand transition hover:translate-x-0.5 hover:border-primary/50 hover:bg-primary/25 focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            {t("cv.nextPage")}
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </Link>
+        </nav>
+      </section>
     </section>
   )
 }
