@@ -40,6 +40,8 @@ export const en = {
   "study.pomodoro.settingsSaveError": "Could not save settings. Try saving again.",
   "study.pomodoro.restoreDefaults": "Reset to defaults",
   "study.pomodoro.goalNote": "Focus time counts toward your daily goal.",
+  "study.focusSubtitle": "Make space for focused work with a Pomodoro session or a continuous study timer.",
+  "study.focusSignedSubtitle": "Build a steady routine with timed sessions, daily goals, and your study streak.",
   "study.timerModes": "Study timer modes",
   "study.tabPomodoro": "Pomodoro",
   "study.tabFull": "Full Time (Strict)",

@@ -25,7 +25,7 @@ export function StrictLockCard() {
   const { t } = useTranslations()
 
   return (
-    <Card className="bg-accent/30">
+    <Card className="pond-card rounded-3xl">
       <CardHeader>
         <h3 className="flex items-center gap-2 font-semibold">
           <LockKeyhole className="size-4 text-brand" aria-hidden />

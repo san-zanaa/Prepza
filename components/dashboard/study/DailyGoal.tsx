@@ -36,7 +36,7 @@ export function DailyGoal({
   }
 
   return (
-    <Card>
+    <Card className="pond-card rounded-3xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Target className="size-4 text-brand" aria-hidden />
