@@ -46,12 +46,12 @@ export function PomodoroTimer({
   return (
     <Card className="pond-card overflow-hidden rounded-3xl border-border/60 bg-transparent shadow-[var(--shadow-card)]">
       <CardContent className="p-4 sm:p-6 lg:p-7">
-        <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] xl:gap-7">
-          <div className="flex min-w-0 flex-col items-center gap-6 rounded-3xl border border-border/50 bg-background/20 px-3 py-5 sm:px-5 sm:py-7">
+        <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col items-center gap-5">
+          <div className="flex w-full flex-col items-center gap-6 rounded-3xl border border-border/50 bg-background/20 px-3 py-5 sm:px-5 sm:py-7">
             <div
               role="group"
               aria-label={t("study.pomodoro.phases")}
-              className="flex max-w-full flex-wrap justify-center gap-1 rounded-full border border-border/60 bg-background/45 p-1 shadow-sm backdrop-blur-sm"
+              className="flex w-full max-w-md flex-nowrap justify-center gap-1 rounded-full border border-border/60 bg-background/45 p-1 shadow-sm backdrop-blur-sm"
             >
               {phases.map((phase) => (
                 <Button
@@ -62,7 +62,7 @@ export function PomodoroTimer({
                   aria-pressed={timer.phase === phase}
                   disabled={timer.running}
                   onClick={() => timer.selectPhase(phase)}
-                  className="rounded-full px-3 sm:px-4"
+                  className="min-w-0 flex-1 rounded-full px-1.5 text-xs sm:px-3 sm:text-sm"
                 >
                   {t(`study.pomodoro.${phase}`)}
                 </Button>
@@ -142,8 +142,11 @@ export function PomodoroTimer({
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-center gap-4">
-            <div className="pond-card rounded-2xl p-4 sm:p-5">
+          <div className="flex w-full max-w-2xl min-w-0 flex-col gap-4">
+            <div className="pond-card flex flex-col gap-1.5 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <p className="text-sm font-medium text-foreground">
+                {t("study.pomodoro.roundsBeforeLongBreak")}
+              </p>
               <InlineNumberEditor
                 label={t("study.pomodoro.roundsBeforeLongBreak")}
                 value={configuration.roundsBeforeLongBreak}
@@ -172,7 +175,7 @@ export function PomodoroTimer({
               />
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap justify-center gap-2">
               <Button
                 type="button"
                 size="lg"
