@@ -139,7 +139,7 @@ export function SplitPdfTool() {
   return <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
     <input ref={input} id={id} type="file" accept=".pdf,application/pdf" disabled={busy} className="sr-only" onChange={event => { const selected = event.currentTarget.files?.[0]; if (selected) void selectFile(selected) }} />
     <header className="space-y-3">
-      <Link href="/" className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted-foreground hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"><ArrowLeft className="size-4" aria-hidden />{t("common.backToDashboard")}</Link>
+      <Link href="/tools" className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted-foreground hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"><ArrowLeft className="size-4" aria-hidden />{t("common.backToDashboard")}</Link>
       <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-accent text-accent-foreground"><Scissors aria-hidden /></span><div><h1 className="text-2xl font-semibold">{tool.name[language]}</h1><p className="text-sm text-muted-foreground">{tool.description[language]}</p></div></div>
     </header>
     {!file ? (

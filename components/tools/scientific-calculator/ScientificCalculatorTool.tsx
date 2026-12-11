@@ -1055,7 +1055,7 @@ export function ScientificCalculatorTool() {
     <div className="flex flex-col gap-4">
       <header className="mx-auto flex w-full max-w-[850px] flex-wrap items-center gap-x-4 gap-y-2">
         <Link
-          href="/"
+          href="/tools"
           className="inline-flex w-fit items-center gap-1.5 rounded text-sm font-medium text-muted-foreground hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
         >
           <ArrowLeft className="size-4" aria-hidden />

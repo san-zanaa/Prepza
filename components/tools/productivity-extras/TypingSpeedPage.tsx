@@ -43,7 +43,7 @@ export function TypingSpeedPage() {
       <h1 className="sr-only">{t("productivityExtras.typing")}</h1>
       <div className="flex flex-col gap-3">
         <Link
-          href="/"
+          href="/tools"
           className="inline-flex min-h-11 w-fit items-center gap-2.5 rounded-xl border border-primary/35 bg-surface px-3.5 py-2 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/60 hover:bg-accent/50 focus-visible:outline-2 focus-visible:outline-primary"
         >
           <span className="flex size-7 items-center justify-center rounded-full bg-primary/15 text-brand">

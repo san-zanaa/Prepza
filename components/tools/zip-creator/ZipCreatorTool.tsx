@@ -262,7 +262,7 @@ export function ZipCreatorTool() {
 
       <header className="space-y-3">
         <Link
-          href="/"
+          href="/tools"
           className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted-foreground hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
         >
           <ArrowLeft className="size-4" aria-hidden />

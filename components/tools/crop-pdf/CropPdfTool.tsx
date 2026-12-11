@@ -244,7 +244,7 @@ export function CropPdfTool() {
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-6">
       <header className="space-y-3">
-        <Link href="/" className="inline-flex items-center gap-1 rounded text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
+        <Link href="/tools" className="inline-flex items-center gap-1 rounded text-sm text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
           <ArrowLeft className="size-4" aria-hidden />{t("common.backToDashboard")}
         </Link>
         <h1 className="text-2xl font-semibold">{t("cropPdf.name")}</h1>

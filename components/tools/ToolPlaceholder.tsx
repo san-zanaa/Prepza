@@ -20,7 +20,7 @@ export function ToolPlaceholder({ toolId }: ToolPlaceholderProps) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <Link
-        href="/"
+        href="/tools"
         className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-primary"
       >
         <ArrowLeft className="size-4" aria-hidden />
