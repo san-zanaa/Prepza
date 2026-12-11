@@ -75,20 +75,14 @@ export function FeaturedTools() {
             <Link
               key={tool.id}
               href={tool.href}
-              className="pond-card pond-card-interactive group relative flex h-full min-h-48 min-w-0 flex-col overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(18,52,40,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-52 sm:p-5"
+              className="popular-card-float pond-card pond-card-interactive group relative flex h-full min-h-48 min-w-0 flex-col overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(18,52,40,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-52 sm:p-5"
+              style={{ animationDelay: `${index * 180}ms` }}
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
                 style={{
                   backgroundImage: `radial-gradient(ellipse at 100% 0%, color-mix(in srgb, ${accent} 18%, transparent), transparent 58%)`,
-                }}
-              />
-              <span
-                aria-hidden="true"
-                className="popular-card-splash pointer-events-none absolute inset-0 z-0 opacity-0"
-                style={{
-                  backgroundImage: `linear-gradient(112deg, transparent 38%, color-mix(in srgb, ${accent} 18%, transparent) 50%, transparent 62%)`,
                 }}
               />
               <svg
