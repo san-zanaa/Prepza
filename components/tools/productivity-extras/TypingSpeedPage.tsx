@@ -25,7 +25,7 @@ export function TypingSpeedPage() {
       <nav aria-label={t("productivityExtras.typing")} className="flex flex-wrap items-center gap-2">
         <Link href="/" className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft aria-hidden className="size-4" />
-          {"Home"}
+          {t("common.backToDashboard")}
         </Link>
         {(["test", "practice", "history"] as const).map((item) => (
           <Button

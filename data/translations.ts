@@ -112,7 +112,7 @@ export const en = {
   "common.close": "Close",
   "common.skipToContent": "Skip to main content",
   "common.loading": "Loading...",
-  "common.backToDashboard": "Back to home",
+  "common.backToDashboard": "Back to dashboard",
   "common.comingSoon": "Coming soon",
   "common.ready": "Ready to use",
 
