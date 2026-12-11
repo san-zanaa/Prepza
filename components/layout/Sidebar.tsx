@@ -229,7 +229,7 @@ export function Sidebar({
             />
             <span
               aria-hidden="true"
-              className="absolute -bottom-2 left-1/2 h-0.5 w-8 -translate-x-1/2 bg-yellow-400"
+              className="absolute -bottom-2 left-1/2 h-0.5 w-8 -translate-x-1/2 bg-sidebar-accent"
             />
           </div>
           <ul className="flex flex-col gap-1">
