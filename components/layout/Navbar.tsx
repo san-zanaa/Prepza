@@ -337,8 +337,10 @@ export function Navbar({
     <LiquidGlass
       as="header"
       className={cn(
-        "navbar pond-navbar home-landing-navbar flex min-h-0 items-center border px-4 py-3",
-        mode === "home" && floating && "home-navbar-floating",
+        "navbar home-landing-navbar flex min-h-0 items-center border px-4 py-3",
+        mode === "dashboard" && "pond-navbar",
+        mode === "home" && !floating && "home-navbar-hero",
+        mode === "home" && floating && "home-navbar-floating pond-navbar",
         mode === "home" && compact && "home-navbar-compact"
       )}
     >

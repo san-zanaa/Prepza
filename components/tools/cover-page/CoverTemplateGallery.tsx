@@ -55,7 +55,7 @@ export function CoverTemplateGallery({
   return (
     <fieldset
       aria-describedby="cover-gallery-hint"
-      className="@container min-w-0 rounded-xl border border-border bg-surface px-3 pb-4 pt-4 sm:px-4"
+      className="@container min-w-0 rounded-xl border border-border bg-surface px-3 pb-4 pt-6 sm:px-4"
     >
       <legend className="legend-inside text-sm font-semibold">
         {t(`cover.templateCollection.${type}`)}
