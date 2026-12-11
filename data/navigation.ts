@@ -1,4 +1,4 @@
-import { House, Timer } from "lucide-react"
+import { Grid3X3, Timer } from "lucide-react"
 import type { NavGroup } from "@/types"
 
 export const workspaceGroup: NavGroup = {
@@ -6,9 +6,9 @@ export const workspaceGroup: NavGroup = {
   label: { en: "Workspace" },
   items: [
     {
-      href: "/",
-      label: { en: "Home" },
-      icon: House,
+      href: "/tools",
+      label: { en: "All Tools" },
+      icon: Grid3X3,
     },
     {
       href: "/focus",
