@@ -14,31 +14,34 @@ export function StudySection({
 }: {
   user: Pick<SessionUser, "id"> | null
 }) {
-  const { t } = useTranslations()
-
-  return (
-    <div className="pond-card mx-auto flex w-full max-w-[84rem] flex-col gap-6 rounded-[2rem] p-5 sm:p-7 lg:p-9">
-      <header className="flex items-center gap-4 px-1">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/15 text-brand">
-          <Timer className="size-7" aria-hidden="true" />
-        </span>
-        <h1 id="study-heading" className="display-type text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          {t("nav.focus")}
-        </h1>
-      </header>
-
-      {user ? <StrictStudy key={user.id} userId={user.id} /> : <GuestStudy />}
-    </div>
-  )
+  if (user) return <StrictStudy key={user.id} userId={user.id} />
+  return <GuestStudy />
 }
 
 function GuestStudy() {
+  const { t } = useTranslations()
   const settings = usePomodoroSettings()
   const timer = usePomodoro({ settings: settings.settings })
   return (
-    <div className="grid min-w-0 items-center gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(22rem,1fr)]">
-      <PomodoroTimer settings={settings} timer={timer} />
-      <StrictLockCard />
-    </div>
+    <section
+      aria-labelledby="study-heading"
+      className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] sm:p-6"
+    >
+      <header className="flex items-center gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+          <Timer className="size-5" aria-hidden />
+        </span>
+        <h2
+          id="study-heading"
+          className="text-xl font-semibold tracking-tight sm:text-2xl"
+        >
+          {t("study.pomodoro.title")}
+        </h2>
+      </header>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <PomodoroTimer settings={settings} timer={timer} />
+        <StrictLockCard />
+      </div>
+    </section>
   )
 }

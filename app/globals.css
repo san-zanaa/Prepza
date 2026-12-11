@@ -1271,50 +1271,6 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     }
 }
 
-.focus-timer-aura {
-    background: conic-gradient(
-        from 30deg,
-        transparent 0deg,
-        color-mix(in srgb, var(--brand) 18%, transparent) 90deg,
-        transparent 170deg,
-        color-mix(in srgb, var(--primary) 14%, transparent) 245deg,
-        transparent 360deg
-    );
-    filter: blur(16px);
-    opacity: 0.18;
-    transition: opacity 500ms ease;
-}
-
-.focus-timer-orbit[data-running="true"] .focus-timer-aura {
-    animation: focus-timer-orbit 18s linear infinite;
-    opacity: 0.72;
-}
-
-.focus-timer-orbit[data-running="true"] .focus-timer-face {
-    animation: focus-timer-breathe 5s ease-in-out infinite;
-}
-
-.focus-timer-progress {
-    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--brand) 48%, transparent));
-    transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 0.75, 0.28, 1);
-}
-
-@keyframes focus-timer-orbit {
-    to {
-        transform: rotate(1turn);
-    }
-}
-
-@keyframes focus-timer-breathe {
-    0%,
-    100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.012);
-    }
-}
-
 .popular-card-float {
     animation: popular-card-float 5s ease-in-out infinite;
 }
@@ -1331,19 +1287,6 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
 
     .popular-card-float {
         animation: none;
-    }
-
-    .focus-timer-aura,
-    .focus-timer-orbit[data-running="true"] .focus-timer-face {
-        animation: none;
-    }
-
-    .focus-timer-aura {
-        transition: none;
-    }
-
-    .focus-timer-progress {
-        transition: none;
     }
 }
 

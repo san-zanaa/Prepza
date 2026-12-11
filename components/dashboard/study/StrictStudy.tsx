@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { BookOpen } from "lucide-react"
 import { useCallback, useId, useState, type KeyboardEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
@@ -62,12 +63,24 @@ export function StrictStudy({ userId }: { userId: string }) {
     document.getElementById(`${tabId}-${next}`)?.focus()
   }
   return (
-    <section className="min-w-0 space-y-5">
-      {snapshot && !signedOut && (
-        <div className="flex justify-end">
-          <XpBadge summary={snapshot.summary} />
+    <section
+      aria-labelledby="study-heading"
+      className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] sm:p-6"
+    >
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+            <BookOpen className="size-5" aria-hidden />
+          </span>
+          <h2
+            id="study-heading"
+            className="text-xl font-semibold tracking-tight sm:text-2xl"
+          >
+            {t("study.title")}
+          </h2>
         </div>
-      )}
+        {snapshot && !signedOut && <XpBadge summary={snapshot.summary} />}
+      </header>
       {signedOut && (
         <p role="alert" className="text-sm text-muted-foreground">
           {t("study.signInRequired")}{" "}
@@ -92,7 +105,7 @@ export function StrictStudy({ userId }: { userId: string }) {
         </div>
       )}
       <div
-        className="flex flex-wrap gap-1 rounded-xl border border-border/70 bg-background/45 p-1 shadow-sm backdrop-blur-sm sm:w-fit"
+        className="flex flex-wrap gap-1 rounded-xl border border-border bg-muted p-1 sm:w-fit"
         role="tablist"
         aria-label={t("study.timerModes")}
       >
@@ -105,10 +118,9 @@ export function StrictStudy({ userId }: { userId: string }) {
             aria-selected={tab === mode}
             aria-controls={`${tabId}-panel-${mode}`}
             tabIndex={tab === mode ? 0 : -1}
-            variant={tab === mode ? "secondary" : "ghost"}
+            variant={tab === mode ? "outline" : "ghost"}
             onClick={() => setTab(mode)}
             onKeyDown={(event) => moveTab(event, mode)}
-            className="rounded-lg px-4"
           >
             {t(mode === "pomodoro" ? "study.tabPomodoro" : "study.tabFull")}
           </Button>

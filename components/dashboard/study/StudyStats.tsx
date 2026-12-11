@@ -27,7 +27,7 @@ export function StudyStats({ summary }: { summary: StudySummary }) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="pond-card rounded-xl px-3 py-3"
+          className="rounded-xl border border-border bg-background px-3 py-3"
         >
           <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
             {stat.flame && <Flame className="size-4 text-brand" aria-hidden />}

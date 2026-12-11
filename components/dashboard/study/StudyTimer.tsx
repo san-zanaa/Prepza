@@ -44,7 +44,7 @@ export function StudyTimer({
     .join(":")
 
   return (
-    <Card className="pond-card rounded-3xl">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Clock3 className="size-4 text-brand" aria-hidden />
