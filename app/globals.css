@@ -776,14 +776,13 @@ button[data-prepza-download-state="error"]::after {
     backdrop-filter: none;
 }
 
-/* Hide the tracks while the page and sidebar retain native scrolling. */
-html:has(.dashboard-pond),
-.workspace-sidebar nav {
+/* Keep native scrolling available without showing scrollbar tracks anywhere. */
+* {
     scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-html:has(.dashboard-pond)::-webkit-scrollbar,
-.workspace-sidebar nav::-webkit-scrollbar {
+*::-webkit-scrollbar {
     display: none;
 }
 

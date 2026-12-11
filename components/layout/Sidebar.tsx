@@ -18,27 +18,33 @@ type SidebarProps = {
   onCloseMobile: () => void
 }
 
-const sections = toolSections.map((section) => {
-  const nestedToolIds = new Set<string>(
-    section.subsections?.flatMap((subSection) => subSection.toolIds) ?? []
-  )
-  return {
-    ...section,
-    items: section.tools
-      .filter((tool) => !nestedToolIds.has(tool.id))
-      .map((tool) => ({ href: tool.href, label: tool.name, icon: tool.icon })),
-    subsections: (section.subsections ?? []).map((subSection) => ({
-      id: subSection.id,
-      label: subSection.label,
-      icon: "icon" in subSection ? subSection.icon : undefined,
-      items: subSection.tools.map((tool) => ({
-        href: tool.href,
-        label: tool.name,
-        icon: tool.icon,
+const sections = toolSections
+  .filter((section) => section.id !== "typing")
+  .map((section) => {
+    const nestedToolIds = new Set<string>(
+      section.subsections?.flatMap((subSection) => subSection.toolIds) ?? []
+    )
+    return {
+      ...section,
+      items: section.tools
+        .filter((tool) => !nestedToolIds.has(tool.id))
+        .map((tool) => ({
+          href: tool.href,
+          label: tool.name,
+          icon: tool.icon,
+        })),
+      subsections: (section.subsections ?? []).map((subSection) => ({
+        id: subSection.id,
+        label: subSection.label,
+        icon: "icon" in subSection ? subSection.icon : undefined,
+        items: subSection.tools.map((tool) => ({
+          href: tool.href,
+          label: tool.name,
+          icon: tool.icon,
+        })),
       })),
-    })),
-  }
-})
+    }
+  })
 
 const desktopQuery = "(min-width: 64rem)"
 function subscribeDesktop(listener: () => void) {
@@ -98,7 +104,9 @@ function SidebarLinks({
                 className={cn("size-4.5 shrink-0", active && "text-brand")}
                 aria-hidden
               />
-              <span className={cn("min-w-0 leading-snug", collapsed && "lg:hidden")}>
+              <span
+                className={cn("min-w-0 leading-snug", collapsed && "lg:hidden")}
+              >
                 {label.en}
               </span>
             </Link>
@@ -176,7 +184,9 @@ export function Sidebar({
         className={cn(
           "workspace-sidebar fixed inset-y-3 left-3 z-50 flex w-64 max-w-[calc(100vw-1.5rem)] shrink-0 flex-col overflow-hidden rounded-2xl border border-sidebar-border text-sidebar-foreground shadow-[var(--shadow-card)] transition-transform duration-200 motion-reduce:transition-none",
           "lg:visible lg:sticky lg:inset-auto lg:top-24 lg:my-6 lg:h-[calc(100dvh-7.5rem)] lg:max-w-none lg:translate-x-0 lg:self-start lg:transition-[width]",
-          mobileOpen ? "translate-x-0" : "invisible translate-x-[calc(-100%_-_0.75rem)]",
+          mobileOpen
+            ? "translate-x-0"
+            : "invisible translate-x-[calc(-100%_-_0.75rem)]",
           collapsed && "lg:w-[76px]"
         )}
       >
@@ -322,7 +332,10 @@ export function Sidebar({
                               >
                                 {SubIcon ? (
                                   <SubIcon
-                                    className={cn("size-4.5 shrink-0", subActive && "text-brand")}
+                                    className={cn(
+                                      "size-4.5 shrink-0",
+                                      subActive && "text-brand"
+                                    )}
                                     aria-hidden
                                   />
                                 ) : null}
