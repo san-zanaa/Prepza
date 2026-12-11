@@ -220,12 +220,16 @@ export function Sidebar({
         </div>
 
         <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4">
-          <div className="mb-5">
+          <div className="relative mb-5">
             <SidebarLinks
               items={workspaceGroup.items}
               pathname={pathname}
               collapsed={collapsed}
               onCloseMobile={onCloseMobile}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-2 left-1/2 h-0.5 w-8 -translate-x-1/2 bg-yellow-400"
             />
           </div>
           <ul className="flex flex-col gap-1">
