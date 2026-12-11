@@ -75,7 +75,7 @@ export function FeaturedTools() {
             <Link
               key={tool.id}
               href={tool.href}
-              className="pond-card pond-card-interactive group relative flex h-full min-h-44 flex-col overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(18,52,40,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-48 sm:p-5"
+              className="pond-card pond-card-interactive group relative flex h-full min-h-48 min-w-0 flex-col overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(18,52,40,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-52 sm:p-5"
             >
               <span
                 aria-hidden="true"
@@ -84,11 +84,18 @@ export function FeaturedTools() {
                   backgroundImage: `radial-gradient(ellipse at 100% 0%, color-mix(in srgb, ${accent} 18%, transparent), transparent 58%)`,
                 }}
               />
+              <span
+                aria-hidden="true"
+                className="popular-card-splash pointer-events-none absolute inset-0 z-0 opacity-0"
+                style={{
+                  backgroundImage: `linear-gradient(112deg, transparent 38%, color-mix(in srgb, ${accent} 18%, transparent) 50%, transparent 62%)`,
+                }}
+              />
               <svg
                 aria-hidden="true"
                 viewBox="0 0 400 14"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-x-0 top-0 h-4 w-full opacity-60 transition-opacity duration-300 group-hover:opacity-90"
+                className="pointer-events-none absolute inset-x-0 top-0 z-0 h-4 w-full opacity-60 transition-opacity duration-300 group-hover:opacity-90"
               >
                 <defs>
                   <linearGradient
@@ -107,7 +114,7 @@ export function FeaturedTools() {
                   fill={`url(#popular-tool-accent-${tool.id})`}
                 />
               </svg>
-              <div className="relative flex items-center justify-between gap-3">
+              <div className="relative z-10 flex items-center justify-between gap-3">
                 <span
                   aria-hidden
                   className="flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-sm transition duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:rotate-3 motion-safe:group-hover:scale-105"
@@ -126,14 +133,14 @@ export function FeaturedTools() {
                 ) : null}
               </div>
 
-              <h3 className="relative mt-3 line-clamp-2 min-h-10 text-base leading-snug font-semibold tracking-tight text-foreground sm:text-lg">
+              <h3 className="relative z-10 mt-3 min-w-0 break-words text-base leading-snug font-semibold tracking-tight text-foreground sm:text-lg">
                 {tool.name[language]}
               </h3>
-              <p className="relative mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              <p className="relative z-10 mt-1.5 min-w-0 flex-1 break-words text-xs leading-relaxed text-muted-foreground sm:text-sm">
                 {tool.description[language]}
               </p>
 
-              <span className="relative mt-3 inline-flex w-full items-center justify-between border-t border-border/60 pt-3 text-xs font-semibold text-brand sm:text-sm">
+              <span className="relative z-10 mt-3 inline-flex w-full items-center justify-between border-t border-border/60 pt-3 text-xs font-semibold text-brand sm:text-sm">
                 {t("featured.cta")}
                 <span
                   aria-hidden

@@ -1200,6 +1200,16 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     animation: not-found-glow-drift 12s ease-in-out -3s infinite alternate-reverse;
 }
 
+.popular-card-splash {
+    background-size: 200% 100%;
+    background-position: 100% 0;
+}
+
+.group:hover .popular-card-splash,
+.group:focus-visible .popular-card-splash {
+    animation: popular-card-splash 900ms ease-out both;
+}
+
 @keyframes not-found-enter {
     from {
         opacity: 0;
@@ -1246,6 +1256,20 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     }
 }
 
+@keyframes popular-card-splash {
+    0% {
+        opacity: 0;
+        background-position: 100% 0;
+    }
+    18% {
+        opacity: 0.75;
+    }
+    100% {
+        opacity: 0;
+        background-position: -100% 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .not-found-card-enter,
     .not-found-orbit,
@@ -1253,6 +1277,11 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     .not-found-badge,
     .not-found-glow-one,
     .not-found-glow-two {
+        animation: none;
+    }
+
+    .group:hover .popular-card-splash,
+    .group:focus-visible .popular-card-splash {
         animation: none;
     }
 }
