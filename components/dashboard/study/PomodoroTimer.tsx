@@ -46,7 +46,7 @@ export function PomodoroTimer({
   return (
     <Card className="pond-card overflow-hidden rounded-3xl border-border/60 bg-transparent shadow-[var(--shadow-card)]">
       <CardContent className="p-4 sm:p-6 lg:p-7">
-        <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col items-center gap-5">
+        <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-5">
           <div className="flex w-full flex-col items-center gap-6 rounded-3xl border border-border/50 bg-background/20 px-3 py-5 sm:px-5 sm:py-7">
             <div
               role="group"
