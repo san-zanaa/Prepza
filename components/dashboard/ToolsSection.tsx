@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react"
 
 import { ToolCard } from "@/components/dashboard/ToolCard"
 import { usePreferences } from "@/contexts/PreferencesContext"
@@ -121,17 +121,21 @@ export function ToolsSection({ filter }: { filter: Filter }) {
         <div
           role="group"
           aria-label={t("nav.categories")}
-          className="relative mt-6 flex flex-wrap gap-2 border-t border-border/60 pt-5"
+          className="relative @container mt-6 border-t border-border/60 pt-5"
         >
-          {sectionsWithTools.map((section) => (
-            <FilterChip
-              key={section.id}
-              active={activeSection.id === section.id}
-              href={sectionHref(section.id)}
-            >
-              {section.label[language]}
-            </FilterChip>
-          ))}
+          <ul className="grid auto-rows-fr grid-cols-2 gap-2 @min-[45rem]:grid-cols-5">
+            {sectionsWithTools.map((section) => (
+              <li key={section.id} className="min-w-0">
+                <CategoryLink
+                  active={activeSection.id === section.id}
+                  href={sectionHref(section.id)}
+                  icon={section.icon}
+                >
+                  {section.label[language]}
+                </CategoryLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -169,26 +173,29 @@ export function ToolsSection({ filter }: { filter: Filter }) {
   )
 }
 
-type FilterChipProps = {
+type CategoryLinkProps = {
   children: React.ReactNode
   active: boolean
   href: string
+  icon: LucideIcon
 }
 
-function FilterChip({ children, active, href }: FilterChipProps) {
+function CategoryLink({ children, active, href, icon: Icon }: CategoryLinkProps) {
   return (
     <Link
       href={href}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "rounded-full border px-3.5 py-2 text-xs font-medium transition-all duration-200",
+        "flex h-full min-h-12 flex-col items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-center text-sm leading-snug font-medium transition-colors",
+        "@min-[24rem]:flex-row @min-[24rem]:justify-start @min-[24rem]:gap-2 @min-[24rem]:text-left",
         "focus-visible:outline-2 focus-visible:outline-primary",
         active
-          ? "border-primary/50 bg-primary text-primary-foreground shadow-[0_6px_18px_rgba(63,122,83,0.22)]"
-          : "border-border/80 bg-white/45 text-muted-foreground backdrop-blur-[2px] hover:border-primary/35 hover:bg-white/70 hover:text-foreground dark:bg-white/5 dark:hover:bg-white/10"
+          ? "border-primary bg-primary font-semibold text-primary-foreground shadow-sm"
+          : "border-border bg-background/50 text-foreground hover:border-primary/60 hover:bg-background"
       )}
     >
-      {children}
+      <Icon className="size-4 shrink-0 opacity-80" aria-hidden="true" />
+      <span className="min-w-0 wrap-anywhere">{children}</span>
     </Link>
   )
 }

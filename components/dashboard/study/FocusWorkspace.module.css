@@ -1,0 +1,82 @@
+.workspace {
+  --focus-surface: rgb(232 250 233 / 0.94);
+  --focus-timer: rgb(240 255 237 / 0.73);
+  --focus-side: rgb(215 242 221 / 0.78);
+  --focus-dial: #dbf2df;
+  --focus-track: #c9e2ce;
+  --focus-progress: #55956b;
+
+  display: grid;
+  container-type: inline-size;
+  gap: clamp(1rem, 1.5vw, 1.25rem);
+  padding: clamp(0.75rem, 1.6vw, 1.5rem);
+  background: var(--focus-surface);
+}
+
+:global(.dark) .workspace {
+  --focus-surface: rgb(20 43 35 / 0.94);
+  --focus-timer: #1a382d;
+  --focus-side: #214236;
+  --focus-dial: #244b3d;
+  --focus-track: #3c6556;
+  --focus-progress: var(--primary);
+}
+
+:global(.high-contrast) .workspace {
+  --focus-surface: var(--sheet);
+  --focus-timer: var(--card);
+  --focus-side: var(--card);
+  --focus-dial: var(--card);
+  --focus-track: var(--border);
+  --focus-progress: var(--primary);
+}
+
+.columns {
+  display: grid;
+  align-items: start;
+  gap: clamp(0.75rem, 1.75cqw, 1.25rem);
+}
+
+@container (min-width: 43rem) {
+  .columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.timerCard {
+  background: var(--focus-timer);
+}
+
+.sideCard {
+  background: var(--focus-side);
+}
+
+.dial {
+  --dial-rim: clamp(0.5rem, 2cqw, 0.75rem);
+
+  display: grid;
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  place-items: center;
+  border: var(--dial-rim) solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--focus-dial), var(--focus-dial)) padding-box,
+    conic-gradient(var(--focus-progress) var(--elapsed), var(--focus-track) 0)
+      border-box;
+}
+
+.clock {
+  font-size: min(24cqw, 3.5rem);
+}
+
+.longClock {
+  font-size: min(19cqw, 3.5rem);
+}
+
+@media (forced-colors: active) {
+  .dial {
+    border-color: CanvasText;
+  }
+}

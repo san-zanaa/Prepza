@@ -9,6 +9,7 @@ import {
 } from "react"
 import Link from "next/link"
 
+import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
 import { usePreferences } from "@/contexts/PreferencesContext"
 import { localizeNumber } from "@/data/translations"
@@ -151,15 +152,18 @@ export function HomeHeroTransition({
           </div>
         </div>
       </div>
-      <section
-        id="tools"
-        className="home-dashboard-overlap"
-        aria-label={t("homeHero.tools")}
-      >
-        <div className="mx-auto flex w-full max-w-[95rem] min-w-0 flex-col gap-8 px-3 py-6 sm:px-[2.5vw]">
-          {children}
-        </div>
-      </section>
+      <div className="home-dashboard-overlap flow-root">
+        <main id="main-content" className="scroll-mt-24" tabIndex={-1}>
+          <section
+            id="tools"
+            aria-label={t("homeHero.tools")}
+            className="mx-auto flex w-full max-w-[95rem] min-w-0 flex-col gap-8 px-3 py-6 sm:px-[2.5vw]"
+          >
+            {children}
+          </section>
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }
