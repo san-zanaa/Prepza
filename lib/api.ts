@@ -21,32 +21,17 @@ interface ApiOptions {
 }
 
 export async function apiFetch<T>(path: `/api/${string}`, options: ApiOptions = {}): Promise<ApiResult<T>> {
-  const origin = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
-  let url: URL
-  try {
-    const base = new URL(origin)
-    if (!["http:", "https:"].includes(base.protocol) || base.href !== base.origin + "/") {
-      throw new Error("Expected an HTTP(S) origin")
-    }
-    url = new URL(path, base)
-  } catch {
-    return {
-      success: false,
-      status: null,
-      code: "configuration",
-      message: "NEXT_PUBLIC_API_URL must be an HTTP or HTTPS origin",
-      errors: [],
-    }
-  }
+  const query = new URLSearchParams()
   for (const [key, value] of Object.entries(options.query ?? {})) {
-    if (value !== undefined) url.searchParams.set(key, String(value))
+    if (value !== undefined) query.set(key, String(value))
   }
+  const requestUrl = query.size > 0 ? `${path}?${query}` : path
 
   let response: Response
   try {
-    response = await fetch(url, {
+    response = await fetch(requestUrl, {
       method: options.method ?? "GET",
-      credentials: "include",
+      credentials: "same-origin",
       cache: "no-store",
       headers: options.body === undefined
         ? { Accept: "application/json" }
