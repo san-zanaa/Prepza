@@ -1,6 +1,7 @@
 "use client"
 
-import { BookOpen, GraduationCap, ShieldCheck, Sparkles } from "lucide-react"
+import { BookOpen, ShieldCheck, Sparkles } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
 import { useTranslations } from "@/contexts/PreferencesContext"
@@ -18,12 +19,16 @@ export function AuthBranding() {
     <aside className="border-b border-border bg-surface px-5 py-4 sm:px-8 lg:grid lg:grid-rows-[auto_1fr] lg:border-e lg:border-b-0 lg:bg-accent/40 lg:px-12 lg:py-9 xl:px-16">
       <Link
         href="/"
-        className="inline-flex w-fit items-center gap-2.5 rounded-lg"
+        className="inline-flex w-fit items-center rounded-lg"
       >
-        <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground lg:size-10">
-          <GraduationCap className="size-5" aria-hidden />
-        </span>
-        <span className="text-lg font-semibold tracking-tight">Prepza</span>
+        <Image
+          src="/assets/logo.png"
+          alt="Prepza"
+          width={1536}
+          height={514}
+          priority
+          className="h-9 w-auto object-contain lg:h-10"
+        />
       </Link>
 
       <div className="hidden self-center py-12 lg:block">

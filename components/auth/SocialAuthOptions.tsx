@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
@@ -74,26 +74,30 @@ export function SocialAuthOptions({
         className="grid gap-2"
       >
         {providers.map(({ id, label }) => {
-          const Icon = socialPending === id ? Loader2 : ArrowUpRight
           return (
             <Button
               key={id}
               type="button"
               variant="outline"
               size="lg"
-              className="min-h-11 justify-between bg-surface px-3.5 text-start whitespace-normal"
+              className="relative min-h-12 justify-center border-[#cbd5e1] bg-white px-4 text-center font-medium text-[#3c4043] shadow-[0_1px_3px_rgb(60_64_67/0.2)] transition hover:border-[#9aaec8] hover:bg-[#f8faff] hover:shadow-[0_2px_6px_rgb(60_64_67/0.24)] focus-visible:ring-2 focus-visible:ring-[#4285f4]/40 dark:border-[#5f6368] dark:bg-white dark:text-[#3c4043] dark:hover:border-[#4285f4] dark:hover:bg-[#f8faff]"
               disabled={disabled || socialPending !== null}
               onClick={() => void signInWith(id)}
             >
-              {t(label)}
-              <Icon
-                className={
-                  socialPending === id
-                    ? "animate-spin text-brand"
-                    : "text-muted-foreground"
-                }
-                aria-hidden
-              />
+              <span className="flex items-center justify-center gap-3">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-white" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" className="size-5" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.65 5.94c4.47-4.13 7.12-10.2 7.12-17.59Z" />
+                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19Z" />
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.65-5.94c-2.13 1.43-4.86 2.28-8.25 2.28-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
+                  </svg>
+                </span>
+                {t(label)}
+              </span>
+              {socialPending === id && (
+                <Loader2 className="absolute right-4 size-4 animate-spin text-[#4285f4]" aria-hidden />
+              )}
             </Button>
           )
         })}
