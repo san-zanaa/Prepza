@@ -4,6 +4,12 @@ export const productivityExtrasEn = {
   "productivityExtras.intro":
     "Simple tools to improve your typing skills, organize your writing, and get everyday tasks done faster.",
   "productivityExtras.typing": "Typing Speed Test",
+  "productivityExtras.typingTestTab": "Typing Test",
+  "productivityExtras.typingTestTabDescription": "Check your speed and accuracy",
+  "productivityExtras.typingPracticeTab": "Typing Practice",
+  "productivityExtras.typingPracticeTabDescription": "Build your typing skills",
+  "productivityExtras.typingHistoryTab": "Typing History",
+  "productivityExtras.typingHistoryTabDescription": "Review your past results",
   "productivityExtras.typingDescription":
     "Test your typing speed, accuracy, and performance with a 60-second challenge.",
   "productivityExtras.typingAction": "Start Typing Test",
