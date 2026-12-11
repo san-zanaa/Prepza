@@ -12,7 +12,7 @@ import {
   useSyncExternalStore,
   type MouseEvent as ReactMouseEvent,
 } from "react"
-import { ChevronDown, Loader2, LogOut, Menu, Moon, Sun } from "lucide-react"
+import { ChevronDown, Loader2, LogOut, Menu, Moon, Sun, UserRound } from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
 import { LiquidGlass } from "@/components/ui/LiquidGlass"
@@ -406,6 +406,11 @@ export function Navbar({
                 {user.email}
               </p>
             </div>
+            <div className="mx-2 my-1 border-t border-border" />
+            <MenuItem onSelect={() => router.push("/profile")}>
+              <UserRound className="size-4 shrink-0" aria-hidden />
+              {t("profile.myProfile")}
+            </MenuItem>
             <div className="mx-2 my-1 border-t border-border" />
             <MenuItem
               onSelect={() => {

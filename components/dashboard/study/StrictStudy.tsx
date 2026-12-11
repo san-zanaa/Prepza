@@ -10,6 +10,7 @@ import { isPomodoroRunning, usePomodoro } from "@/hooks/usePomodoro"
 import { usePomodoroSettings } from "@/hooks/usePomodoroSettings"
 import { isStudyTimerRunning, useStudyTimer } from "@/hooks/useStudyTimer"
 import { DailyGoal } from "./DailyGoal"
+import styles from "./FocusWorkspace.module.css"
 import { PomodoroTimer } from "./PomodoroTimer"
 import { StreakCalendar } from "./StreakCalendar"
 import { StudyHistory } from "./StudyHistory"
@@ -65,19 +66,19 @@ export function StrictStudy({ userId }: { userId: string }) {
   return (
     <section
       aria-labelledby="study-heading"
-      className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] sm:p-6"
+      className={`${styles.workspace} min-w-0 rounded-3xl border border-border shadow-[var(--shadow-card)]`}
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-            <BookOpen className="size-5" aria-hidden />
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+            <BookOpen className="size-6" aria-hidden />
           </span>
-          <h2
+          <h1
             id="study-heading"
-            className="text-xl font-semibold tracking-tight sm:text-2xl"
+            className="font-sans text-2xl font-semibold tracking-tight sm:text-[1.75rem]"
           >
             {t("study.title")}
-          </h2>
+          </h1>
         </div>
         {snapshot && !signedOut && <XpBadge summary={snapshot.summary} />}
       </header>
@@ -126,8 +127,8 @@ export function StrictStudy({ userId }: { userId: string }) {
           </Button>
         ))}
       </div>
-      <div className="grid items-start gap-4 lg:grid-cols-2">
-        <div className={tab === "pomodoro" ? "lg:col-span-2" : undefined}>
+      <div className={styles.columns}>
+        <div className="min-w-0">
           <div
             id={`${tabId}-panel-pomodoro`}
             role="tabpanel"

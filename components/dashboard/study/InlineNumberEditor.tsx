@@ -71,10 +71,10 @@ export function InlineNumberEditor({
             type="button"
             variant="ghost"
             disabled={disabled}
-            size={readout ? "icon-sm" : "default"}
+            size={readout ? "icon" : "default"}
             className={
               readout
-                ? undefined
+                ? "size-10 shrink-0 sm:size-11"
                 : "-ms-2 h-auto min-h-9 gap-2 px-2 text-xl font-semibold tabular-nums"
             }
             aria-label={
@@ -84,14 +84,17 @@ export function InlineNumberEditor({
             onClick={() => setDraft(display)}
           >
             {!readout && display}
-            <Pencil className="size-3.5 text-brand" aria-hidden />
+            <Pencil
+              className={readout ? "size-5 text-brand" : "size-3.5 text-brand"}
+              aria-hidden
+            />
           </Button>
           {readoutSuffix}
         </div>
       ) : (
         <form
           className={
-            readout ? "mx-auto w-full max-w-40 space-y-1.5" : "space-y-2"
+            readout ? "mx-auto w-full max-w-44 space-y-1.5" : "space-y-2"
           }
           onSubmit={async (event) => {
             event.preventDefault()
@@ -129,7 +132,13 @@ export function InlineNumberEditor({
                 .replace("{max}", localizeNumber(max, language))}
             </p>
           )}
-          <div className="flex flex-wrap gap-1.5">
+          <div
+            className={
+              readout
+                ? "flex flex-wrap justify-center gap-1.5"
+                : "flex flex-wrap gap-1.5"
+            }
+          >
             <Button
               type="submit"
               size="sm"

@@ -28,6 +28,7 @@ export function getAuthErrorMessage(
   }
 
   if (error.status === 429) return "auth.error.rateLimited"
+  if (error.status === 0) return "auth.error.network"
   if (error.status && error.status >= 500) return "auth.error.network"
 
   return fallback

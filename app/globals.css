@@ -351,13 +351,19 @@ html {
     /* Frosted cards let the pond show through the tint and top highlight. */
     .pond-card {
         position: relative;
-        background-color: rgb(239 253 238 / 0.52);
-        background-image: linear-gradient(
-            180deg,
-            rgb(255 255 255 / 0.38) 0%,
-            rgb(228 253 225 / 0.13) 45%,
-            rgb(198 237 195 / 0.05) 100%
-        );
+        background-color: rgb(239 253 238 / 0.54);
+        background-image:
+            radial-gradient(
+                ellipse at 100% 0%,
+                rgb(144 207 142 / 0.13) 0%,
+                transparent 52%
+            ),
+            linear-gradient(
+                145deg,
+                rgb(255 255 255 / 0.46) 0%,
+                rgb(228 253 225 / 0.16) 50%,
+                rgb(198 237 195 / 0.1) 100%
+            );
         border: 1px solid rgb(167 220 165 / 0.55);
         border-radius: var(--radius-xl);
         box-shadow:
@@ -374,11 +380,18 @@ html {
 
     .dark .pond-card {
         background-color: rgb(18 44 37 / 0.58);
-        background-image: linear-gradient(
-            180deg,
-            rgb(228 253 225 / 0.1) 0%,
-            rgb(228 253 225 / 0.01) 46%
-        );
+        background-image:
+            radial-gradient(
+                ellipse at 100% 0%,
+                rgb(117 184 255 / 0.09) 0%,
+                transparent 50%
+            ),
+            linear-gradient(
+                145deg,
+                rgb(228 253 225 / 0.1) 0%,
+                rgb(20 40 34 / 0.04) 54%,
+                rgb(90 170 145 / 0.08) 100%
+            );
         border-color: rgb(167 220 165 / 0.22);
         box-shadow:
             0 10px 30px rgb(0 0 0 / 0.24),
@@ -763,14 +776,13 @@ button[data-prepza-download-state="error"]::after {
     backdrop-filter: none;
 }
 
-/* Hide the tracks while the page and sidebar retain native scrolling. */
-html:has(.dashboard-pond),
-.workspace-sidebar nav {
+/* Keep native scrolling available without showing scrollbar tracks anywhere. */
+* {
     scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-html:has(.dashboard-pond)::-webkit-scrollbar,
-.workspace-sidebar nav::-webkit-scrollbar {
+*::-webkit-scrollbar {
     display: none;
 }
 
@@ -1174,6 +1186,107 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+}
+
+.not-found-card-enter {
+    animation: not-found-enter 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.not-found-orbit {
+    animation: not-found-orbit 36s linear infinite;
+}
+
+.not-found-float {
+    animation: not-found-float 5.5s ease-in-out 700ms infinite;
+}
+
+.not-found-badge {
+    animation: not-found-badge 3.6s ease-in-out 1.2s infinite;
+}
+
+.not-found-glow-one {
+    animation: not-found-glow-drift 10s ease-in-out infinite alternate;
+}
+
+.not-found-glow-two {
+    animation: not-found-glow-drift 12s ease-in-out -3s infinite alternate-reverse;
+}
+
+@keyframes not-found-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes not-found-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes not-found-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes not-found-badge {
+    0%,
+    100% {
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    }
+    50% {
+        box-shadow: 0 4px 16px rgb(63 122 83 / 0.2);
+    }
+}
+
+@keyframes not-found-glow-drift {
+    from {
+        transform: translate3d(-8px, 4px, 0) scale(0.96);
+    }
+    to {
+        transform: translate3d(10px, -8px, 0) scale(1.04);
+    }
+}
+
+@keyframes popular-card-float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.popular-card-float {
+    animation: popular-card-float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .not-found-card-enter,
+    .not-found-orbit,
+    .not-found-float,
+    .not-found-badge,
+    .not-found-glow-one,
+    .not-found-glow-two {
+        animation: none;
+    }
+
+    .popular-card-float {
+        animation: none;
+    }
 }
 
 @keyframes tools-page-turn {

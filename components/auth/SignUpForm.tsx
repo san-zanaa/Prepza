@@ -75,16 +75,19 @@ export function SignUpForm({ onSwitchToSignIn, returnPath }: SignUpFormProps) {
 
       if (signUpError) {
         setError(t(getAuthErrorMessage(signUpError, "auth.error.signUpFailed")))
-        setPending(false)
         return
       }
 
-      if (data) {
-        setSuccess(t("auth.signUpSuccess"))
-        window.location.replace(returnPath)
+      if (!data?.user) {
+        setError(t("auth.error.signUpFailed"))
+        return
       }
+
+      setSuccess(t("auth.signUpSuccess"))
+      window.location.replace(returnPath)
     } catch {
       setError(t("auth.error.network"))
+    } finally {
       setPending(false)
     }
   }

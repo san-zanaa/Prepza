@@ -39,7 +39,7 @@ export function SignInForm({ onSwitchToSignUp, returnPath }: SignInFormProps) {
     setPending(true)
 
     try {
-      const { error: signInError } = await authClient.signIn.email({
+      const { data, error: signInError } = await authClient.signIn.email({
         email: email.trim(),
         password,
         rememberMe,
@@ -47,13 +47,18 @@ export function SignInForm({ onSwitchToSignUp, returnPath }: SignInFormProps) {
 
       if (signInError) {
         setError(t(getAuthErrorMessage(signInError)))
-        setPending(false)
+        return
+      }
+
+      if (!data?.user) {
+        setError(t("auth.error.generic"))
         return
       }
 
       window.location.replace(returnPath)
     } catch {
       setError(t("auth.error.network"))
+    } finally {
       setPending(false)
     }
   }
