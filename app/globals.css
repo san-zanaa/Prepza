@@ -1176,9 +1176,16 @@ html:has(.dashboard-pond)::-webkit-scrollbar,
 }
 
 :root:not(.dark, .high-contrast)
-    :is(.dashboard-pond #main-content, .home-dashboard-overlap .pond-card) {
+    .dashboard-pond #main-content {
     --muted-foreground: #243e32;
     --brand: #1b432e;
+}
+
+:root:not(.dark, .high-contrast)
+    :is(.home-dashboard-overlap, .home-dashboard-overlap .pond-card) {
+    --foreground: #10251a;
+    --muted-foreground: #1d3828;
+    --brand: #174b2d;
 }
 
 /* Share the pond tint between the homepage content and the tool workspace. */
