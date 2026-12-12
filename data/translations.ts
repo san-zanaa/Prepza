@@ -207,6 +207,7 @@ export const en = {
   "auth.error.accountExistsPassword":
     "An account with this email already exists. Sign in with your email and password instead.",
   "auth.error.signInCancelled": "Sign-in was cancelled. Try again whenever you're ready.",
+  "auth.error.signInExpired": "This sign-in attempt expired or was interrupted. Start again with Continue with Google.",
   "auth.signUp": "Create account",
   "auth.noAccount": "Don't have an account?",
   "auth.haveAccount": "Already have an account?",

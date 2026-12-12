@@ -49,21 +49,22 @@ export function SocialAuthOptions({
         disableRedirect: true,
       })
       if (data?.url && !socialError) {
-        window.location.assign(data.url)
+        window.location.replace(data.url)
         return
       }
       setError(
         t(
-          socialError?.status === 404
+          socialError?.code === "PROVIDER_NOT_FOUND" || socialError?.status === 404
             ? "auth.socialUnavailable"
             : getAuthErrorMessage(socialError, "auth.socialFailed")
         )
       )
     } catch {
       setError(t("auth.error.network"))
+    } finally {
+      setSocialPending(null)
+      onPendingChange(false)
     }
-    setSocialPending(null)
-    onPendingChange(false)
   }
 
   return (

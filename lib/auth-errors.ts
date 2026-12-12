@@ -45,6 +45,10 @@ export function getSocialCallbackErrorKey(code?: string | null): TranslationKey 
       return "auth.error.accountExistsPassword"
     case "access_denied":
       return "auth.error.signInCancelled"
+    case "state_not_found":
+    case "state_mismatch":
+    case "state_invalid":
+      return "auth.error.signInExpired"
     case "oauth_provider_not_found":
       return "auth.socialUnavailable"
     default:

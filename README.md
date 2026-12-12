@@ -77,3 +77,24 @@ one clean dashboard — processed locally in the browser wherever possible.
 | Fonts      | Self-hosted Inter and Noto Sans Bengali (`app/fonts.css`, `/public/fonts`) — no runtime request to Google Fonts |
 | Deployment | Vercel (or any Node host)                  |
 
+## Google sign-in setup
+
+Run Prepza-Server on port 5000 and this app on port 3000. Copy
+`.env.example` to `.env` in this app if you need to configure the API
+upstream.
+
+| Environment | This app | Prepza-Server | Google Cloud authorized redirect URI |
+| --- | --- | --- | --- |
+| Local | `PREPZA_API_URL=http://localhost:5000` | `BETTER_AUTH_URL=http://localhost:3000` and `FRONTEND_URL=http://localhost:3000` | `http://localhost:3000/api/auth/callback/google` |
+| Production | `PREPZA_API_URL=https://your-api.example.com` | `BETTER_AUTH_URL=https://your-app.example.com` and `FRONTEND_URL=https://your-app.example.com` | `https://your-app.example.com/api/auth/callback/google` |
+
+Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on Prepza-Server.
+Use a Google OAuth client of type **Web application** and register the full
+callback URL for each environment. Restart both services after changing local
+settings. Redeploy the affected services after changing production settings.
+
+Open `/api/auth/get-session` on the frontend to check that the auth API is
+reachable. A signed-out request returns `null`. Then open `/sign-in`,
+choose **Continue with Google**, and check that you return to Prepza signed in.
+If the Google app is in Testing, use an account listed as a test user.
+
