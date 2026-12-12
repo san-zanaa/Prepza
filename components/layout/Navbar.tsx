@@ -12,7 +12,16 @@ import {
   useSyncExternalStore,
   type MouseEvent as ReactMouseEvent,
 } from "react"
-import { ChevronDown, Loader2, LogOut, Menu, Moon, Sun, UserRound } from "lucide-react"
+import {
+  House,
+  LayoutDashboard,
+  Loader2,
+  LogOut,
+  Menu,
+  Moon,
+  Sun,
+  UserRound,
+} from "lucide-react"
 
 import { ToolSearch } from "@/components/dashboard/ToolSearch"
 import { LiquidGlass } from "@/components/ui/LiquidGlass"
@@ -317,7 +326,8 @@ export function Navbar({
         className="navbar-section-link"
         onClick={(event) => handleSectionNavigation(event, "home", "/")}
       >
-        {t("nav.home")}
+        <House className="size-4 shrink-0" aria-hidden="true" />
+        <span className="navbar-section-label">{t("nav.home")}</span>
       </Link>
       <Link
         ref={dashboardLink}
@@ -328,7 +338,8 @@ export function Navbar({
           handleSectionNavigation(event, "dashboard", "/tools")
         }
       >
-        {t("nav.dashboard")}
+        <LayoutDashboard className="size-4 shrink-0" aria-hidden="true" />
+        <span className="navbar-section-label">{t("nav.dashboard")}</span>
       </Link>
     </nav>
   )
@@ -339,6 +350,8 @@ export function Navbar({
       className={cn(
         "navbar home-landing-navbar flex min-h-0 items-center border px-4 py-3",
         mode === "dashboard" && "pond-navbar",
+        mode === "dashboard" && "home-navbar-floating",
+        mode === "dashboard" && compact && "home-navbar-compact",
         mode === "home" && !floating && "home-navbar-hero",
         mode === "home" && floating && "home-navbar-floating pond-navbar",
         mode === "home" && compact && "home-navbar-compact"
@@ -377,6 +390,7 @@ export function Navbar({
         {user ? (
           <PopoverMenu
             className="min-w-[240px]"
+            animated
             trigger={(props) => (
               <button
                 type="button"
@@ -390,13 +404,6 @@ export function Navbar({
                 >
                   {initial}
                 </span>
-                <span className="hidden max-w-[130px] truncate text-sm font-medium md:block">
-                  {user.name}
-                </span>
-                <ChevronDown
-                  className="hidden size-4 shrink-0 text-muted-foreground sm:block"
-                  aria-hidden
-                />
               </button>
             )}
           >
@@ -411,25 +418,6 @@ export function Navbar({
               <UserRound className="size-4 shrink-0" aria-hidden />
               {t("profile.myProfile")}
             </MenuItem>
-            <div className="mx-2 my-1 border-t border-border" />
-            <MenuItem
-              onSelect={() => {
-                void handleSignOut()
-              }}
-              className={cn(signOutPending && "opacity-70")}
-            >
-              {signOutPending ? (
-                <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden />
-              ) : (
-                <LogOut className="size-4 shrink-0" aria-hidden />
-              )}
-              {signOutPending ? t("profile.signingOut") : t("profile.signOut")}
-            </MenuItem>
-            {signOutError ? (
-              <p role="alert" className="px-3 py-2 text-xs text-destructive">
-                {t("signOut.failed")}
-              </p>
-            ) : null}
           </PopoverMenu>
         ) : (
           <Link
@@ -490,15 +478,6 @@ export function Navbar({
         </div>
       ) : null}
 
-      <a
-        className="sr-only"
-        href="https://metalforge.xyz/?ref=made-with"
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-      >
-        Made with MetalForge
-      </a>
     </LiquidGlass>
   )
 }

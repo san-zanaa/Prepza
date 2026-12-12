@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
+import { intervalSeconds } from "@/lib/study-intervals"
 import { createStudySession } from "@/lib/study-api"
 import {
   readStudyValue,
@@ -18,6 +19,7 @@ export const phaseFields = {
 } as const
 
 type Phase = keyof typeof phaseFields
+type ActiveInterval = { startedAt: number; endedAt: number }
 type Timer = {
   phase: Phase
   rounds: number
@@ -27,6 +29,7 @@ type Timer = {
   remainingMs: number
   startedAt: number | null
   endsAt: number | null
+  intervals: ActiveInterval[]
   queue: CreateStudySessionInput[]
 }
 type Action = "start" | "pause" | "tick" | "skip" | "reset" | "select"
@@ -50,7 +53,16 @@ function storedTimer(raw: string): Timer | null {
       (timer.endsAt !== null && !Number.isFinite(timer.endsAt))
     )
       return null
-    return timer
+    const intervals = Array.isArray(timer.intervals)
+      ? timer.intervals.filter(
+          (interval) =>
+            Boolean(interval) &&
+            Number.isFinite(interval.startedAt) &&
+            Number.isFinite(interval.endedAt) &&
+            interval.endedAt > interval.startedAt
+        )
+      : []
+    return { ...timer, intervals }
   } catch {
     return null
   }
@@ -78,6 +90,7 @@ function makePhase(
     roundsBeforeLongBreak: settings.roundsBeforeLongBreak,
     startedAt: null,
     endsAt: null,
+    intervals: [],
     remainingMs: phaseMs,
   }
 }
@@ -86,7 +99,8 @@ function advance(
   timer: Timer,
   settings: PomodoroConfiguration,
   completed: boolean,
-  signedIn: boolean
+  signedIn: boolean,
+  endedAt: number
 ) {
   if (timer.phase !== "focus") {
     return makePhase(
@@ -100,16 +114,29 @@ function advance(
   const rounds = timer.rounds + Number(completed)
   const since = timer.roundsSinceLongBreak + Number(completed)
   const longBreak = completed && since >= timer.roundsBeforeLongBreak
-  const { startedAt, endsAt } = timer
+  const activeInterval = timer.endsAt === null
+    ? null
+    : {
+        startedAt: timer.endsAt - timer.remainingMs,
+        endedAt: Math.min(timer.endsAt, endedAt),
+      }
+  const intervals = activeInterval && activeInterval.endedAt > activeInterval.startedAt
+    ? [...timer.intervals, activeInterval]
+    : timer.intervals
+  const durationSeconds = intervalSeconds(intervals)
   const queue =
-    completed && signedIn && startedAt !== null && endsAt !== null
+    signedIn && intervals.length > 0 && durationSeconds > 0
       ? [
           ...timer.queue,
           {
             source: "pomodoro" as const,
-            startedAt: new Date(startedAt).toISOString(),
-            endedAt: new Date(endsAt).toISOString(),
-            durationSeconds: timer.phaseMs / 1000,
+            startedAt: new Date(intervals[0].startedAt).toISOString(),
+            endedAt: new Date(intervals[intervals.length - 1].endedAt).toISOString(),
+            durationSeconds,
+            intervals: intervals.map((interval) => ({
+              startedAt: new Date(interval.startedAt).toISOString(),
+              endedAt: new Date(interval.endedAt).toISOString(),
+            })),
           },
         ]
       : timer.queue
@@ -122,17 +149,45 @@ function advance(
   )
 }
 
+function queueFocus(timer: Timer, signedIn: boolean, endedAt: number) {
+  if (timer.phase !== "focus") return timer.queue
+  const activeInterval = timer.endsAt === null
+    ? null
+    : {
+        startedAt: timer.endsAt - timer.remainingMs,
+        endedAt: Math.min(timer.endsAt, endedAt),
+      }
+  const intervals = activeInterval && activeInterval.endedAt > activeInterval.startedAt
+    ? [...timer.intervals, activeInterval]
+    : timer.intervals
+  const durationSeconds = intervalSeconds(intervals)
+  if (!signedIn || !durationSeconds) return timer.queue
+  return [
+    ...timer.queue,
+    {
+      source: "pomodoro" as const,
+      startedAt: new Date(intervals[0].startedAt).toISOString(),
+      endedAt: new Date(intervals[intervals.length - 1].endedAt).toISOString(),
+      durationSeconds,
+      intervals: intervals.map((interval) => ({
+        startedAt: new Date(interval.startedAt).toISOString(),
+        endedAt: new Date(interval.endedAt).toISOString(),
+      })),
+    },
+  ]
+}
+
 export function usePomodoro({
   settings,
   userId,
-  blocked = false,
-  canStart,
+  onFocusStart,
+  onFocusEnd,
   onSaved,
 }: {
   settings: PomodoroConfiguration
   userId?: string
-  blocked?: boolean
-  canStart?: () => boolean
+  onFocusStart?: (startedAt?: number) => void
+  onFocusEnd?: (endedAt?: number) => void
   onSaved?: () => void
 }) {
   const key = timerKey(userId)
@@ -154,21 +209,35 @@ export function usePomodoro({
           storedTimer(readStudyValue(key)) ?? makePhase("focus", settings)
         const complete = current.endsAt !== null && now >= current.endsAt
         const settled = complete
-          ? advance(current, settings, true, Boolean(userId))
+          ? advance(current, settings, true, Boolean(userId), current.endsAt ?? now)
           : current
         if (action === "reset") {
+          const queue = queueFocus(current, Boolean(userId), now)
           writeStudyValue(
             key,
-            makePhase("focus", settings, 0, 0, settled.queue)
+            makePhase("focus", settings, 0, 0, queue)
           )
+          return {
+            startedFocus: false,
+            endedFocus: current.phase === "focus",
+            focusEndedAt: current.phase === "focus"
+              ? complete && current.endsAt !== null ? current.endsAt : now
+              : undefined,
+          }
         } else if (complete) {
           writeStudyValue(key, settled)
+          return {
+            startedFocus: false,
+            endedFocus: current.phase === "focus",
+            focusEndedAt: current.phase === "focus" ? current.endsAt ?? now : undefined,
+          }
         } else if (
           action === "select" &&
           phase &&
           phase !== settled.phase &&
           settled.endsAt === null
         ) {
+          const queue = queueFocus(settled, Boolean(userId), now)
           writeStudyValue(
             key,
             makePhase(
@@ -176,22 +245,46 @@ export function usePomodoro({
               settings,
               settled.rounds,
               settled.roundsSinceLongBreak,
-              settled.queue
+              queue
             )
           )
+          return {
+            startedFocus: false,
+            endedFocus: settled.phase === "focus",
+            focusEndedAt: settled.phase === "focus" ? now : undefined,
+          }
         } else if (action === "skip") {
           writeStudyValue(
             key,
-            advance(settled, settings, false, Boolean(userId))
+            advance(settled, settings, false, Boolean(userId), now)
           )
+          return {
+            startedFocus: false,
+            endedFocus: current.phase === "focus",
+            focusEndedAt: current.phase === "focus"
+              ? complete && current.endsAt !== null ? current.endsAt : now
+              : undefined,
+          }
         } else if (action === "pause" && settled.endsAt !== null) {
+          const interval = {
+            startedAt: settled.endsAt - settled.remainingMs,
+            endedAt: now,
+          }
           writeStudyValue(key, {
             ...settled,
             remainingMs: settled.endsAt - now,
             endsAt: null,
+            intervals:
+              interval.endedAt > interval.startedAt
+                ? [...settled.intervals, interval]
+                : settled.intervals,
           })
+          return {
+            startedFocus: false,
+            endedFocus: settled.phase === "focus",
+            focusEndedAt: settled.phase === "focus" ? now : undefined,
+          }
         } else if (action === "start" && settled.endsAt === null) {
-          if (canStart ? !canStart() : blocked) return
           const next =
             settled.startedAt === null
               ? makePhase(
@@ -207,10 +300,25 @@ export function usePomodoro({
             startedAt: next.startedAt ?? now,
             endsAt: now + next.remainingMs,
           })
+          return {
+            startedFocus: next.phase === "focus",
+            endedFocus: false,
+            focusStartedAt: next.phase === "focus" ? now : undefined,
+          }
         }
+        return { startedFocus: false, endedFocus: false }
       })
+        .then(({ startedFocus, endedFocus, focusStartedAt, focusEndedAt }) => {
+          const latest = storedTimer(readStudyValue(key))
+          const focusRunning =
+            latest?.phase === "focus" &&
+            latest.endsAt !== null &&
+            latest.endsAt > Date.now()
+          if (endedFocus && !focusRunning) onFocusEnd?.(focusEndedAt)
+          if (startedFocus && focusRunning) onFocusStart?.(focusStartedAt)
+        })
     },
-    [blocked, canStart, deadline, key, settings, userId]
+    [deadline, key, onFocusEnd, onFocusStart, settings, userId]
   )
 
   useEffect(() => {
@@ -278,7 +386,6 @@ export function usePomodoro({
     paused: deadline === null && timer.startedAt !== null,
     remainingSeconds: Math.ceil(remainingMs / 1000),
     phaseSeconds: phaseMs / 1000,
-    blocked,
     syncError,
     sync,
     start: () => act("start"),

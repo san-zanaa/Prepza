@@ -49,6 +49,7 @@ export interface CreateStudySessionInput {
   startedAt: string
   endedAt: string
   durationSeconds: number
+  intervals?: { startedAt: string; endedAt: string }[]
 }
 
 export interface PomodoroConfiguration {

@@ -2,13 +2,13 @@
 
 import Link from "next/link"
 import { BookOpen } from "lucide-react"
-import { useCallback, useId, useState, type KeyboardEvent } from "react"
+import { useId, useState, type KeyboardEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { useStudySummary } from "@/hooks/useStudySummary"
-import { isPomodoroRunning, usePomodoro } from "@/hooks/usePomodoro"
+import { usePomodoro } from "@/hooks/usePomodoro"
 import { usePomodoroSettings } from "@/hooks/usePomodoroSettings"
-import { isStudyTimerRunning, useStudyTimer } from "@/hooks/useStudyTimer"
+import { useStudyTimer } from "@/hooks/useStudyTimer"
 import { DailyGoal } from "./DailyGoal"
 import styles from "./FocusWorkspace.module.css"
 import { PomodoroTimer } from "./PomodoroTimer"
@@ -27,18 +27,13 @@ export function StrictStudy({ userId }: { userId: string }) {
     useStudySummary()
   const [tab, setTab] = useState<StudyTab>("pomodoro")
   const tabId = useId()
-  const canStartFull = useCallback(() => !isPomodoroRunning(userId), [userId])
-  const canStartPomodoro = useCallback(
-    () => !isStudyTimerRunning(userId),
-    [userId]
-  )
-  const full = useStudyTimer(userId, refresh, canStartFull)
+  const full = useStudyTimer(userId, refresh)
   const settings = usePomodoroSettings(userId)
   const pomodoro = usePomodoro({
     userId,
     settings: settings.settings,
-    blocked: full.running,
-    canStart: canStartPomodoro,
+    onFocusStart: full.ensurePomodoroFocus,
+    onFocusEnd: full.endPomodoroFocus,
     onSaved: refresh,
   })
   const signedOut = status === "auth"
@@ -147,7 +142,6 @@ export function StrictStudy({ userId }: { userId: string }) {
           >
             <StudyTimer
               controller={full}
-              blocked={pomodoro.running}
               subjects={[
                 ...new Set(
                   snapshot?.sessions.flatMap((session) =>

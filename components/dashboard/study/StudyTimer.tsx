@@ -12,11 +12,9 @@ import type { useStudyTimer } from "@/hooks/useStudyTimer"
 
 export function StudyTimer({
   controller,
-  blocked,
   subjects,
 }: {
   controller: ReturnType<typeof useStudyTimer>
-  blocked: boolean
   subjects: string[]
 }) {
   const { t, language } = useTranslations()
@@ -93,7 +91,6 @@ export function StudyTimer({
             <Button
               type="button"
               size="lg"
-              disabled={blocked}
               onClick={() => start(subject)}
             >
               <Play aria-hidden />
@@ -106,7 +103,7 @@ export function StudyTimer({
                   type="button"
                   size="lg"
                   variant="outline"
-                  disabled={!running && (seconds === limit || blocked)}
+                  disabled={!running && seconds === limit}
                   onClick={toggle}
                 >
                   {running ? <Pause aria-hidden /> : <Play aria-hidden />}
@@ -131,21 +128,14 @@ export function StudyTimer({
             </>
           )}
         </div>
-        {!running && blocked && (
-          <p role="status" className="text-sm text-muted-foreground">
-            {t("study.timerBusy")}
-          </p>
-        )}
-        {error && (error !== "busy" || !blocked) && (
+        {error && (
           <div role="alert" className="text-sm text-destructive">
             {t(
               error === "short"
                 ? "study.tooShort"
                 : error === "auth"
                   ? "study.signInRequired"
-                  : error === "busy"
-                    ? "study.timerBusy"
-                    : "study.sessionError"
+                  : "study.sessionError"
             )}
             {error === "auth" && (
               <Link className="ms-2 underline" href="/sign-in">

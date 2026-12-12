@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 
 import { cn } from "@/lib/utils"
+import styles from "./popover-menu.module.css"
 
 type PopoverMenuProps = {
   trigger: (props: {
@@ -13,6 +14,7 @@ type PopoverMenuProps = {
   children: React.ReactNode
   align?: "start" | "end"
   className?: string
+  animated?: boolean
 }
 
 /**
@@ -24,11 +26,42 @@ export function PopoverMenu({
   children,
   align = "end",
   className,
+  animated = false,
 }: PopoverMenuProps) {
   const [open, setOpen] = useState(false)
+  const [renderMenu, setRenderMenu] = useState(false)
+  const [closing, setClosing] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const close = useCallback(() => setOpen(false), [])
+  const close = useCallback(() => {
+    setOpen(false)
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    if (!animated || reduceMotion) {
+      setRenderMenu(false)
+      setClosing(false)
+      return
+    }
+
+    setClosing(true)
+  }, [animated])
+
+  const openMenu = useCallback(() => {
+    setClosing(false)
+    setRenderMenu(true)
+    setOpen(true)
+  }, [])
+
+  useEffect(() => {
+    if (!animated || open || !closing) return
+    const closeTimer = window.setTimeout(() => {
+      setRenderMenu(false)
+      setClosing(false)
+    }, 260)
+    return () => window.clearTimeout(closeTimer)
+  }, [animated, closing, open])
 
   useEffect(() => {
     if (!open) return
@@ -53,15 +86,17 @@ export function PopoverMenu({
   return (
     <div ref={containerRef} className="relative">
       {trigger({
-        onClick: () => setOpen((value) => !value),
+        onClick: () => (open ? close() : openMenu()),
         "aria-expanded": open,
         "aria-haspopup": "menu",
       })}
-      {open ? (
+      {(animated ? renderMenu : open) ? (
         <div
           role="menu"
+          data-state={animated ? (closing ? "closing" : "open") : undefined}
           onClick={close}
           className={cn(
+            animated && styles.animatedMenu,
             "absolute top-full z-50 mt-2 min-w-[210px] overflow-hidden rounded-xl border border-border bg-surface p-1.5 shadow-[var(--shadow-card)]",
             align === "end" ? "right-0" : "left-0",
             className

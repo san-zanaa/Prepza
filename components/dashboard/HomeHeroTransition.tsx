@@ -162,7 +162,7 @@ export function HomeHeroTransition({
             {children}
           </section>
         </main>
-        <Footer />
+        <Footer user={user} />
       </div>
     </div>
   )

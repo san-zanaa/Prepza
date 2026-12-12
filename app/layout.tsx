@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
 import Script from "next/script"
 
 import "./fonts.css"
@@ -35,11 +36,13 @@ const preferenceScript = `
 })();
 `
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined
+
   return (
     <html lang="en" suppressHydrationWarning className="antialiased">
       <body>
@@ -53,10 +56,14 @@ export default function RootLayout({
             href={href}
           />
         ))}
-        <Script id="prepza-preferences" strategy="beforeInteractive">
+        <Script
+          id="prepza-preferences"
+          strategy="beforeInteractive"
+          nonce={nonce}
+        >
           {preferenceScript}
         </Script>
-        <ThemeProvider>
+        <ThemeProvider nonce={nonce}>
           <PreferencesProvider>
             <PondBackground />
             <DownloadProgressManager />

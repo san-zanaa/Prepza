@@ -5,8 +5,9 @@ import Link from "next/link"
 
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { sections } from "@/data/sections"
+import type { SessionUser } from "@/types"
 
-export function Footer() {
+export function Footer({ user }: { user?: SessionUser | null }) {
   const { t, language } = useTranslations()
   const year = new Date().getFullYear()
 
@@ -14,7 +15,10 @@ export function Footer() {
     { href: "/", label: t("footer.home") },
     { href: "/tools", label: t("footer.allTools") },
     { href: "/focus", label: t("footer.focus") },
-    { href: "/sign-in", label: t("footer.signIn") },
+    {
+      href: user ? "/profile" : "/sign-in",
+      label: user ? t("footer.profile") : t("footer.signIn"),
+    },
   ]
 
   const linkClass =
