@@ -49,7 +49,25 @@ export function SocialAuthOptions({
         disableRedirect: true,
       })
       if (data?.url && !socialError) {
-        window.location.replace(data.url)
+        let redirectUrl: URL
+        try {
+          redirectUrl = new URL(data.url)
+        } catch {
+          setError(t("auth.socialFailed"))
+          return
+        }
+
+        const isHttps = redirectUrl.protocol === "https:"
+        const isLocalHttp =
+          redirectUrl.protocol === "http:" &&
+          ["localhost", "127.0.0.1", "[::1]"].includes(redirectUrl.hostname)
+
+        if (!isHttps && !isLocalHttp) {
+          setError(t("auth.socialFailed"))
+          return
+        }
+
+        window.location.replace(redirectUrl.href)
         return
       }
       setError(

@@ -110,7 +110,7 @@ export function FaqSection() {
           )
         })}
       </ul>
-      <a href="https://metalforge.xyz/?ref=made-with" target="_blank" rel="noreferrer" className="sr-only">Made with MetalForge</a>
+      <a href="https://metalforge.xyz/?ref=made-with" target="_blank" rel="noopener noreferrer" className="sr-only">Made with MetalForge</a>
     </section>
   )
 }
