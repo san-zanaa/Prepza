@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Script from "next/script"
+import { headers } from "next/headers"
 
 import "./fonts.css"
 import "./globals.css"
@@ -35,13 +35,24 @@ const preferenceScript = `
 })();
 `
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined
+
   return (
     <html lang="en" suppressHydrationWarning className="antialiased">
+      <head>
+        {/* Browsers conceal the CSP nonce attribute before React hydrates. */}
+        <script
+          id="prepza-preferences"
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: preferenceScript }}
+        />
+      </head>
       <body>
         {fontPreloads.map((href) => (
           <link
@@ -53,10 +64,7 @@ export default function RootLayout({
             href={href}
           />
         ))}
-        <Script id="prepza-preferences" strategy="beforeInteractive">
-          {preferenceScript}
-        </Script>
-        <ThemeProvider>
+        <ThemeProvider nonce={nonce}>
           <PreferencesProvider>
             <PondBackground />
             <DownloadProgressManager />
