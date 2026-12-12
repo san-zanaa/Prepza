@@ -12,7 +12,7 @@ import { useStudySummary } from "@/hooks/useStudySummary"
 import { cn } from "@/lib/utils"
 import type { SessionUser, StudyDay } from "@/types"
 
-const skeletonWidths = ["w-24", "w-20", "w-28", "w-24"] as const
+const skeletonWidths = ["w-24", "w-14", "w-28", "w-20"] as const
 
 const barHeights = ["5px", "8px", "11px", "14px", "18px"] as const
 const barFills = [
