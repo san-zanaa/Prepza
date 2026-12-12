@@ -1,7 +1,7 @@
 export const homeHeroEn = {
   "homeHero.titleTop": "Everything you need",
   "homeHero.titleBottom": "in one place",
-  "homeHero.description": "{count}+ free tools for documents, study, work and everyday planning. Fast, clear, and ready in your browser.",
+  "homeHero.description": "{count} free tools for documents, study, work and everyday planning. Fast, clear, and ready in your browser.",
   "homeHero.tools": "Tools",
   "homeHero.browse": "Browse all tools",
   "homeHero.signIn": "Sign in",

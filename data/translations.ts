@@ -173,6 +173,13 @@ export const en = {
   "dashboard.recentEmpty": "Tools you open will appear here.",
   "dashboard.quickTitle": "Quick access",
   "dashboard.quickSubtitle": "Handy shortcuts to the most-used tools.",
+  "dashboard.streakEyebrow": "Study streak",
+  "dashboard.streakHeading": "Keep your streak alive",
+  "dashboard.streakSignInTitle": "Start Your Study Streak",
+  "dashboard.streakSignInBody":
+    "Track study time, keep a daily streak, and save your progress automatically.",
+  "dashboard.streakSignInCta": "Sign in to Start",
+  "dashboard.streakWeekLabel": "{done} of {total} days studied this week",
   "dashboard.tipsTitle": "Helpful tips",
   "dashboard.tip1":
     "Use the search bar in the navbar to jump to any tool instantly.",
