@@ -186,13 +186,13 @@ export function TemplatesGallery({ userId }: { userId: string | null }) {
               <div className="flex justify-center">
                 <TemplateThumb template={template} blocks={blocks} language={language} />
               </div>
-              <div className="flex items-start justify-between gap-2">
-                <h2 className="text-base leading-snug font-semibold tracking-tight">
+              <div className="flex min-h-[4.25rem] flex-col items-start gap-2">
+                <h2 className="min-h-10 w-full min-w-0 break-words text-base leading-snug font-semibold tracking-tight">
                   {t(`cv.template.${template}`)}
                 </h2>
                 <span
                   className={cn(
-                    "shrink-0 rounded px-1.5 py-0.5 text-[0.65rem] font-semibold",
+                    "rounded px-1.5 py-0.5 text-[0.65rem] font-semibold",
                     ats ? "bg-positive/15 text-positive" : "bg-muted text-muted-foreground"
                   )}
                   title={t(ats ? "cv.atsHint" : "cv.decorativeHint")}

@@ -400,7 +400,7 @@ export function CvBuilderTool({
         </p>
       ) : (
         <>
-          <div className="z-10 flex flex-col gap-2 border-b border-border bg-background py-2 max-xl:sticky max-xl:top-16">
+          <div className="z-10 flex flex-col gap-2 rounded-xl border-b border-border bg-background px-2 py-2 sm:px-3 max-xl:sticky max-xl:top-16">
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"

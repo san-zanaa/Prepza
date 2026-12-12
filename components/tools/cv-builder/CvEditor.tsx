@@ -227,13 +227,13 @@ function TemplatePicker({ cv, update }: { cv: Cv; update: (c: Partial<Cv>) => vo
                 onChange={() => update({ template })}
               />
               <span className="flex h-full cursor-pointer flex-col gap-1 rounded-lg border border-border p-2.5 peer-checked:border-primary peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-ring">
-                <span className="flex items-start justify-between gap-2">
-                  <span className="text-sm font-medium">
+                <span className="flex min-h-[3.75rem] flex-col items-start gap-1">
+                  <span className="min-h-10 w-full break-words text-sm font-medium">
                     {t(`cv.template.${template}`)}
                   </span>
                   <span
                     className={cn(
-                      "shrink-0 rounded px-1.5 py-0.5 text-[0.65rem] font-semibold",
+                      "rounded px-1.5 py-0.5 text-[0.65rem] font-semibold",
                       ats
                         ? "bg-positive/15 text-positive"
                         : "bg-muted text-muted-foreground"
