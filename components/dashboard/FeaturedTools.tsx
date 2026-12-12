@@ -46,7 +46,7 @@ export function FeaturedTools() {
   if (featuredTools.length === 0) return null
 
   return (
-    <section aria-labelledby="featured-heading" className="flex flex-col gap-6">
+    <section aria-labelledby="featured-heading" className="mx-auto flex w-[95%] flex-col gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
@@ -64,7 +64,7 @@ export function FeaturedTools() {
         </div>
       </div>
 
-      <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {featuredTools.map((tool, index) => {
           const Icon = tool.icon
           const category = getCategoryLabel(tool.id)
