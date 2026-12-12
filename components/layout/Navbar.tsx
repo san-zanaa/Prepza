@@ -409,21 +409,20 @@ export function Navbar({
           </Link>
         )}
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-lg"
-          onClick={onOpenMenu}
-          aria-label={t(mobileOpen ? "homeHero.closeMenu" : "nav.openMenu")}
-          aria-expanded={mobileOpen}
-          aria-controls={mode === "dashboard" ? "workspace-navigation" : undefined}
-          className={cn(
-            "pond-control shrink-0",
-            mode === "home" ? "md:hidden" : "lg:hidden"
-          )}
-        >
-          <Menu className="size-5" aria-hidden />
-        </Button>
+        {mode === "dashboard" ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            onClick={onOpenMenu}
+            aria-label={t(mobileOpen ? "homeHero.closeMenu" : "nav.openMenu")}
+            aria-expanded={mobileOpen}
+            aria-controls="workspace-navigation"
+            className="pond-control shrink-0 lg:hidden"
+          >
+            <Menu className="size-5" aria-hidden />
+          </Button>
+        ) : null}
       </div>
 
       {mode === "home" && mobileOpen ? (
