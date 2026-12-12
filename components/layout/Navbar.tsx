@@ -8,15 +8,12 @@ import {
   useCallback,
   useLayoutEffect,
   useRef,
-  useState,
   useSyncExternalStore,
   type MouseEvent as ReactMouseEvent,
 } from "react"
 import {
   House,
   LayoutDashboard,
-  Loader2,
-  LogOut,
   Menu,
   Moon,
   Sun,
@@ -28,7 +25,6 @@ import { LiquidGlass } from "@/components/ui/LiquidGlass"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { MenuItem, PopoverMenu } from "@/components/ui/popover-menu"
 import { usePreferences } from "@/contexts/PreferencesContext"
-import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 import type { SessionUser } from "@/types"
 
@@ -122,8 +118,6 @@ export function Navbar({
   const routeTimer = useRef<number | null>(null)
   const selectedRef = useRef<SectionKey | null>(null)
   const initialized = useRef(false)
-  const [signOutPending, setSignOutPending] = useState(false)
-  const [signOutError, setSignOutError] = useState(false)
 
   const activeSection: SectionKey = pathname === "/" ? "home" : "dashboard"
   const mounted = useSyncExternalStore(
@@ -288,26 +282,6 @@ export function Navbar({
   const accountQuery =
     currentPath === "/" ? "" : `?next=${encodeURIComponent(currentPath)}`
 
-  async function handleSignOut() {
-    if (signOutPending) return
-    setSignOutPending(true)
-    setSignOutError(false)
-
-    try {
-      const { error } = await authClient.signOut()
-      if (error) {
-        setSignOutError(true)
-        return
-      }
-      onCloseMenu?.()
-      router.refresh()
-    } catch {
-      setSignOutError(true)
-    } finally {
-      setSignOutPending(false)
-    }
-  }
-
   const sectionLinks = (
     <nav
       ref={sectionNav}
@@ -322,6 +296,8 @@ export function Navbar({
       <Link
         ref={homeLink}
         href="/"
+        aria-label={t("nav.home")}
+        title={t("nav.home")}
         aria-current={activeSection === "home" ? "page" : undefined}
         className="navbar-section-link"
         onClick={(event) => handleSectionNavigation(event, "home", "/")}
@@ -332,6 +308,8 @@ export function Navbar({
       <Link
         ref={dashboardLink}
         href="/tools"
+        aria-label={t("nav.dashboard")}
+        title={t("nav.dashboard")}
         aria-current={activeSection === "dashboard" ? "page" : undefined}
         className="navbar-section-link"
         onClick={(event) =>
