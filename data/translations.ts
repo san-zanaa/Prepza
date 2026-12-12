@@ -162,7 +162,8 @@ export const en = {
   "dashboard.intro":
     "Exam prep, applications, documents, and career tools — all in one place, processed privately in your browser.",
   "dashboard.stats.tools": "Tools",
-  "dashboard.stats.sections": "Sections",  "dashboard.stats.local": "Local processing",
+  "dashboard.stats.sections": "Sections",
+  "dashboard.stats.local": "Free",
   "dashboard.sectionsTitle": "Browse by section",
   "dashboard.allToolsTitle": "All tools",
   "dashboard.allToolsSubtitle": "Pick a tool to get started.",
@@ -265,7 +266,7 @@ export const en = {
   "nav.privacyNote": "Tool files are processed on this device.",
   appVersion: "v1.0.0",
 
-  "dashboard.stats.localValue": "On-device",
+  "dashboard.stats.localValue": "100%",
 
   "photoMaker.privacyNote":
     "Processed entirely in your browser — your photo is never uploaded.",
