@@ -162,7 +162,8 @@ export const en = {
   "dashboard.intro":
     "Exam prep, applications, documents, and career tools — all in one place, processed privately in your browser.",
   "dashboard.stats.tools": "Tools",
-  "dashboard.stats.sections": "Sections",  "dashboard.stats.local": "Local processing",
+  "dashboard.stats.sections": "Sections",
+  "dashboard.stats.local": "Free",
   "dashboard.sectionsTitle": "Browse by section",
   "dashboard.allToolsTitle": "All tools",
   "dashboard.allToolsSubtitle": "Pick a tool to get started.",
@@ -173,6 +174,13 @@ export const en = {
   "dashboard.recentEmpty": "Tools you open will appear here.",
   "dashboard.quickTitle": "Quick access",
   "dashboard.quickSubtitle": "Handy shortcuts to the most-used tools.",
+  "dashboard.streakEyebrow": "Study streak",
+  "dashboard.streakHeading": "Keep your streak alive",
+  "dashboard.streakSignInTitle": "Start Your Study Streak",
+  "dashboard.streakSignInBody":
+    "Track study time, keep a daily streak, and save your progress automatically.",
+  "dashboard.streakSignInCta": "Sign in to Start",
+  "dashboard.streakWeekLabel": "{done} of {total} days studied this week",
   "dashboard.tipsTitle": "Helpful tips",
   "dashboard.tip1":
     "Use the search bar in the navbar to jump to any tool instantly.",
@@ -259,7 +267,7 @@ export const en = {
   "nav.privacyNote": "Tool files are processed on this device.",
   appVersion: "v1.0.0",
 
-  "dashboard.stats.localValue": "On-device",
+  "dashboard.stats.localValue": "100%",
 
   "photoMaker.privacyNote":
     "Processed entirely in your browser — your photo is never uploaded.",

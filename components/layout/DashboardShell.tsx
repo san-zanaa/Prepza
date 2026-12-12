@@ -9,10 +9,10 @@ import {
 import { usePathname } from "next/navigation"
 
 import { ToolVisitTracker } from "@/components/dashboard/ToolVisitTracker"
-import { ToolFavoriteButton } from "@/components/dashboard/ToolFavoriteButton"
 import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
 import { Sidebar } from "@/components/layout/Sidebar"
+import { ToolFavoritePlacement } from "@/components/layout/ToolFavoritePlacement"
 import { useTranslations } from "@/contexts/PreferencesContext"
 import { tools } from "@/data/tools"
 import {
@@ -35,6 +35,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
   const pathname = usePathname()
   const immersiveTyping = pathname === "/typing-speed-test"
   const homePage = pathname === "/"
+  const allToolsPage = pathname === "/tools"
   const showWorkspace = !immersiveTyping && !homePage
   const currentTool = homePage
     ? undefined
@@ -90,6 +91,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
         <Navbar
           user={user}
           mode="dashboard"
+          compact={false}
           mobileOpen={mobileOpen}
           onOpenMenu={() => setMobileOpen(true)}
         />
@@ -114,16 +116,14 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
                 id="main-content"
                 className={immersiveTyping ? "flex min-h-svh flex-1 px-3 py-3 sm:px-5" : "flex-1 px-4 py-6 sm:px-6 lg:px-0"}
               >
-                <div className={immersiveTyping ? "flex w-full min-w-0 flex-col" : "pond-sheet mx-auto flex w-full max-w-6xl flex-col gap-8 px-3 py-4 sm:p-6"}>
+                <div className={immersiveTyping ? "flex w-full min-w-0 flex-col" : cn("mx-auto flex w-full max-w-6xl flex-col gap-8 px-3 py-4 sm:p-6", !allToolsPage && "pond-sheet", allToolsPage && "rounded-3xl border border-border shadow-[var(--shadow-card)]")}>
                   {showWorkspace && currentTool && (
-                    <div className="-mb-6 flex justify-end">
-                      <ToolFavoriteButton tool={currentTool} />
-                    </div>
+                    <ToolFavoritePlacement tool={currentTool} />
                   )}
                   {children}
                 </div>
               </main>
-              {showWorkspace && <Footer />}
+              {showWorkspace && <Footer user={user} />}
             </>
           )}
         </div>

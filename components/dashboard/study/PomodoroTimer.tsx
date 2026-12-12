@@ -116,7 +116,6 @@ export function PomodoroTimer({
           type="button"
           size="lg"
           className={actionClass}
-          disabled={!timer.running && timer.blocked}
           onClick={timer.running ? timer.pause : timer.start}
         >
           {timer.running ? (
@@ -170,11 +169,6 @@ export function PomodoroTimer({
       {signedIn && (
         <p className="text-sm text-muted-foreground">
           {t("study.pomodoro.goalNote")}
-        </p>
-      )}
-      {!timer.running && timer.blocked && (
-        <p role="status" className="text-sm text-muted-foreground">
-          {t("study.timerBusy")}
         </p>
       )}
       {settings.status === "loading" && (

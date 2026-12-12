@@ -1,6 +1,8 @@
 "use client"
 
 import Image from "next/image"
+import { useRouter } from "next/navigation"
+import { createPortal } from "react-dom"
 import {
   useEffect,
   useRef,
@@ -13,6 +15,7 @@ import {
   Download,
   FileText,
   Loader2,
+  LogOut,
   Save,
   ShieldCheck,
   Trash2,
@@ -29,6 +32,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { useTranslations } from "@/contexts/PreferencesContext"
+import { authClient } from "@/lib/auth-client"
 import {
   deleteProfileFile,
   emptyProfileFields,
@@ -65,6 +69,7 @@ function isWebUrl(value: string) {
 
 export function ProfileManager({ user }: { user: SessionUser }) {
   const { t } = useTranslations()
+  const router = useRouter()
   const fileInput = useRef<HTMLInputElement>(null)
   const photoInput = useRef<HTMLInputElement>(null)
   const [fields, setFields] = useState<ProfileFields>(emptyProfileFields)
@@ -77,6 +82,27 @@ export function ProfileManager({ user }: { user: SessionUser }) {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [updatedAt, setUpdatedAt] = useState<string | null>(null)
+  const [signOutOpen, setSignOutOpen] = useState(false)
+  const [signOutPending, setSignOutPending] = useState(false)
+  const [signOutError, setSignOutError] = useState(false)
+
+  async function handleSignOut() {
+    if (signOutPending) return
+    setSignOutPending(true)
+    setSignOutError(false)
+    try {
+      const { error: signOutFailure } = await authClient.signOut()
+      if (signOutFailure) {
+        setSignOutError(true)
+        return
+      }
+      router.refresh()
+    } catch {
+      setSignOutError(true)
+    } finally {
+      setSignOutPending(false)
+    }
+  }
 
   useEffect(() => {
     let active = true
@@ -567,6 +593,45 @@ export function ProfileManager({ user }: { user: SessionUser }) {
         />
         {t("profile.privacy")}
       </p>
+
+      <div className="mt-2 flex justify-end border-t border-border pt-5">
+        <Button
+          type="button"
+          size="lg"
+          variant="destructive"
+          className="min-h-12 px-6 text-base font-semibold shadow-sm"
+          onClick={() => setSignOutOpen(true)}
+        >
+          <LogOut className="size-5" aria-hidden />
+          {t("profile.signOut")}
+        </Button>
+      </div>
+
+      {signOutOpen && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/55 p-4 backdrop-blur-sm sm:p-6">
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="profile-signout-title"
+            aria-describedby="profile-signout-message"
+            className="pond-card my-auto w-full max-w-md rounded-2xl border border-border bg-background/95 p-6 shadow-2xl sm:p-7"
+          >
+            <h2 id="profile-signout-title" className="text-xl font-semibold">Sign Out?</h2>
+            <p id="profile-signout-message" className="mt-3 text-base leading-relaxed text-foreground">
+              Are you sure you want to sign out of your Prepza account?
+            </p>
+            {signOutError && <p role="alert" className="mt-3 text-sm text-destructive">{t("signOut.failed")}</p>}
+            <div className="mt-5 flex justify-end gap-2">
+              <Button type="button" size="lg" variant="outline" disabled={signOutPending} onClick={() => setSignOutOpen(false)}>Cancel</Button>
+              <Button type="button" size="lg" variant="destructive" disabled={signOutPending} onClick={() => void handleSignOut()}>
+                {signOutPending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <LogOut className="size-4" aria-hidden />}
+                Yes, Sign Out
+              </Button>
+            </div>
+          </section>
+        </div>,
+        document.body
+      )}
     </div>
   )
 }

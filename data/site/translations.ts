@@ -8,6 +8,8 @@ export const siteEn = {
   "footer.allTools": "All tools",
   "footer.focus": "Focus",
   "footer.signIn": "Sign in",
+  "footer.profile": "Profile",
+  "footer.profile.bn": "প্রোফাইল",
   "profile.myProfile": "My profile",
   "profile.intro": "Keep the personal details and files you want close at hand.",
   "profile.personalDetails": "Personal details",

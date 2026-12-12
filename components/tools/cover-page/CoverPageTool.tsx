@@ -208,8 +208,8 @@ export function CoverPageTool() {
         onSubmit={exportPdf}
         className="flex min-w-0 flex-col gap-5"
       >
-        <div className="flex flex-col gap-2 border-b border-border bg-background py-2 max-xl:sticky max-xl:top-16 max-xl:z-10">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col gap-2 rounded-lg border-b border-border bg-background py-2 max-xl:sticky max-xl:top-16 max-xl:z-10">
+          <div className="flex flex-wrap items-center gap-2 pl-[5px]">
             <Button
               type="submit"
               disabled={Boolean(busy)}

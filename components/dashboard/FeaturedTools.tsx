@@ -12,12 +12,10 @@ import { findTool, isToolAvailable } from "@/data/tools"
  */
 const POPULAR_TOOL_IDS = [
   "photo-maker",
-  "cv-builder",
   "merge-pdf",
-  "compress-pdf",
-  "gpa-calculator",
   "typing-speed-test",
-  "age-calculator",
+  "cv-builder",
+  "todo-list",
   "cover-page",
 ] as const
 

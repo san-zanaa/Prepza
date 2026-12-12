@@ -7,7 +7,7 @@ import { FavoriteTools } from "@/components/dashboard/FavoriteTools"
 import { FeaturedTools } from "@/components/dashboard/FeaturedTools"
 import { HowItWorks } from "@/components/dashboard/HowItWorks"
 import { RecentTools } from "@/components/dashboard/RecentTools"
-import { SearchPanel } from "@/components/dashboard/SearchPanel"
+import { StudyStreakPanel } from "@/components/dashboard/StudyStreakPanel"
 import { Destination } from "@/components/dashboard/Destination"
 import { getSession } from "@/lib/session"
 
@@ -24,7 +24,7 @@ export default async function DashboardPage() {
       <Destination id="overview" align="center" size="xl" spacious>
         <div className="space-y-6">
           <HeroBanner userName={displayName} />
-          <SearchPanel />
+          <StudyStreakPanel user={user} />
         </div>
       </Destination>
 

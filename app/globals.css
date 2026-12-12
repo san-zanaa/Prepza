@@ -340,6 +340,7 @@ html {
 
     /* The translucent tray that carries a tool workspace above the water. */
     .pond-sheet {
+        position: relative;
         background: var(--sheet);
         border: 1px solid var(--border);
         border-radius: 1.5rem;
@@ -731,6 +732,15 @@ button[data-prepza-download-state="error"]::after {
     transition: color 150ms ease;
 }
 
+.navbar-section-label {
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    transition:
+        max-width 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 160ms ease;
+}
+
 .navbar-section-link:hover,
 .navbar-section-link:focus-visible {
     color: var(--sidebar-accent-foreground);
@@ -738,6 +748,13 @@ button[data-prepza-download-state="error"]::after {
 
 .navbar-section-link[aria-current="page"] {
     color: var(--sidebar-accent-foreground);
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+}
+
+.navbar-section-link[aria-current="page"] .navbar-section-label {
+    max-width: 6rem;
+    opacity: 1;
 }
 
 /* The open field grows in its navbar slot, leaving adjacent links unobscured. */
@@ -827,7 +844,7 @@ button[data-prepza-download-state="error"]::after {
 .home-navbar-compact {
     inset-inline: 4rem;
     width: auto;
-    height: 4rem;
+    height: calc(4rem - 2px);
     padding-block: 11px;
     padding-inline: 12px;
     border: 1px solid var(--sidebar-border);
@@ -837,7 +854,7 @@ button[data-prepza-download-state="error"]::after {
 .home-navbar-floating {
     inset: 1rem 1.5rem auto;
     width: auto;
-    height: 4rem;
+    height: calc(4rem - 2px);
     padding: 11px 16px;
     border: 1px solid var(--sidebar-border);
     border-radius: 22px;
@@ -981,7 +998,6 @@ button[data-prepza-download-state="error"]::after {
     transform: translate3d(-50%, calc(-50% + var(--hero-copy-shift, 0px)), 0)
         scale(var(--hero-copy-scale, 1));
     transform-origin: center;
-    text-shadow: 0 1px 14px rgb(0 28 38 / 0.65);
     will-change: opacity, transform;
 }
 
@@ -1012,7 +1028,7 @@ button[data-prepza-download-state="error"]::after {
     letter-spacing: -0.02em;
     font-weight: 700;
     font-variation-settings: normal;
-    text-shadow: 0 2px 26px rgb(0 28 38 / 0.55);
+    text-shadow: 0 1px 3px rgb(0 28 38 / 0.2);
 }
 
 .home-hero-title-bottom {
@@ -1039,7 +1055,7 @@ button[data-prepza-download-state="error"]::after {
     max-width: 100%;
     overflow-wrap: anywhere;
     text-shadow: none;
-    filter: drop-shadow(0 2px 22px rgb(0 24 34 / 0.55));
+    filter: drop-shadow(0 1px 4px rgb(0 24 34 / 0.18));
     -webkit-text-fill-color: transparent;
 }
 
@@ -1053,7 +1069,7 @@ button[data-prepza-download-state="error"]::after {
         #ccebd2 100%
     );
     text-shadow: none;
-    filter: drop-shadow(0 2px 22px rgb(0 24 34 / 0.55));
+    filter: drop-shadow(0 1px 4px rgb(0 24 34 / 0.18));
 }
 
 .home-hero-copy > p {
@@ -1063,6 +1079,7 @@ button[data-prepza-download-state="error"]::after {
     font-size: clamp(0.92rem, 1.3vw, 1.02rem);
     line-height: 1.65;
     overflow-wrap: anywhere;
+    text-shadow: 0 1px 3px rgb(0 28 38 / 0.2);
 }
 
 .home-hero-cta {
@@ -1314,6 +1331,13 @@ button[data-prepza-download-state="error"]::after {
     --sheet: var(--background);
 }
 
+/* Keep the workspace content canvas transparent like the All Tools page. */
+.dashboard-pond #main-content > .pond-sheet {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
 :root:not(.dark, .high-contrast) .dashboard-pond {
     --sheet: rgb(239 253 238 / 0.55);
 }
@@ -1495,24 +1519,130 @@ button[data-prepza-download-state="error"]::after {
 
 @media (max-width: 639px) {
     .home-landing-navbar {
+        flex-wrap: nowrap;
         gap: 4px;
-        padding-inline: 8px;
+        padding: 5px 8px;
     }
 
     .home-landing-navbar .navbar-brand {
-        width: 48px;
+        width: auto;
+        min-width: 64px;
+        max-width: 112px;
+        height: 40px;
+        flex: 1 1 0;
+    }
+
+    .home-landing-navbar .navbar-brand img {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        max-height: 40px;
+        object-fit: contain;
+        object-position: left center;
     }
 
     .home-landing-navbar .navbar-actions {
         gap: 2px;
+        flex: none;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    .navbar-actions > * {
+        flex: none;
     }
 
     .navbar-section-nav {
+        height: 36px;
         gap: 0;
+        flex: none;
     }
 
-    .navbar-section-link {
-        padding-inline: 4px;
-        font-size: 0.65rem;
+    .navbar-section-link,
+    .navbar-section-nav .navbar-section-link[aria-current="page"] {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        gap: 0;
+        padding: 0;
+        font-size: 0;
+        flex: none;
+    }
+
+    .navbar-section-link svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .navbar-section-label {
+        display: none;
+    }
+
+    .navbar-actions button.pond-control {
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 36px;
+        padding: 0;
+        flex: none;
+    }
+
+    .navbar-actions button.pond-control > svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .home-search {
+        flex: none;
+    }
+
+    .home-search button.pond-control {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .home-landing-navbar:not(.home-navbar-floating) .home-search button.pond-control {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .navbar-actions > a {
+        min-height: 36px;
+        padding-inline: 2px;
+        font-size: 0.6875rem;
+        flex: none;
+    }
+
+    .home-search.navbar-tool-search:not([data-search-expanded="true"]) {
+        width: 36px;
+        flex: 0 0 36px;
+    }
+
+    .home-landing-navbar.home-navbar-floating,
+    .home-landing-navbar.home-navbar-compact {
+        inset-inline: 8px;
+        height: calc(4rem - 12px);
+        padding-block: 4.5px;
+    }
+
+    .home-landing-navbar:has(.navbar-tool-search[data-search-expanded="true"]) {
+        gap: 2px;
+    }
+
+    .home-landing-navbar:has(.navbar-tool-search[data-search-expanded="true"]) .navbar-brand {
+        width: 0;
+        min-width: 0;
+        max-width: 0;
+        flex: 0 0 0;
+        visibility: hidden;
+    }
+}
+
+@media (max-width: 359px) {
+    .home-landing-navbar,
+    .home-landing-navbar .navbar-actions {
+        gap: 0;
     }
 }
