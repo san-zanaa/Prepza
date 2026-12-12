@@ -1,20 +1,22 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { usePreferences } from "@/contexts/PreferencesContext"
 import { practiceCategories, practiceCharacters, practiceDifficulties, scorePractice, type PracticeCategory, type PracticeDifficulty } from "@/data/productivity-extras/practice"
-import { Metrics, editorClass, useProductivityText } from "./shared"
+import { PassagePreview } from "./PassagePreview"
+import { Metrics, useProductivityText } from "./shared"
 
 const words = {
-  en: { title: "Typing Practice", description: "Practice at your own pace. The clock starts when you begin typing.", category: "Category", difficulty: "Difficulty", passage: "Practice passage", input: "Type the passage here", progress: "Progress", time: "Time taken", wpm: "Net WPM", accuracy: "Accuracy", correct: "Correct characters", incorrect: "Incorrect characters", finish: "Practice complete", retry: "Try again", next: "Next passage", change: "Change category", seconds: "seconds", privacy: "Practice text stays in this tab." },
+  en: { title: "Typing Practice", category: "Category", difficulty: "Difficulty", progress: "Progress", time: "Time taken", wpm: "Net WPM", accuracy: "Accuracy", correct: "Correct characters", incorrect: "Incorrect characters", finish: "Practice complete", retry: "Try again", next: "Next passage", change: "Change category", seconds: "seconds", privacy: "Practice text stays in this tab." },
 }
 
 export function TypingPractice() {
   const { language } = usePreferences()
   const { label, number } = useProductivityText()
   const t = words[language]
+  const hintId = useId()
   const [category, setCategory] = useState<PracticeCategory>("general")
   const [difficulty, setDifficulty] = useState<PracticeDifficulty>("beginner")
   const [alternate, setAlternate] = useState(false)
@@ -26,13 +28,13 @@ export function TypingPractice() {
   const selector = useRef<HTMLSelectElement>(null)
   const input = useRef<HTMLTextAreaElement>(null)
   const composing = useRef(false)
+  const passageLanguage = category === "bangla" ? "bn" : "en"
   const selection = practiceCategories.find((item) => item.id === category)!
   const basePassage = selection.samples[practiceDifficulties.indexOf(difficulty)]
   const passage = alternate
     ? `${basePassage} ${category === "bangla" ? "প্রতিদিনের চেষ্টায় দক্ষতা বাড়ে।" : "A little practice each day builds confidence."}`
     : basePassage
   const target = useMemo(() => practiceCharacters(passage), [passage])
-  const characters = practiceCharacters(typed)
   const score = scorePractice(passage, typed)
   const accuracy = score.total ? score.correct / score.total * 100 : 100
   const wpm = elapsed > 0 ? score.correct / 5 / (elapsed / 60_000) : 0
@@ -66,9 +68,13 @@ export function TypingPractice() {
     if (nextCharacters.length === target.length && (!composing.current || compositionFinished)) setFinished(true)
   }
 
+  function focusInput() {
+    input.current?.focus({ preventScroll: true })
+  }
+
   return <Card className="min-w-0 space-y-5 p-4 sm:p-6">
-    <header><h2 className="text-xl font-semibold">{t.title}</h2><p className="mt-1 text-sm text-muted-foreground">{t.description}</p></header>
-    <div className="flex flex-wrap gap-3">
+    <h2 className="text-xl font-semibold">{t.title}</h2>
+    <div className="flex flex-wrap items-end gap-3">
       <label className="grid gap-1 text-sm font-medium">{t.category}
         <select ref={selector} value={category} onChange={(event) => { reset(); setAlternate(false); setCategory(event.target.value as PracticeCategory) }} className="min-h-11 rounded-lg border border-border bg-background px-3">
           {practiceCategories.map((item) => <option key={item.id} value={item.id}>{item[language]}</option>)}
@@ -79,18 +85,44 @@ export function TypingPractice() {
           {practiceDifficulties.map((item) => <option key={item} value={item}>{label(item)}</option>)}
         </select>
       </label>
+      {!started && (
+        <Button type="button" className="min-h-11" onClick={focusInput}>
+          {label("practiceStart")}
+        </Button>
+      )}
     </div>
-    <h3 className="font-medium">{selection[language]} · {label(difficulty)}</h3>
-    <div aria-label={t.passage} lang={category === "bangla" ? "bn" : "en"} className="rounded-xl border border-border bg-background p-4 text-lg leading-loose">
-      {target.map((character, index) => <span key={index} className={index < characters.length ? character === characters[index] ? "font-semibold text-positive" : "bg-destructive/10 text-destructive underline" : index === characters.length && !finished ? "bg-primary/20 outline-1 outline-primary" : "text-muted-foreground"}>{character}</span>)}
-    </div>
-    <label className="block space-y-1 text-sm font-medium">{t.input}
-      <textarea ref={input} lang={category === "bangla" ? "bn" : "en"} className={editorClass} rows={3} value={typed} readOnly={finished}
+    <p id={hintId} className="text-sm text-muted-foreground">{label("practiceHint")}</p>
+    <div className="relative rounded-2xl focus-within:ring-2 focus-within:ring-primary">
+      <textarea
+        ref={input}
+        className="sr-only"
+        aria-label={label("typingField")}
+        aria-describedby={hintId}
+        lang={passageLanguage}
+        value={typed}
+        readOnly={finished}
+        rows={1}
+        spellCheck={false}
+        autoCorrect="off"
+        autoCapitalize="off"
+        autoComplete="off"
         onChange={(event) => update(event.target.value)}
         onCompositionStart={() => { composing.current = true }}
         onCompositionEnd={(event) => { composing.current = false; update(event.currentTarget.value, true) }}
-        onPaste={(event) => event.preventDefault()} onDrop={(event) => event.preventDefault()} />
-    </label>
+        onPaste={(event) => event.preventDefault()}
+        onDrop={(event) => event.preventDefault()}
+      />
+      <PassagePreview
+        passage={passage}
+        typed={typed}
+        active
+        finished={finished}
+        label={label("typingSample")}
+        language={passageLanguage}
+        splitCharacters={practiceCharacters}
+        onFocusRequest={finished ? undefined : focusInput}
+      />
+    </div>
     {finished && <p role="status" className="font-semibold">{t.finish}</p>}
     <Metrics items={[
       { label: t.wpm, value: number(Math.round(wpm)) },
@@ -101,8 +133,8 @@ export function TypingPractice() {
       { label: t.time, value: `${number(elapsed / 1000)} ${t.seconds}` },
     ]} />
     <div className="flex flex-wrap gap-2">
-      <Button type="button" variant="outline" onClick={() => { reset(); input.current?.focus() }}>{t.retry}</Button>
-      <Button type="button" variant="outline" onClick={() => { reset(); setAlternate((current) => !current) }}>{t.next}</Button>
+      <Button type="button" variant="outline" onClick={() => { reset(); focusInput() }}>{t.retry}</Button>
+      <Button type="button" variant="outline" onClick={() => { reset(); setAlternate((current) => !current); focusInput() }}>{t.next}</Button>
       <Button type="button" variant="outline" onClick={() => selector.current?.focus()}>{t.change}</Button>
     </div>
     <p className="text-sm text-muted-foreground">{t.privacy}</p>

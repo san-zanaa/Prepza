@@ -8,6 +8,9 @@ export const productivityExtrasEn = {
   "productivityExtras.typingTestTabDescription": "Check your speed and accuracy",
   "productivityExtras.typingPracticeTab": "Typing Practice",
   "productivityExtras.typingPracticeTabDescription": "Build your typing skills",
+  "productivityExtras.practiceStart": "Start Practice",
+  "productivityExtras.practiceHint":
+    "Click or tap the passage below and type it exactly as shown, including spaces and punctuation. The timer starts with your first character.",
   "productivityExtras.typingHistoryTab": "Typing History",
   "productivityExtras.typingHistoryTabDescription": "Review your past results",
   "productivityExtras.saveResultNotice": "Sign in to save your typing result and review it later.",

@@ -8,6 +8,8 @@ export const PassagePreview = memo(function PassagePreview({
   finished,
   label,
   onFocusRequest,
+  language = "en",
+  splitCharacters = Array.from,
 }: {
   passage: string
   typed: string
@@ -15,10 +17,12 @@ export const PassagePreview = memo(function PassagePreview({
   finished: boolean
   label: string
   onFocusRequest?: () => void
+  language?: string
+  splitCharacters?: (text: string) => string[]
 }) {
   const frame = useRef<HTMLDivElement>(null)
   const caret = useRef<HTMLSpanElement>(null)
-  const characters = Array.from(typed)
+  const characters = splitCharacters(typed)
 
   useLayoutEffect(() => {
     const box = frame.current
@@ -44,54 +48,57 @@ export const PassagePreview = memo(function PassagePreview({
   return (
     <figure className="flex min-h-0 min-w-0 flex-1 flex-col">
       <figcaption className="sr-only">{label}</figcaption>
-      <p className="sr-only" lang="en">
+      <p className="sr-only" lang={language}>
         {passage}
       </p>
       <div
         ref={frame}
         aria-hidden
-        lang="en"
+        lang={language}
         onPointerDown={(event) => {
           event.preventDefault()
           onFocusRequest?.()
         }}
         className={cn(
-          "min-h-0 flex-1 cursor-text overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-surface px-4 py-5 sm:px-8 sm:py-7",
+          "min-h-0 flex-1 cursor-text overflow-y-auto overflow-x-hidden rounded-2xl border border-border bg-surface py-5 sm:py-7",
           "font-mono text-[1.2rem] leading-[2.35] tracking-[0.01em] wrap-break-word whitespace-pre-wrap select-none",
           "sm:text-[1.45rem] sm:leading-[2.35] md:text-[1.7rem] md:leading-[2.3] lg:text-[1.85rem]",
           "focus:outline-none"
         )}
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(to bottom, transparent, transparent calc(2.35em - 1px), color-mix(in oklab, var(--border) 70%, transparent) calc(2.35em - 1px), color-mix(in oklab, var(--border) 70%, transparent) 2.35em)",
-          backgroundAttachment: "local",
-        }}
       >
-        {Array.from(passage, (character, index) => {
-          const matched = index < characters.length && character === characters[index]
-          const mismatch = index < characters.length && !matched
-          const current = index === characters.length && !finished
-          return (
-            <span
-              key={index}
-              ref={current ? caret : undefined}
-              data-character-state={
-                current ? "current" : matched ? "correct" : mismatch ? "incorrect" : "pending"
-              }
-              className={cn(
-                "rounded-[3px] transition-colors duration-100",
-                !matched && !mismatch && !current && "text-foreground/80",
-                matched && "bg-positive/12 text-positive",
-                mismatch && "bg-destructive/12 text-destructive",
-                mismatch && character !== " " && "underline decoration-destructive/70 decoration-wavy underline-offset-[5px]",
-                mismatch && character === " " && "bg-destructive/20 shadow-[inset_0_-2px_0_0_var(--destructive)]",
-                current && "bg-sky-500/10 text-sky-700 shadow-[inset_0_-3px_0_0_#0284c7] dark:text-sky-300"
-              )}
-            >
-              {current && character === " " ? "\u00A0" : character}
-            </span>
-          )
-        })}
+        <div
+          className="px-4 sm:px-8"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to bottom, transparent 0 calc(1lh - 1px), color-mix(in oklab, var(--border) 70%, transparent) calc(1lh - 1px) 1lh)",
+          }}
+        >
+          {splitCharacters(passage).map((character, index) => {
+            const matched = index < characters.length && character === characters[index]
+            const mismatch = index < characters.length && !matched
+            const current = index === characters.length && !finished
+            return (
+              <span
+                key={index}
+                ref={current ? caret : undefined}
+                data-character-state={
+                  current ? "current" : matched ? "correct" : mismatch ? "incorrect" : "pending"
+                }
+                className={cn(
+                  "rounded-[3px] transition-colors duration-100",
+                  !matched && !mismatch && !current && "text-foreground/80",
+                  matched && "bg-positive/12 text-positive",
+                  mismatch && "bg-destructive/12 text-destructive",
+                  mismatch && character !== " " && "underline decoration-destructive/70 decoration-wavy underline-offset-[5px]",
+                  mismatch && character === " " && "bg-destructive/20 shadow-[inset_0_-2px_0_0_var(--destructive)]",
+                  current && "bg-sky-500/10 text-sky-700 shadow-[inset_0_-3px_0_0_#0284c7] dark:text-sky-300"
+                )}
+              >
+                {current && character === " " ? "\u00A0" : character}
+              </span>
+            )
+          })}
+        </div>
       </div>
     </figure>
   )
