@@ -70,7 +70,7 @@ export function Footer() {
       </div>
 
       <div className="mt-7 flex flex-col gap-2 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">? {year} Prepza</p>
+        <p className="text-sm text-muted-foreground">© {year} Prepza</p>
         <p className="text-sm text-muted-foreground">{t("footer.copyright")}</p>
       </div>
     </footer>
